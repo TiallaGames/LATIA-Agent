@@ -1,0 +1,119 @@
+.cy-ai-runtime-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  margin-right: 118px;
+  max-width: 220px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rb-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cy-ai-runtime-status:hover {
+  background: var(--rb-surface-hover, #fff1f6);
+  color: var(--rb-text-primary);
+}
+
+.cy-ai-runtime-status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9aa0a6;
+  flex: 0 0 auto;
+}
+
+.cy-ai-runtime-status.is-ready .cy-ai-runtime-status__dot {
+  background: #3dcf7a;
+  box-shadow: 0 0 0 3px rgb(61 207 122 / 16%);
+}
+
+.cy-ai-runtime-status.is-loading .cy-ai-runtime-status__dot,
+.cy-ai-runtime-status.is-connecting .cy-ai-runtime-status__dot {
+  background: #e0b14a;
+}
+
+.cy-ai-runtime-status.is-failed .cy-ai-runtime-status__dot {
+  background: #e25b6a;
+}
+
+.cy-ai-runtime-status.is-unloaded,
+.cy-ai-runtime-status.is-unconfigured,
+.cy-ai-runtime-status.is-failed {
+  color: var(--rb-text-primary);
+}
+
+.cy-ai-runtime-dialog__hint,
+.cy-ai-runtime-dialog__empty {
+  margin: 0 0 12px;
+  color: var(--rb-text-secondary);
+  font-size: 12px;
+}
+
+.cy-ai-runtime-dialog__status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.cy-ai-runtime-dialog__status small,
+.cy-ai-runtime-dialog__item small {
+  color: var(--rb-text-secondary);
+  font-size: 12px;
+}
+
+.cy-ai-runtime-dialog__error {
+  margin: 0 0 12px;
+  color: #e25b6a;
+  font-size: 12px;
+}
+
+.cy-ai-runtime-dialog__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cy-ai-runtime-dialog__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.cy-ai-runtime-dialog__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--rb-surface-hover, #fff1f6);
+}
+
+.cy-ai-runtime-dialog__item.is-loaded {
+  box-shadow: inset 0 0 0 1px rgb(61 207 122 / 35%);
+}
+
+.cy-ai-runtime-dialog__item > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cy-ai-runtime-dialog__item small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

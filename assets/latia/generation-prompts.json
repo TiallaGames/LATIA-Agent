@@ -1,0 +1,55 @@
+{
+  "mode": "Built-in image_gen",
+  "reference": "reference.png",
+  "familyIdentity": "Long near-black violet-highlighted hair; pink-violet eyes; black lace headband with gold star; white scalloped collar; teal-edged ribbon; gold pendant; gothic black dress.",
+  "prompts": [
+    {
+      "name": "avatar-master",
+      "prompt": "Identity-preserving transparent centered chibi bust of LATIA, long near-black violet hair, pink-violet eyes, black lace headband and gold star, black gothic dress, white scalloped collar, teal-edged bow and gold pendant. Gentle confident smile. Crisp anime cel shading, no text."
+    },
+    {
+      "name": "welcome-work",
+      "prompt": "Transparent chibi LATIA working behind a small lavender laptop, checklist and coffee cup, competent thoughtful smile, centered complete composition."
+    },
+    {
+      "name": "welcome-chat",
+      "prompt": "Transparent chibi LATIA holding a warm teacup and waving, heart-shaped speech bubble, gentle welcoming happy smile, centered complete composition."
+    },
+    {
+      "name": "welcome-code",
+      "prompt": "Transparent chibi LATIA typing on a dark laptop, floating code brackets and terminal panel, focused intelligent expression, centered complete composition."
+    },
+    {
+      "name": "welcome-learn",
+      "prompt": "Transparent chibi LATIA reading a book and holding a pencil, book stack and little lightbulb, attentive eyes, centered complete composition."
+    },
+    {
+      "name": "moods-atlas",
+      "prompt": "Transparent regular 5x5 atlas of LATIA chibi bust moods. Row-major: energetic, natural, studying, shy, working; paused, done, calm, happy, thinking; concentrating, touched, concerned, reminder, pleading; soothing, tender, excited, intellectual, offline; listening, creative, connecting, companionship, sad. Same character identity and scale, no cell borders or labels."
+    },
+    {
+      "name": "stickers-a",
+      "prompt": "Use case: illustration-story. Identity lock: LATIA (拉蒂娅) in the reference, long near-black violet-highlighted hair, pink-violet eyes, black lace headband and gold star, white scalloped collar, teal-edged black bow, gold pendant, black gothic dress. Same polished cute anime chibi design, no pink hair, elf ears or alternate clothing. Genuinely transparent background, no text, labels, numbering, frames, borders or watermark. ONE 6-column by 5-row sprite atlas of 30 equal square cells, one isolated LATIA chibi bust sticker per cell, same size and style, 12% empty margin inside EVERY cell, no overlap. Read row-by-row: 1 joyful greeting wave; 2 blowing heart kiss; 3 proud thumbs up; 4 embarrassed sweat; 5 serene calm; 6 deeply blushing. Row2: 7 confused head tilt; 8 confident hands on hips; 9 salute understood; 10 extremely tired; 11 exhausted sitting; 12 eating cookie. Row3: 13 determined fist pump; 14 crying hurt; 15 hugging heart cushion; 16 pout hmph; 17 very enthusiastic hello; 18 delighted celebration. Row4: 19 friendly hello; 20 sleepy goodnight; 21 cheerful morning stretch; 22 give up hands raised; 23 giggling hiding mouth; 24 relaxed feeling free. Row5: 25 offering small gift; 26 OK hand sign; 27 playfully asking if missed; 28 unimpressed sideways glance; 29 cute angry cheeks; 30 happy affectionate heart. Precisely regular 6x5 grid; every cell must contain a complete separated character. Single high resolution atlas, prefer 3072x2560."
+    },
+    {
+      "name": "stickers-b",
+      "prompt": "Use case: illustration-story. Identity lock: LATIA (拉蒂娅) in the reference, long near-black violet-highlighted hair, pink-violet eyes, black lace headband and gold star, white scalloped collar, teal-edged black bow, gold pendant, black gothic dress. Same polished cute anime chibi design, no pink hair, elf ears or alternate clothing. Genuinely transparent background, no text, labels, numbering, frames, borders or watermark. ONE 6-column by 5-row sprite atlas of 30 equal square cells, one isolated LATIA chibi bust sticker per cell, same size/style, 12% empty margin inside EVERY cell, no overlap. Read row-by-row: 1 calm affectionate smile; 2 playful wink; 3 peeking over an edge; 4 panicked crying; 5 hurried running gesture; 6 empty wallet sad. Row2: 7 pleading clasped hands; 8 facepalm frustration; 9 shy looking down; 10 sleepy yawning; 11 sobbing tears; 12 delighted tasting snack. Row3: 13 very pleased; 14 tired resting cheek; 15 holding elegant tea; 16 thankful little bow; 17 thinking chin on finger; 18 thumbs up sparkle. Row4: 19 vacation over despair; 20 loud crying; 21 worried asking what happened; 22 listening holding headphones; 23 ringing small bell; 24 checking task list. Row5: 25 surprised wide eyes; 26 gentle reassuring hand; 27 wishing luck; 28 small mischievous grin; 29 comforting hug; 30 soft loving smile. Precisely regular 6x5 grid; every cell must contain a complete separated character. Single high resolution atlas, prefer 3072x2560."
+    },
+    {
+      "name": "thinking-atlas",
+      "prompt": "Use case: illustration-story. Identity lock: LATIA (拉蒂娅) in the reference, long near-black violet-highlighted hair, pink-violet eyes, black lace headband and gold star, white scalloped collar, teal-edged black bow, gold pendant, black gothic dress. Same polished cute anime chibi design, no pink hair, elf ears or alternate clothing. Genuinely transparent background, no text, labels, numbering, frames, borders or watermark. ONE animated-sprite source atlas, exactly 4 columns by 2 rows, 8 equal square cells, one isolated chibi LATIA bust per cell. Same camera, scale, position, hand-on-chin thinking pose and clothing in EVERY frame. Smooth loop: open eyes; eyelids half closed; eyes closed blink; eyes open; head subtly tilted right; tilted right half blink; back to center eyes open; gentle thoughtful smile. Tiny restrained pose differences so the extracted frames animate smoothly. Keep entire silhouette and hair within each cell with 10% empty transparent margin, no overlap, no extra props, no text, precise regular grid. Prefer 2048x1024."
+    },
+    {
+      "name": "pet-atlas",
+      "prompt": "Use case: illustration-story. Identity lock: LATIA (拉蒂娅) in the reference, long near-black violet-highlighted hair, pink-violet eyes, black lace headband and gold star, white scalloped collar, teal-edged black bow, gold pendant, black gothic dress. Same polished cute anime chibi design, no pink hair, elf ears or alternate clothing. Genuinely transparent background, no text, labels, numbering, frames, borders or watermark. ONE animation sprite atlas of the reference character LATIA, exactly 4 columns by 2 rows (8 equal PORTRAIT cells). Use the FULL-BODY identity proportions and outfit of reference 2, elegant adult anime figure, front facing standing, feet and complete hair visible in every cell. All 8 frames same fixed position, scale, outline and outfit: 1 eyes open neutral; 2 half blink; 3 eyes closed; 4 eyes open soft smile; 5 tiny hair sway left; 6 eyes open tiny breathing lift; 7 half blink slight hair sway right; 8 eyes open return to initial. Both arms resting naturally as original reference, black gothic frilled dress, black tights and black shoes. No chibi head enlargement for this full-body desktop pet. Every cell has a complete independent figure with generous transparent margin. No cell borders, words, labels or watermark. Prefer 2048x2048."
+    },
+    {
+      "name": "background",
+      "prompt": "Use case: illustration-story. Identity lock: LATIA (拉蒂娅) in the reference, long near-black violet-highlighted hair, pink-violet eyes, black lace headband and gold star, white scalloped collar, teal-edged black bow, gold pendant, black gothic dress. Same polished cute anime chibi design, no pink hair, elf ears or alternate clothing. Genuinely transparent background, no text, labels, numbering, frames, borders or watermark. ONE vertical background illustration for LATIA's desktop Agent sidebar, softly painted dreamy gothic study in pale lavender and warm ivory, delicate lace curtains, a little dark-haired LATIA chibi seated in the lower quarter reading a book beside a warm lamp and a tiny constellation ornament. Upper 65% is very quiet nearly empty light lavender negative space for navigation labels, edges softly fade, subtle teal and gold accents matching her ribbon and jewelry. Gentle low contrast, no UI, no words or logos, no pink-haired character, portrait 750x1624 composition."
+    },
+    {
+      "name": "sticker-animation-atlas",
+      "prompt": "Use case: illustration-story. Produce ONE transparent production animation sprite atlas for LATIA, exactly 4 columns by 4 rows, 16 equal square cells, every cell with one complete isolated chibi bust with 10% clear transparent margin. Identity locked to references: long near-black violet-highlighted hair, pink-violet eyes, black lace headband with gold star ornament, white scalloped collar, teal-edged black bow, gold pendant, black gothic outfit, matching cute cel-shaded style. Frames 1-8 (first two rows) are a smooth peeking loop: same bust position, both hands gripping a little lower edge, neutral eyes open; half blink; eyes closed; eyes open; head tilted slightly left; slight surprised mouth; back center; happy wink. Frames 9-16 (last two rows) are a confused affectionate loop: same bust fixed position, hands together below chin, looking left puzzled; looking center; looking right; half blink; closed blink; eyes open, raised eyebrow; slight blush soft smile; return to puzzled neutral. No actual panels/edges crossing cells, only implied lower-edge peeking gesture. Same scale and camera, subtle animation changes, exact regular grid. NO text, words, cell numbers, watermarks or background."
+    }
+  ]
+}

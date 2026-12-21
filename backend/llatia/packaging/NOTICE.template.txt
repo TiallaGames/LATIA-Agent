@@ -1,0 +1,10 @@
+LLATIA Desktop @@VERSION@@
+Copyright 2026 LLATIA contributors. LLATIA-owned source is licensed under MIT.
+
+This file is generated from the restored NuGet dependency graph. A package with
+missing or unrecognized license metadata is a release-blocking error. Entries
+below identify component, resolved version, declared license, and project URL;
+they do not replace the full license texts shipped by those components.
+
+Third-party components
+======================

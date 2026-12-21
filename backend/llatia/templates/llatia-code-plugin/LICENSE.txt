@@ -1,0 +1,1 @@
+MIT License - replace this placeholder with the complete license text for the plugin.

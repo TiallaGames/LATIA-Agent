@@ -1,0 +1,23 @@
+{
+  "displayName": "AgentOS Local Tools",
+  "shortDescription": "Real local MCP tools for resilient Agent work",
+  "longDescription": "Provides task recovery, evidence reuse, verification, artifact inspection, receipts, pre-delivery AI output classification, reversible quarantine and safe cleanup for AI Agents.",
+  "developerName": "Local developer",
+  "tryPrompts": [
+    "Save this task so I can resume it in a later conversation",
+    "Classify this task's deliverables and disposable outputs before delivery",
+    "Inspect this PPTX file and generate a QA report"
+  ],
+  "mcpOverrides": {
+    "agentos-local": {
+      "displayName": "AgentOS Local Tools",
+      "description": "Real local tools for task recovery, evidence reuse, verification, artifact QA, read-after-write receipts and AI output lifecycle management"
+    }
+  },
+  "skillOverrides": {
+    "agentos-local": {
+      "displayName": "AgentOS Local Tools",
+      "description": "Use when resuming tasks, reusing evidence, verifying environments, inspecting Office/PDF files, reading back operations, or tracking and safely cleaning AI-generated outputs"
+    }
+  }
+}

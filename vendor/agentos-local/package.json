@@ -1,0 +1,52 @@
+{
+  "name": "agentos-local",
+  "version": "0.5.0",
+  "type": "module",
+  "description": "Delivery-aware AI workspace guard (MCP server + CLI + local visual review UI). Protect real deliverables, quarantine disposable AI clutter, restore anytime.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "workspace-cleanup",
+    "deliverables",
+    "quarantine",
+    "artifact-qa",
+    "claude-code",
+    "cursor",
+    "kimi",
+    "local-first"
+  ],
+  "bin": {
+    "agentos-local": "./bin/agentos-local.js"
+  },
+  "files": [
+    ".codex-plugin/",
+    ".mcp.json",
+    "hooks/",
+    "bin/",
+    "server/",
+    "skills/",
+    "locales/",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "kimi.plugin.template.json"
+  ],
+  "scripts": {
+    "mcp": "node bin/agentos-local.js mcp",
+    "mcp:delivery": "node bin/agentos-local.js mcp --profile delivery",
+    "ui": "node bin/agentos-local.js ui",
+    "scan": "node bin/agentos-local.js scan",
+    "cli": "node server/cli.js",
+    "test": "node --test test/session-review.test.js && node test/run-tests.js && node test/manifest-smoke.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TiallaGames/agentos-local"
+  },
+  "homepage": "https://tialla.org/agentos/",
+  "license": "MIT"
+}

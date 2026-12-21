@@ -1,0 +1,312 @@
+{
+  "$schema": "external-endpoints.schema.json",
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "local.loopback",
+      "category": "local",
+      "hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "activation": "A local runtime, callback, development backend, MCP server, or media service is started or configured.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "local-request-content",
+        "local-auth-callback",
+        "health-metadata"
+      ],
+      "retentionController": "The user or operator of the local process",
+      "sourceAreas": [
+        "LLATIA.Agent/Mcp",
+        "LLATIA.Agent/Providers",
+        "LLATIA.Server",
+        "LLATIA/Services/Media"
+      ]
+    },
+    {
+      "id": "accounts.tialla",
+      "category": "auth-gateway",
+      "hosts": [
+        "tialla.org"
+      ],
+      "activation": "The user signs in, registers, requests a verification code, or opens account management. Signed-in device sessions may refresh periodically.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "account-metadata",
+        "login-credentials",
+        "verification-code",
+        "second-factor-code",
+        "session-token"
+      ],
+      "retentionController": "TIALLA identity service",
+      "sourceAreas": [
+        "LLATIA.Core/Identity",
+        "LLATIA.Electron/src/Settings.tsx"
+      ]
+    },
+    {
+      "id": "models.cloud",
+      "category": "model",
+      "hosts": [
+        "api.anthropic.com",
+        "api.arcee.ai",
+        "api.deepseek.com",
+        "api.kilo.ai",
+        "api.kimi.com",
+        "api.minimax.io",
+        "api.minimaxi.com",
+        "api.moonshot.ai",
+        "api.moonshot.cn",
+        "api.openai.com",
+        "api.x.ai",
+        "api.xiaomimimo.com",
+        "api.z.ai",
+        "chatgpt.com",
+        "dashscope.aliyuncs.com",
+        "generativelanguage.googleapis.com",
+        "inference-api.nousresearch.com",
+        "integrate.api.nvidia.com",
+        "ollama.com",
+        "openrouter.ai",
+        "router.huggingface.co"
+      ],
+      "activation": "The user connects and selects the corresponding cloud model route and submits a request.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "prompt",
+        "conversation-context",
+        "selected-memory",
+        "attachments",
+        "tool-results",
+        "account-metadata"
+      ],
+      "retentionController": "The selected model provider under its current terms and privacy policy",
+      "sourceAreas": [
+        "LLATIA.Agent/Providers",
+        "LLATIA.Core/Ai",
+        "LLATIA/Services/Agent"
+      ]
+    },
+    {
+      "id": "web.search",
+      "category": "search",
+      "hosts": [
+        "api.search.brave.com",
+        "api.tavily.com",
+        "html.duckduckgo.com"
+      ],
+      "activation": "The user enables or invokes web search; SearXNG and other custom hosts are user configured.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "search-query",
+        "requested-url",
+        "network-metadata"
+      ],
+      "retentionController": "The selected search service or user-configured SearXNG operator",
+      "sourceAreas": [
+        "LLATIA.Agent/Web",
+        "LLATIA.Core/Web"
+      ]
+    },
+    {
+      "id": "accounts.gateway",
+      "category": "auth-gateway",
+      "hosts": [
+        "auth.openai.com",
+        "claude.ai",
+        "console.anthropic.com",
+        "platform.claude.com",
+        "portal.nousresearch.com"
+      ],
+      "activation": "The user starts the associated sign-in/device flow or connects a remote gateway.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "oauth-device-code",
+        "authorization-code",
+        "token-request",
+        "account-metadata",
+        "gateway-content"
+      ],
+      "retentionController": "The selected identity or gateway operator",
+      "sourceAreas": [
+        "LLATIA.Agent/Providers",
+        "LLATIA/Services/Agent"
+      ]
+    },
+    {
+      "id": "voice.media.cloud",
+      "category": "voice-media",
+      "hosts": [
+        "api.deepinfra.com",
+        "api.elevenlabs.io",
+        "api.groq.com",
+        "api.mistral.ai",
+        "ark.cn-beijing.volces.com"
+      ],
+      "activation": "The user configures and invokes a cloud speech, image, or video operation.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "audio",
+        "transcript",
+        "voice-settings",
+        "image-prompt",
+        "video-prompt",
+        "generated-media"
+      ],
+      "retentionController": "The selected speech or media provider",
+      "sourceAreas": [
+        "LLATIA/Services/Voice",
+        "LLATIA/Services/Media"
+      ]
+    },
+    {
+      "id": "messaging.connectors",
+      "category": "messaging",
+      "hosts": [
+        "api.sgroup.qq.com",
+        "api.x.com",
+        "api.telegram.org",
+        "bots.qq.com",
+        "discord.com",
+        "homeassistant.local",
+        "slack.com"
+      ],
+      "activation": "The user configures, enables, and invokes the corresponding connector or local Home Assistant instance.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "message-content",
+        "recipient-id",
+        "connector-command",
+        "home-automation-command",
+        "network-metadata"
+      ],
+      "retentionController": "The connector service, message recipients, or local Home Assistant operator",
+      "sourceAreas": [
+        "LLATIA.Agent/Discord",
+        "LLATIA.Agent/HomeAssistant",
+        "LLATIA/Services/Messaging"
+      ]
+    },
+    {
+      "id": "repository.github",
+      "category": "user-configured",
+      "hosts": [
+        "api.github.com"
+      ],
+      "activation": "The user connects GitHub and invokes a repository or pull request operation.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "repository-metadata",
+        "pull-request-content",
+        "credentials-if-configured"
+      ],
+      "retentionController": "GitHub under the connected account's terms and policies",
+      "sourceAreas": [
+        "LLATIA.Agent/GitHub"
+      ]
+    },
+    {
+      "id": "content.embeds",
+      "category": "embed",
+      "hosts": [
+        "assets.pinterest.com",
+        "maps.google.com",
+        "open.spotify.com",
+        "platform.twitter.com",
+        "player.vimeo.com",
+        "www.instagram.com",
+        "www.openstreetmap.org",
+        "www.tiktok.com",
+        "www.youtube-nocookie.com"
+      ],
+      "activation": "The user opens content whose rich preview is rendered by the named service.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "content-identifier",
+        "map-query",
+        "network-metadata"
+      ],
+      "retentionController": "The selected embed or map operator",
+      "sourceAreas": [
+        "LLATIA/Controls/AgentRichEmbedMatcher.cs"
+      ]
+    },
+    {
+      "id": "catalogs.updates",
+      "category": "catalog-update",
+      "hosts": [
+        "github.com",
+        "models.dev",
+        "codeload.github.com"
+      ],
+      "activation": "Refresh catalog in Models settings requests public model metadata. Check now in About queries the configured signed release channel or source checkout remote.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "application-version",
+        "catalog-query",
+        "network-metadata"
+      ],
+      "retentionController": "The catalog or release host",
+      "sourceAreas": [
+        "LLATIA.Agent/Providers/ModelMetadataCatalog.cs",
+        "LLATIA/Services/LlatiaDesktopMaintenanceService.cs"
+      ]
+    },
+    {
+      "id": "documentation.links",
+      "category": "documentation",
+      "hosts": [
+        "aistudio.google.com",
+        "app.tavily.com",
+        "bailian.console.aliyun.com",
+        "console.groq.com",
+        "console.mistral.ai",
+        "console.x.ai",
+        "deepinfra.com",
+        "dev.epicgames.com",
+        "docs.avaloniaui.net",
+        "docs.claude.com",
+        "docs.searxng.org",
+        "elevenlabs.io",
+        "hermes-agent.nousresearch.com",
+        "huggingface.co",
+        "platform.deepseek.com",
+        "platform.minimax.io",
+        "platform.openai.com",
+        "www.minimax.io"
+      ],
+      "activation": "The user explicitly opens provider, credential, MCP, or framework documentation in the default browser.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "network-metadata"
+      ],
+      "retentionController": "The documentation site operator",
+      "sourceAreas": [
+        "LLATIA.Agent/Mcp",
+        "LLATIA/Services/Agent",
+        "LLATIA/ViewLocator.cs"
+      ]
+    },
+    {
+      "id": "endpoint.user-configured",
+      "category": "user-configured",
+      "hosts": [
+        "<user-configured>"
+      ],
+      "activation": "The user supplies a custom provider, gateway, SearXNG, MCP, browser, or media endpoint and invokes it.",
+      "enabledByDefault": false,
+      "dataClasses": [
+        "feature-specific-request-data",
+        "credentials-if-configured",
+        "network-metadata"
+      ],
+      "retentionController": "The user-selected endpoint operator",
+      "sourceAreas": [
+        "LLATIA.Agent",
+        "LLATIA.Core",
+        "LLATIA/Services"
+      ]
+    }
+  ]
+}

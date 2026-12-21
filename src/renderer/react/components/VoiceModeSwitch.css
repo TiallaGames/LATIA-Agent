@@ -1,0 +1,5 @@
+.cy-voice-mode{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--cy-border-color, #d9d9df);border-radius:9px;flex-wrap:wrap}
+.cy-voice-mode button{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:6px;padding:5px 7px;color:inherit;background:transparent;font:inherit;font-size:12px;cursor:pointer}
+.cy-voice-mode button.is-active{background:var(--cy-accent-soft,rgba(121,104,220,.16));color:var(--cy-accent,#7968dc)}
+.cy-voice-mode button:disabled{opacity:.5;cursor:default}
+.cy-voice-mode button:focus-visible{outline:2px solid currentColor;outline-offset:1px}

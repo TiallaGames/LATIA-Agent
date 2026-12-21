@@ -1,0 +1,34 @@
+{
+  "$schema": "distribution-manifest.schema.json",
+  "schemaVersion": 1,
+  "product": "LLATIA Desktop",
+  "licenseStrategy": {
+    "kind": "MIT",
+    "status": "confirmed"
+  },
+  "telemetry": {
+    "automaticUploadImplemented": false,
+    "defaultEnabled": false,
+    "collectorEndpoint": null
+  },
+  "requiredReleaseFiles": [
+    "LICENSE",
+    "NOTICE.txt",
+    "SBOM.cdx.json",
+    "THIRD_PARTY_NOTICES.md",
+    "PRIVACY.md",
+    "DATA_FLOW.md",
+    "SECURITY.md",
+    "VERSION.json"
+  ],
+  "forbiddenModelExtensions": [
+    ".ckpt",
+    ".gguf",
+    ".mlmodel",
+    ".onnx",
+    ".pt",
+    ".pth",
+    ".safetensors",
+    ".tflite"
+  ]
+}

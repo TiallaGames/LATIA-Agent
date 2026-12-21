@@ -1,0 +1,10 @@
+{
+  "source": "assets/latia/app-icon-reference.png",
+  "crop": {
+    "left": 292,
+    "top": 0,
+    "width": 370,
+    "height": 370
+  },
+  "method": "Crop and resize original pixels only. No generated redraw, pose, expression or style change."
+}

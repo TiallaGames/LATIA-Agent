@@ -1,0 +1,5 @@
+AgentOS Local 0.5.0 · TIALLA · MIT
+Source: https://github.com/TiallaGames/agentos-local
+Bundled runtime for LATIA. latia-worker.mjs restricts model tool calls to previews;
+user-approved cleanup runs through the original local review UI.
+This directory contains runtime source only, no credentials or user data.

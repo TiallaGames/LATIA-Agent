@@ -1,0 +1,3 @@
+import { createAppUpdateService, type AppUpdaterLike, type AppUpdateService } from "./app-update-service";
+export function createGitHubAppUpdateService(options: { currentVersion: string; isPackaged: boolean }): AppUpdateService { const updater: AppUpdaterLike = {autoDownload:false,autoInstallOnAppQuit:false,allowPrerelease:false,on(){},async checkForUpdates(){},async downloadUpdate(){},quitAndInstall(){}}; return createAppUpdateService({updater,currentVersion:options.currentVersion,isPackaged:false}); }
+export function scheduleStartupUpdateCheck(_service: AppUpdateService, _delayMs?: number, _intervalMs?: number) { return () => {}; }

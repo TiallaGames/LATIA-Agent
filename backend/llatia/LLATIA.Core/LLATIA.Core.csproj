@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <ProjectReference Include="..\LLATIA.PluginSdk\LLATIA.PluginSdk.csproj" />
+    <ProjectReference Include="..\LLATIA.Trust\LLATIA.Trust.csproj" />
+    
+    <ProjectReference Include="$(LlatiaLlamaSharpProject)" AdditionalProperties="$(LlatiaLlamaSharpBuildProperties)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    
+    <Content Include="..\config\prompts\memory\*.prompt.md" Link="config\prompts\memory\%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    
+    <Content Include="..\config\prompts\context\*.prompt.md" Link="config\prompts\context\%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    
+    <Content Include="..\config\architecture\capability-manifest.json" Link="config\architecture\capability-manifest.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HtmlAgilityPack" />
+    <PackageReference Include="LiteDB" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+  </ItemGroup>
+
+  <Target Name="ValidateLlatiaLlamaSharpSource" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(LlatiaLlamaSharpSource)\LLama\LLamaSharp.csproj')"
+           Text="The matching LLamaSharp source checkout is required. See README.md and set LlatiaLlamaSharpSource if the checkout is elsewhere." />
+  </Target>
+</Project>

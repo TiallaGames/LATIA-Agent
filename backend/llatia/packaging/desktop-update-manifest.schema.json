@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://llatia.example/schemas/desktop-update-manifest.schema.json",
+  "title": "LLATIA Desktop signed update manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "channel",
+    "releaseId",
+    "version",
+    "publishedAtUtc",
+    "expiresAtUtc",
+    "minimumUpdaterVersion",
+    "releaseNotesUri",
+    "rollout",
+    "artifact",
+    "packagedArtifact"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "channel": { "enum": ["rc", "canary", "stable"] },
+    "releaseId": {
+      "type": "string",
+      "maxLength": 121,
+      "pattern": "^[0-9A-Za-z][0-9A-Za-z._+-]{0,79}@[0-9a-f]{40}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "publishedAtUtc": { "type": "string", "format": "date-time" },
+    "expiresAtUtc": { "type": "string", "format": "date-time" },
+    "minimumUpdaterVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?$"
+    },
+    "releaseNotesUri": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "rollout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["percentage", "seed"],
+      "properties": {
+        "percentage": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "seed": { "type": "string", "pattern": "^[0-9a-f]{32,64}$" }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uri",
+        "fileName",
+        "length",
+        "sha256",
+        "signatureBase64",
+        "entryPoint",
+        "authenticodePublisherSha256"
+      ],
+      "properties": {
+        "uri": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "fileName": { "type": "string", "pattern": "^[A-Za-z0-9._-]+\\.zip$" },
+        "length": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "signatureBase64": { "type": "string", "minLength": 344, "maxLength": 2048 },
+        "entryPoint": { "const": "LLATIA.Desktop.exe" },
+        "authenticodePublisherSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "packagedArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uri",
+        "fileName",
+        "length",
+        "sha256",
+        "signatureBase64",
+        "identityName",
+        "publisher",
+        "version",
+        "processorArchitecture",
+        "authenticodePublisherSha256"
+      ],
+      "properties": {
+        "uri": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "fileName": { "type": "string", "pattern": "^[A-Za-z0-9._-]+\\.msix$" },
+        "length": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "signatureBase64": { "type": "string", "minLength": 344, "maxLength": 2048 },
+        "identityName": { "type": "string", "pattern": "^[A-Za-z0-9.-]{3,50}$" },
+        "publisher": { "type": "string", "minLength": 1, "maxLength": 8192 },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "processorArchitecture": { "const": "x64" },
+        "authenticodePublisherSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

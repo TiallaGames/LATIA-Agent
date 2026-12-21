@@ -1,0 +1,20 @@
+{
+  "identity": "LATIA",
+  "source": "assets/latia/app-icon-original-crop.png",
+  "reference": "assets/latia/app-icon-reference.png",
+  "method": "original-pixel crop and resize",
+  "padding": 16,
+  "desktop": "transparent",
+  "mobileBackground": "#faf5fc",
+  "windowsSizes": [
+    16,
+    24,
+    32,
+    48,
+    64,
+    128,
+    256
+  ],
+  "iosSlots": 18,
+  "androidAdaptiveForeground": 432
+}

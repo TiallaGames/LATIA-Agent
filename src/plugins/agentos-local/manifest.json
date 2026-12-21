@@ -1,0 +1,13 @@
+{
+  "apiVersion": 1,
+  "id": "agentos-local",
+  "name": "AgentOS · 工作区整理",
+  "version": "0.5.0",
+  "description": "登记 AI 产出、保留真实交付物，累计审核临时文件；清理通过可恢复隔离与用户确认完成。",
+  "author": "TIALLA",
+  "entry": "index.js",
+  "settingsPanel": "panel.html",
+  "settingsSection": "plugins",
+  "defaultEnabled": true,
+  "deps": ["workspace", "conversations", "llm"]
+}

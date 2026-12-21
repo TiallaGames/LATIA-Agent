@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://llatia.example/schemas/desktop-update-signature.schema.json",
+  "title": "LLATIA Desktop detached update signature",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "keyId", "algorithm", "signatureBase64"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "keyId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+    "algorithm": { "const": "rsa-pss-sha256" },
+    "signatureBase64": { "type": "string", "minLength": 344, "maxLength": 2048 }
+  }
+}

@@ -1,0 +1,50 @@
+appId: com.tialla.llatia
+productName: LLATIA
+publish: null
+directories:
+  output: release-mac
+asar: true
+electronDist: node_modules/electron/dist
+asarUnpack:
+  - '**/node_modules/sharp/**'
+  - '**/node_modules/@img/**'
+  - '**/node_modules/@ast-grep/**'
+  - '**/node_modules/@playwright/**'
+  - '**/node_modules/playwright/**'
+  - '**/node_modules/playwright-core/**'
+  - '**/dist/main/main/filesystem-mcp.mjs'
+files:
+  - dist/**/*
+  - '!**/*.map'
+  - '!dist/components/**/*'
+  - '!dist/sim/**/*'
+  - '!**/onnxruntime-node/bin/napi-v3/win32/**/*'
+  - '!**/onnxruntime-node/bin/napi-v3/linux/**/*'
+  - package.json
+  - assets/**/*
+  - '!assets/models/**/*'
+  - vendor/**/*
+  - '!vendor/srt-win/**/*'
+  - '!vendor/latia-skills/**/*'
+extraResources:
+  - from: prompts
+    to: prompts
+  - from: skills
+    to: skills
+  - from: LICENSE
+    to: notices/LICENSE
+  - from: THIRD_PARTY_NOTICES.md
+    to: notices/THIRD_PARTY_NOTICES.md
+  - from: resources/llatia
+    to: llatia
+mac:
+  icon: assets/llatia.icns
+  extendInfo:
+    NSDocumentsFolderUsageDescription: 用于在你授权的设备互联任务中创建独立工作目录。
+  # scripts/llatia/package-macos.mjs selects a configured certificate or ad-hoc.
+  signIgnore:
+    - "Contents/Resources/llatia/PluginHost/.*"
+  category: public.app-category.developer-tools
+  target:
+    - target: dir
+      arch: arm64

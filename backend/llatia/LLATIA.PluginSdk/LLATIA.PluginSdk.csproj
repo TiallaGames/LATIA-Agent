@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>LLATIA.PluginSdk</PackageId>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Description>Versioned out-of-process plugin contracts for LLATIA Desktop.</Description>
+  </PropertyGroup>
+</Project>

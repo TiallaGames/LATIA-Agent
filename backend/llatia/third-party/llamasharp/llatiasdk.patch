@@ -1,0 +1,1217 @@
+diff --git a/LLama/Abstractions/IContextParams.cs b/LLama/Abstractions/IContextParams.cs
+index 327bc4c2..9a49e648 100644
+--- a/LLama/Abstractions/IContextParams.cs
++++ b/LLama/Abstractions/IContextParams.cs
+@@ -153,4 +153,14 @@ public interface IContextParams
+     ///       ref: https://github.com/ggml-org/llama.cpp/pull/13845#issuecomment-2924800573
+     /// </remarks>
+     bool? SwaFull { get; }
++
++    /// <summary>
++    /// Maximum number of outputs in a single ubatch. Null (or 0) means n_batch.
++    /// </summary>
++    uint? OutputsMax { get; }
++
++    /// <summary>
++    /// Disable the native performance timings. Null keeps the llama.cpp default.
++    /// </summary>
++    bool? NoPerf { get; }
+ }
+\ No newline at end of file
+diff --git a/LLama/Abstractions/IModelParams.cs b/LLama/Abstractions/IModelParams.cs
+index 49af0900..7c1d586d 100644
+--- a/LLama/Abstractions/IModelParams.cs
++++ b/LLama/Abstractions/IModelParams.cs
+@@ -88,6 +88,43 @@ namespace LLama.Abstractions
+         /// Override specific metadata items in the model
+         /// </summary>
+         List<MetadataOverride> MetadataOverrides { get; }
++
++        /// <summary>
++        /// Use extra buffer types, which allows backends to repack weights into a layout they can
++        /// run faster (notably CPU repacking of quantized weights). Null keeps the llama.cpp default.
++        /// </summary>
++        bool? UseExtraBufferTypes { get; }
++
++        /// <summary>
++        /// Bypass the host buffer so extra buffer types can be used. Null keeps the llama.cpp default.
++        /// </summary>
++        /// <remarks>Advanced: intended for backends that can consume device memory directly.</remarks>
++        bool? NoHostBuffer { get; }
++
++        /// <summary>
++        /// Only load metadata and SIMULATE the memory allocations, without allocating them. Null keeps
++        /// the llama.cpp default.
++        /// </summary>
++        /// <remarks>Advanced: a model loaded this way cannot run inference — it exists to measure the
++        /// memory a configuration would need.</remarks>
++        bool? NoAlloc { get; }
++
++        /// <summary>
++        /// Load the model's MTP (multi token prediction) layers, when it has any. Null keeps the
++        /// llama.cpp default.
++        /// </summary>
++        bool? LoadMtpLayers { get; }
++
++        /// <summary>
++        /// Backend device names (as reported by <c>ggml_backend_dev_name</c>, e.g. "CUDA0") to offload
++        /// onto, in order. Empty means every available device, which is llama.cpp's own default.
++        /// </summary>
++        /// <remarks>
++        /// Naming devices rather than holding their pointers is deliberate: the pointer list has to
++        /// stay valid for the whole load, and device indices shift when a GPU is added, removed or
++        /// disabled. A name that no longer resolves is skipped rather than mispointing the load.
++        /// </remarks>
++        List<string> Devices { get; }
+     }
+ 
+     /// <summary>
+diff --git a/LLama/Common/ModelParams.cs b/LLama/Common/ModelParams.cs
+index 4579dbaf..43c9220a 100644
+--- a/LLama/Common/ModelParams.cs
++++ b/LLama/Common/ModelParams.cs
+@@ -68,7 +68,7 @@ namespace LLama.Common
+         public TensorSplitsCollection TensorSplits { get; set; } = new();
+ 
+         /// <inheritdoc />
+-        public bool CheckTensors { get; }
++        public bool CheckTensors { get; set; }
+ 
+         /// <inheritdoc />
+         public List<MetadataOverride> MetadataOverrides { get; set; } = new();
+@@ -131,6 +131,27 @@ namespace LLama.Common
+         /// <inheritdoc />
+         public bool? KVUnified { get; set; }
+ 
++        /// <inheritdoc />
++        public uint? OutputsMax { get; set; }
++
++        /// <inheritdoc />
++        public bool? NoPerf { get; set; }
++
++        /// <inheritdoc />
++        public bool? UseExtraBufferTypes { get; set; }
++
++        /// <inheritdoc />
++        public bool? NoHostBuffer { get; set; }
++
++        /// <inheritdoc />
++        public bool? NoAlloc { get; set; }
++
++        /// <inheritdoc />
++        public bool? LoadMtpLayers { get; set; }
++
++        /// <inheritdoc />
++        public List<string> Devices { get; set; } = new();
++
+         /// <summary>
+         /// `Encoding` cannot be directly JSON serialized, instead store the name as a string which can
+         /// </summary>
+diff --git a/LLama/Extensions/IContextParamsExtensions.cs b/LLama/Extensions/IContextParamsExtensions.cs
+index be76b351..8ba820dd 100644
+--- a/LLama/Extensions/IContextParamsExtensions.cs
++++ b/LLama/Extensions/IContextParamsExtensions.cs
+@@ -70,6 +70,10 @@ namespace LLama.Extensions
+                 result.op_offload = @params.OpOffload.Value;
+             if (@params.KVUnified.HasValue)
+                 result.kv_unified = @params.KVUnified.Value;
++            if (@params.OutputsMax.HasValue)
++                result.n_outputs_max = @params.OutputsMax.Value;
++            if (@params.NoPerf.HasValue)
++                result.no_perf = @params.NoPerf.Value;
+         }
+ 
+         private static int Threads(int? value)
+diff --git a/LLama/Extensions/IModelParamsExtensions.cs b/LLama/Extensions/IModelParamsExtensions.cs
+index 9f41f356..ea8d8982 100644
+--- a/LLama/Extensions/IModelParamsExtensions.cs
++++ b/LLama/Extensions/IModelParamsExtensions.cs
+@@ -36,17 +36,28 @@ public static class IModelParamsExtensions
+         if (@params.SplitMode.HasValue)
+             result.split_mode = @params.SplitMode.Value;
+ 
+-        result.use_mlock = @params.UseMemoryLock;
+-        result.use_mmap = @params.UseMemorymap;
+-        result.use_direct_io = @params.UseDirectIO;
++        result.load_mode = ToLoadMode(@params);
+         result.vocab_only = @params.VocabOnly;
+         result.check_tensors = @params.CheckTensors;
+ 
++        // Null means "whatever llama_model_default_params() chose" — only write when the caller has
++        // an opinion, so a future change to the native defaults is not silently overridden here.
++        if (@params.UseExtraBufferTypes.HasValue)
++            result.use_extra_bufts = @params.UseExtraBufferTypes.Value;
++        if (@params.NoHostBuffer.HasValue)
++            result.no_host = @params.NoHostBuffer.Value;
++        if (@params.NoAlloc.HasValue)
++            result.no_alloc = @params.NoAlloc.Value;
++        if (@params.LoadMtpLayers.HasValue)
++            result.load_mtp = @params.LoadMtpLayers.Value;
++
+         unsafe
+         {
+             result.tensor_split = (float*)disposer.Add(@params.TensorSplits.Pin()).Pointer;
+         }
+ 
++        result.devices = ResolveDevices(@params.Devices, disposer);
++
+         // Add tensor buffer overrides
+         unsafe
+         {
+@@ -102,6 +113,76 @@ public static class IModelParamsExtensions
+         return disposer;
+     }
+ 
++    /// <summary>
++    /// Collapse the historical three-boolean surface (UseMemorymap / UseMemoryLock / UseDirectIO)
++    /// into llama.cpp's single <c>llama_load_mode</c>. Precedence mirrors the old native behaviour:
++    /// direct IO took precedence over mmap when both were requested, and mlock composes with mmap.
++    /// </summary>
++    private static LLamaLoadMode ToLoadMode(IModelParams @params)
++    {
++        if (@params.UseDirectIO)
++            return LLamaLoadMode.DirectIO;
++
++        if (@params.UseMemorymap && @params.UseMemoryLock)
++            return LLamaLoadMode.MmapMlock;
++
++        if (@params.UseMemoryLock)
++            return LLamaLoadMode.Mlock;
++
++        if (@params.UseMemorymap)
++            return LLamaLoadMode.Mmap;
++
++        return LLamaLoadMode.None;
++    }
++
++    /// <summary>
++    /// Turn requested device NAMES into the NULL-terminated pointer array llama.cpp expects, pinned
++    /// for the lifetime of the load. Returns IntPtr.Zero when nothing was requested or nothing
++    /// matched, which is llama.cpp's "use every available device".
++    /// </summary>
++    /// <remarks>
++    /// Unknown names are skipped rather than throwing. The list is user-editable and outlives any
++    /// particular machine state — a profile naming CUDA1 should still load on a single-GPU box, just
++    /// without that device, instead of refusing to start.
++    /// </remarks>
++    private static IntPtr ResolveDevices(List<string> requested, GroupDisposable disposer)
++    {
++        if (requested is not { Count: > 0 })
++            return IntPtr.Zero;
++
++        var available = new Dictionary<string, IntPtr>(StringComparer.OrdinalIgnoreCase);
++        var count = NativeApi.ggml_backend_dev_count();
++        for (nuint i = 0; i < count; i++)
++        {
++            var dev = NativeApi.ggml_backend_dev_get(i);
++            var name = NativeApi.ggml_backend_dev_name(dev);
++            if (!string.IsNullOrEmpty(name))
++                available[name!] = dev;
++        }
++
++        var resolved = new List<IntPtr>(requested.Count);
++        foreach (var name in requested)
++        {
++            if (!string.IsNullOrWhiteSpace(name)
++                && available.TryGetValue(name.Trim(), out var dev)
++                && !resolved.Contains(dev))
++                resolved.Add(dev);
++        }
++
++        if (resolved.Count == 0)
++            return IntPtr.Zero;
++
++        // One extra slot for the NULL terminator llama.cpp scans for.
++        var array = new IntPtr[resolved.Count + 1];
++        resolved.CopyTo(array);
++        array[^1] = IntPtr.Zero;
++
++        unsafe
++        {
++            return (IntPtr)disposer.Add(array.AsMemory().Pin()).Pointer;
++        }
++    }
++
+     /// <summary>
+     /// Get a map from name of device (`ggml_backend_buft_name`) to the device type (`ggml_backend_dev_buffer_type`)
+     /// </summary>
+diff --git a/LLama/LLamaEmbedder.cs b/LLama/LLamaEmbedder.cs
+index 5f6a2878..1744a432 100644
+--- a/LLama/LLamaEmbedder.cs
++++ b/LLama/LLamaEmbedder.cs
+@@ -76,79 +76,90 @@ public sealed partial class LLamaEmbedder
+             Context.Dispose();
+ 
+         Context = _weights.CreateContext(_params, _logger);
+-        Context.NativeHandle.SetEmbeddings(true);
+ 
+-        // Add all of the tokens to the batch
+-        var tokens = Context.Tokenize(input, special: true);
+-        if (tokens.Length > Context.ContextSize)
+-            throw new ArgumentException($"Embedding prompt is longer than the context window ({tokens.Length} > {Context.ContextSize})", nameof(input));
++        // The context is a fresh native allocation (KV cache + compute buffers) and this instance
++        // stays rooted on `Context`, so its SafeHandle finalizer can never run while the embedder
++        // lives. Without try/finally, every cancellation or evaluation error strands the whole
++        // native context until the NEXT call's dispose-guard above — and callers that tear the
++        // embedder down after a failure leak it outright.
++        try
++        {
++            Context.NativeHandle.SetEmbeddings(true);
+ 
+-        // Check if we should cancel the work, just before doing anything expensive (encode/decode)
+-        cancellationToken.ThrowIfCancellationRequested();
++            // Add all of the tokens to the batch
++            var tokens = Context.Tokenize(input, special: true);
++            if (tokens.Length > Context.ContextSize)
++                throw new ArgumentException($"Embedding prompt is longer than the context window ({tokens.Length} > {Context.ContextSize})", nameof(input));
+ 
+-        // Evaluate prompt in batch-size chunks
+-        var n_past = 0;
+-        var batch = new LLamaBatch();
+-        var batchSize = (int)Context.Params.BatchSize;
+-        for (var i = 0; i < tokens.Length; i += batchSize)
+-        {
+-            var n_eval = tokens.Length - i;
+-            if (n_eval > batchSize)
+-                n_eval = batchSize;
++            // Check if we should cancel the work, just before doing anything expensive (encode/decode)
++            cancellationToken.ThrowIfCancellationRequested();
++
++            // Evaluate prompt in batch-size chunks
++            var n_past = 0;
++            var batch = new LLamaBatch();
++            var batchSize = (int)Context.Params.BatchSize;
++            for (var i = 0; i < tokens.Length; i += batchSize)
++            {
++                var n_eval = tokens.Length - i;
++                if (n_eval > batchSize)
++                    n_eval = batchSize;
++
++                batch.Clear();
++                batch.AddRange(tokens.AsSpan(i, n_eval), n_past, LLamaSeqId.Zero, true);
++                n_past += n_eval;
++
++                // Run model
++                switch (Context.NativeHandle.ModelHandle.HasEncoder, Context.NativeHandle.ModelHandle.HasDecoder)
++                {
++                    case (true, false):
++                        {
++                            var result = await Context.EncodeAsync(batch, cancellationToken);
++                            if (result != EncodeResult.Ok)
++                                throw new RuntimeError($"Failed to encode: {result}");
++                            break;
++                        }
++
++                    case (false, true):
++                        {
++                            var result = await Context.DecodeAsync(batch, cancellationToken);
++                            if (result != DecodeResult.Ok)
++                                throw new RuntimeError($"Failed to decode: {result}");
++                            break;
++                        }
++
++                    default:
++                        throw new NotSupportedException("Unsupported model type");
++                }
++            }
+ 
+-            batch.Clear();
+-            batch.AddRange(tokens.AsSpan(i, n_eval), n_past, LLamaSeqId.Zero, true);
+-            n_past += n_eval;
++            // Extract results
++            var poolingType = Context.NativeHandle.PoolingType;
++            var resultsCount = poolingType == LLamaPoolingType.None ? tokens.Length : 1;
++            var results = new List<float[]>(resultsCount);
+ 
+-            // Run model
+-            switch (Context.NativeHandle.ModelHandle.HasEncoder, Context.NativeHandle.ModelHandle.HasDecoder)
++            if (poolingType == LLamaPoolingType.None)
+             {
+-                case (true, false):
+-                    {
+-                        var result = await Context.EncodeAsync(batch, cancellationToken);
+-                        if (result != EncodeResult.Ok)
+-                            throw new RuntimeError($"Failed to encode: {result}");
+-                        break;
+-                    }
+-
+-                case (false, true):
+-                    {
+-                        var result = await Context.DecodeAsync(batch, cancellationToken);
+-                        if (result != DecodeResult.Ok)
+-                            throw new RuntimeError($"Failed to decode: {result}");
+-                        break;
+-                    }
+-
+-                default:
+-                    throw new NotSupportedException("Unsupported model type");
++                var positions = batch.GetLogitPositions();
++                foreach (var (_, pos) in positions)
++                    results.Add(Context.NativeHandle.GetEmbeddingsIth(pos).ToArray());
++            }
++            else
++            {
++                results.Add(Context.NativeHandle.GetEmbeddingsSeq(LLamaSeqId.Zero).ToArray());
+             }
+-        }
+ 
+-        // Extract results
+-        var poolingType = Context.NativeHandle.PoolingType;
+-        var resultsCount = poolingType == LLamaPoolingType.None ? tokens.Length : 1;
+-        var results = new List<float[]>(resultsCount);
++            // Normalize the embeddings vector
++            // https://github.com/ggerganov/llama.cpp/blob/2891c8aa9af17f4ff636ff3868bc34ff72b56e25/examples/embedding/embedding.cpp#L92
++            foreach (var embedding in results)
++            {
++                embedding.EuclideanNormalization();
++            }
+ 
+-        if (poolingType == LLamaPoolingType.None)
+-        {
+-            var positions = batch.GetLogitPositions();
+-            foreach (var (_, pos) in positions)
+-                results.Add(Context.NativeHandle.GetEmbeddingsIth(pos).ToArray());
++            return (results, tokens.Length);
+         }
+-        else
+-        {
+-            results.Add(Context.NativeHandle.GetEmbeddingsSeq(LLamaSeqId.Zero).ToArray());
+-        }
+-
+-        // Normalize the embeddings vector
+-        // https://github.com/ggerganov/llama.cpp/blob/2891c8aa9af17f4ff636ff3868bc34ff72b56e25/examples/embedding/embedding.cpp#L92
+-        foreach (var embedding in results)
++        finally
+         {
+-            embedding.EuclideanNormalization();
++            Context.Dispose();
+         }
+-
+-        Context.Dispose();
+-
+-        return (results, tokens.Length);
+     }
+ }
+\ No newline at end of file
+diff --git a/LLama/LLamaSharp.csproj b/LLama/LLamaSharp.csproj
+index a81e239e..86b26e92 100644
+--- a/LLama/LLamaSharp.csproj
++++ b/LLama/LLamaSharp.csproj
+@@ -44,12 +44,12 @@
+   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+     <PackageReference Include="IsExternalInit" Version="1.0.3" PrivateAssets="all" />
+     <PackageReference Include="System.Memory" Version="4.6.3" PrivateAssets="all" />
+-    <PackageReference Include="System.Text.Json" Version="10.0.9" />
+   </ItemGroup>
+ 
+   <ItemGroup>
++    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+     <PackageReference Include="CommunityToolkit.HighPerformance" Version="8.4.2" />
+-    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.9" />
++    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.16" />
+     <PackageReference Include="Microsoft.Bcl.Memory" Version="10.0.9" />
+     <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.7.0" />
+     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.9" />
+@@ -99,4 +99,4 @@
+     <MSBuild Projects="$(MSBuildProjectFile)" Targets="CheckReleaseBinaries" Properties="TargetFramework=$(FirstTargetFramework)" />
+   </Target>
+     
+-</Project>
+\ No newline at end of file
++</Project>
+diff --git a/LLama/Native/GGMLType.cs b/LLama/Native/GGMLType.cs
+index 8bd33211..e953cdc9 100644
+--- a/LLama/Native/GGMLType.cs
++++ b/LLama/Native/GGMLType.cs
+@@ -1,8 +1,13 @@
+-﻿namespace LLama.Native;
++namespace LLama.Native;
+ 
+ /// <summary>
+ /// Possible GGML quantisation types
+ /// </summary>
++/// <remarks>
++/// Mirrors <c>enum ggml_type</c> in ggml.h. The numeric values are part of the native ABI and of
++/// the GGUF file format — they must match the pinned llama.cpp commit exactly. Gaps are values
++/// whose support was removed from gguf files; they are deliberately not reused.
++/// </remarks>
+ public enum GGMLType
+ {
+     /// <summary>
+@@ -16,65 +21,75 @@ public enum GGMLType
+     GGML_TYPE_F16 = 1,
+ 
+     /// <summary>
+-    /// 4 bit float
++    /// 4-bit round-to-nearest quantization (q). Each block has 32 weights.
++    /// Weight formula: w = q * block_scale. Legacy quantization method (not used widely as of today)
+     /// </summary>
+     GGML_TYPE_Q4_0 = 2,
+ 
+     /// <summary>
+-    /// 4 bit float
++    /// 4-bit round-to-nearest quantization (q). Each block has 32 weights.
++    /// Weight formula: w = q * block_scale + block_minimum. Legacy quantization method (not used widely as of today)
+     /// </summary>
+     GGML_TYPE_Q4_1 = 3,
+ 
+     // GGML_TYPE_Q4_2 = 4, support has been removed
+-    // GGML_TYPE_Q4_3 (5) support has been removed
++    // GGML_TYPE_Q4_3 = 5, support has been removed
+ 
+     /// <summary>
+-    /// 5 bit float
++    /// 5-bit round-to-nearest quantization (q). Each block has 32 weights.
++    /// Weight formula: w = q * block_scale. Legacy quantization method (not used widely as of today)
+     /// </summary>
+     GGML_TYPE_Q5_0 = 6,
+ 
+     /// <summary>
+-    /// 5 bit float
++    /// 5-bit round-to-nearest quantization (q). Each block has 32 weights.
++    /// Weight formula: w = q * block_scale + block_minimum. Legacy quantization method (not used widely as of today)
+     /// </summary>
+     GGML_TYPE_Q5_1 = 7,
+ 
+     /// <summary>
+-    /// 8 bit float
++    /// 8-bit round-to-nearest quantization (q). Each block has 32 weights.
++    /// Weight formula: w = q * block_scale. Legacy quantization method (used widely as of today)
+     /// </summary>
+     GGML_TYPE_Q8_0 = 8,
+ 
+     /// <summary>
+-    /// 8 bit float
++    /// 8-bit round-to-nearest quantization (q). Each block has 32 weights.
++    /// Weight formula: w = q * block_scale + block_minimum. Legacy quantization method (not used widely as of today)
+     /// </summary>
+     GGML_TYPE_Q8_1 = 9,
+ 
+-    // k-quantizations
+-
+     /// <summary>
+-    /// "type-1" 2-bit quantization in super-blocks containing 16 blocks, each block having 16 weight.
+-    /// Block scales and mins are quantized with 4 bits. This ends up effectively using 2.5625 bits per weight (bpw)
++    /// 2-bit quantization (q). Super-blocks with 16 blocks, each block has 16 weight.
++    /// Weight formula: w = q * block_scale (with 4-bit block scale) + block_minimum (with 4-bit block minimum).
++    /// Block scales and minimums are quantized with 4 bits. This ends up effectively using 2.5625 bits per weight (bpw)
+     /// </summary>
+     GGML_TYPE_Q2_K = 10,
+ 
+     /// <summary>
+-    /// "type-0" 3-bit quantization in super-blocks containing 16 blocks, each block having 16 weights.
+-    /// Scales are quantized with 6 bits. This end up using 3.4375 bpw.
++    /// 3-bit quantization (q). Super-blocks with 16 blocks, each block has 16 weights.
++    /// Weight formula: w = q * block_scale (with 6-bit block scale).
++    /// Block scales are quantized with 6 bits. This end up using 3.4375 bpw
+     /// </summary>
+     GGML_TYPE_Q3_K = 11,
+ 
+     /// <summary>
+-    /// "type-1" 4-bit quantization in super-blocks containing 8 blocks, each block having 32 weights.
+-    /// Scales and mins are quantized with 6 bits. This ends up using 4.5 bpw.
++    /// 4-bit quantization (q). Super-blocks with 8 blocks, each block has 32 weights.
++    /// Weight formula: w = q * block_scale (with 6-bit block scale) + block_minimum (with 6-bit block minimum).
++    /// Block scales and minimums are quantized with 6 bits. This ends up using 4.5 bpw
+     /// </summary>
+     GGML_TYPE_Q4_K = 12,
+ 
+     /// <summary>
+-    /// "type-1" 5-bit quantization. Same super-block structure as GGML_TYPE_Q4_K resulting in 5.5 bpw
++    /// 5-bit quantization (q). Super-blocks with 8 blocks, each block has 32 weights.
++    /// Weight formula: w = q * block_scale (with 6-bit block scale) + block_minimum (with 6-bit block minimum).
++    /// Block scales and minimums are quantized with 6 bits. This ends up using 5.5 bpw
+     /// </summary>
+     GGML_TYPE_Q5_K = 13,
+ 
+     /// <summary>
+-    /// "type-0" 6-bit quantization. Super-blocks with 16 blocks, each block having 16 weights.
++    /// 6-bit quantization (q). Super-blocks with 16 blocks, each block has 16 weights.
++    /// Weight formula: w = q * block_scale (with 8-bit block scale).
+     /// Scales are quantized with 8 bits. This ends up using 6.5625 bpw
+     /// </summary>
+     GGML_TYPE_Q6_K = 14,
+@@ -85,23 +100,121 @@ public enum GGMLType
+     /// </summary>
+     GGML_TYPE_Q8_K = 15,
+ 
++    /// <summary>
++    /// 2.0625 bpw quantization using importance matrix ("i-quant")
++    /// </summary>
++    GGML_TYPE_IQ2_XXS = 16,
++
++    /// <summary>
++    /// 2.3125 bpw quantization using importance matrix ("i-quant")
++    /// </summary>
++    GGML_TYPE_IQ2_XS = 17,
++
++    /// <summary>
++    /// 3.0625 bpw quantization using importance matrix ("i-quant")
++    /// </summary>
++    GGML_TYPE_IQ3_XXS = 18,
++
++    /// <summary>
++    /// 1.5625 bpw quantization using importance matrix ("i-quant")
++    /// </summary>
++    GGML_TYPE_IQ1_S = 19,
++
++    /// <summary>
++    /// 4-bit non-linear quantization
++    /// </summary>
++    GGML_TYPE_IQ4_NL = 20,
++
++    /// <summary>
++    /// 3.4375 bpw quantization using importance matrix ("i-quant")
++    /// </summary>
++    GGML_TYPE_IQ3_S = 21,
++
++    /// <summary>
++    /// 2.5 bpw quantization using importance matrix ("i-quant")
++    /// </summary>
++    GGML_TYPE_IQ2_S = 22,
++
++    /// <summary>
++    /// 4.25 bpw non-linear quantization with super-blocks
++    /// </summary>
++    GGML_TYPE_IQ4_XS = 23,
++
+     /// <summary>
+     /// Integer, 8 bit
+     /// </summary>
+-    GGML_TYPE_I8 = 16,
++    GGML_TYPE_I8 = 24,
+ 
+     /// <summary>
+     /// Integer, 16 bit
+     /// </summary>
+-    GGML_TYPE_I16 = 17,
++    GGML_TYPE_I16 = 25,
+ 
+     /// <summary>
+     /// Integer, 32 bit
+     /// </summary>
+-    GGML_TYPE_I32 = 18,
++    GGML_TYPE_I32 = 26,
++
++    /// <summary>
++    /// Integer, 64 bit
++    /// </summary>
++    GGML_TYPE_I64 = 27,
++
++    /// <summary>
++    /// Full 64 bit float
++    /// </summary>
++    GGML_TYPE_F64 = 28,
++
++    /// <summary>
++    /// 1.75 bpw quantization using importance matrix ("i-quant")
++    /// </summary>
++    GGML_TYPE_IQ1_M = 29,
++
++    /// <summary>
++    /// bfloat16 (truncated 32 bit float)
++    /// </summary>
++    GGML_TYPE_BF16 = 30,
++
++    // GGML_TYPE_Q4_0_4_4 = 31, support has been removed from gguf files
++    // GGML_TYPE_Q4_0_4_8 = 32,
++    // GGML_TYPE_Q4_0_8_8 = 33,
++
++    /// <summary>
++    /// Ternary quantization, 1.6875 bpw
++    /// </summary>
++    GGML_TYPE_TQ1_0 = 34,
++
++    /// <summary>
++    /// Ternary quantization, 2.0625 bpw
++    /// </summary>
++    GGML_TYPE_TQ2_0 = 35,
++
++    // GGML_TYPE_IQ4_NL_4_4 = 36, support has been removed from gguf files
++    // GGML_TYPE_IQ4_NL_4_8 = 37,
++    // GGML_TYPE_IQ4_NL_8_8 = 38,
++
++    /// <summary>
++    /// MXFP4 (1 block)
++    /// </summary>
++    GGML_TYPE_MXFP4 = 39,
++
++    /// <summary>
++    /// NVFP4 (4 blocks, E4M3 scale)
++    /// </summary>
++    GGML_TYPE_NVFP4 = 40,
++
++    /// <summary>
++    /// 1 bit quantization
++    /// </summary>
++    GGML_TYPE_Q1_0 = 41,
++
++    /// <summary>
++    /// 2 bit quantization
++    /// </summary>
++    GGML_TYPE_Q2_0 = 42,
+ 
+     /// <summary>
+     /// The value of this entry is the count of the number of possible quant types.
+     /// </summary>
+-    GGML_TYPE_COUNT,
+-}
+\ No newline at end of file
++    GGML_TYPE_COUNT = 43,
++}
+diff --git a/LLama/Native/LLamaContextParams.cs b/LLama/Native/LLamaContextParams.cs
+index 198ee834..ad7527e3 100644
+--- a/LLama/Native/LLamaContextParams.cs
++++ b/LLama/Native/LLamaContextParams.cs
+@@ -45,6 +45,11 @@ namespace LLama.Native
+         /// </summary>
+         public uint n_rs_seq;
+ 
++        /// <summary>
++        /// max outputs in a ubatch (0 = n_batch)
++        /// </summary>
++        public uint n_outputs_max;
++
+         /// <summary>
+         /// number of threads to use for generation
+         /// </summary>
+@@ -229,6 +234,12 @@ namespace LLama.Native
+         /// </summary>
+         public nuint n_samplers;
+ 
++        /// <summary>
++        /// a source/target/parent context (llama_context*). Can be utilized in various ways, for
++        /// example by sharing results or llama_memory between 2 contexts.
++        /// </summary>
++        public IntPtr ctx_other;
++
+         /// <summary>
+         /// Get the default LLamaContextParams
+         /// </summary>
+diff --git a/LLama/Native/LLamaFtype.cs b/LLama/Native/LLamaFtype.cs
+index 78a68213..08688f5a 100644
+--- a/LLama/Native/LLamaFtype.cs
++++ b/LLama/Native/LLamaFtype.cs
+@@ -217,6 +217,11 @@ namespace LLama.Native
+         /// </summary>
+         LLAMA_FTYPE_MOSTLY_Q1_0 = 40,
+ 
++        /// <summary>
++        /// Except 1d tensors
++        /// </summary>
++        LLAMA_FTYPE_MOSTLY_Q2_0 = 41,
++
+         /// <summary>
+         /// File type was not specified
+         /// </summary>
+diff --git a/LLama/Native/LLamaLoadMode.cs b/LLama/Native/LLamaLoadMode.cs
+new file mode 100644
+index 00000000..9100fff4
+--- /dev/null
++++ b/LLama/Native/LLamaLoadMode.cs
+@@ -0,0 +1,33 @@
++namespace LLama.Native;
++
++/// <summary>
++/// How the model weights are loaded from disk into memory
++/// </summary>
++/// <remarks>llama_load_mode</remarks>
++public enum LLamaLoadMode
++{
++    /// <summary>
++    /// No special loading mode
++    /// </summary>
++    None = 0,
++
++    /// <summary>
++    /// Memory map the model
++    /// </summary>
++    Mmap = 1,
++
++    /// <summary>
++    /// Force the system to keep the model in RAM rather than swapping or compressing
++    /// </summary>
++    Mlock = 2,
++
++    /// <summary>
++    /// Mmap + force the system to keep the model in RAM rather than swapping or compressing
++    /// </summary>
++    MmapMlock = 3,
++
++    /// <summary>
++    /// Use direct I/O if available
++    /// </summary>
++    DirectIO = 4,
++}
+diff --git a/LLama/Native/LLamaModelParams.cs b/LLama/Native/LLamaModelParams.cs
+index 2bdcad7a..7dccc54e 100644
+--- a/LLama/Native/LLamaModelParams.cs
++++ b/LLama/Native/LLamaModelParams.cs
+@@ -9,10 +9,10 @@ namespace LLama.Native
+     public unsafe struct LLamaModelParams
+     {
+         /// <summary>
+-        /// NULL-terminated list of devices to use for offloading (if NULL, all available devices are used)
+-        /// todo: add support for llama_model_params.devices
++        /// NULL-terminated array of ggml_backend_dev_t to offload onto. NULL uses every available
++        /// device. The array must stay pinned for the duration of the load.
+         /// </summary>
+-        private IntPtr devices;
++        public IntPtr devices;
+ 
+         /// <summary>
+         /// NULL-terminated list of buffer types to use for tensors that match a pattern
+@@ -29,6 +29,11 @@ namespace LLama.Native
+         /// </summary>
+         public GPUSplitMode split_mode;
+ 
++        /// <summary>
++        /// how to load the model (mmap / mlock / direct IO)
++        /// </summary>
++        public LLamaLoadMode load_mode;
++
+         /// <summary>
+         /// the GPU that is used for the entire model when split_mode is LLAMA_SPLIT_MODE_NONE
+         /// </summary>
+@@ -71,36 +76,6 @@ namespace LLama.Native
+         }
+         private sbyte _vocab_only;
+ 
+-        /// <summary>
+-        /// use mmap if possible
+-        /// </summary>
+-        public bool use_mmap
+-        {
+-            readonly get => Convert.ToBoolean(_use_mmap);
+-            set => _use_mmap = Convert.ToSByte(value);
+-        }
+-        private sbyte _use_mmap;
+-
+-        /// <summary>
+-        /// use direct io, takes precedence over use_mmap when supported
+-        /// </summary>
+-        public bool use_direct_io
+-        {
+-            readonly get => Convert.ToBoolean(_use_direct_io);
+-            set => _use_direct_io = Convert.ToSByte(value);
+-        }
+-        private sbyte _use_direct_io;
+-
+-        /// <summary>
+-        /// force system to keep model in RAM
+-        /// </summary>
+-        public bool use_mlock
+-        {
+-            readonly get => Convert.ToBoolean(_use_mlock);
+-            set => _use_mlock = Convert.ToSByte(value);
+-        }
+-        private sbyte _use_mlock;
+-
+         /// <summary>
+         /// validate model tensor data
+         /// </summary>
+@@ -140,6 +115,16 @@ namespace LLama.Native
+             set => _no_alloc = Convert.ToSByte(value);
+         }
+         private sbyte _no_alloc;
++
++        /// <summary>
++        /// whether to load MTP (multi token prediction) layers
++        /// </summary>
++        public bool load_mtp
++        {
++            readonly get => Convert.ToBoolean(_load_mtp);
++            set => _load_mtp = Convert.ToSByte(value);
++        }
++        private sbyte _load_mtp;
+         /// <summary>
+         /// Create a LLamaModelParams with default values
+         /// </summary>
+diff --git a/LLama/Native/LLamaVocabNative.cs b/LLama/Native/LLamaVocabNative.cs
+index 05347aa4..f8587c23 100644
+--- a/LLama/Native/LLamaVocabNative.cs
++++ b/LLama/Native/LLamaVocabNative.cs
+@@ -131,4 +131,11 @@ internal struct LLamaVocabNative
+     [DllImport(NativeApi.libraryName, CallingConvention = CallingConvention.Cdecl)]
+     [return: MarshalAs(UnmanagedType.U1)]
+     public static extern unsafe bool llama_vocab_get_add_sep(LLamaVocabNative* vocab);
++
++    /// <summary>
++    /// Model-specific suppress tokens (gguf key: tokenizer.ggml.suppress_tokens). Returns a pointer
++    /// to an array of tokens owned by the vocab; the count is written to n_suppress_tokens.
++    /// </summary>
++    [DllImport(NativeApi.libraryName, CallingConvention = CallingConvention.Cdecl)]
++    public static extern unsafe LLamaToken* llama_vocab_get_suppress_tokens(LLamaVocabNative* vocab, int* n_suppress_tokens);
+ }
+\ No newline at end of file
+diff --git a/LLama/Native/NativeApi.Mtmd.cs b/LLama/Native/NativeApi.Mtmd.cs
+index d35a3fb1..32855a46 100644
+--- a/LLama/Native/NativeApi.Mtmd.cs
++++ b/LLama/Native/NativeApi.Mtmd.cs
+@@ -27,6 +27,27 @@ public static partial class NativeApi
+ 
+         private IntPtr /* ggml_backend_sched_eval_callback */ cb_eval;
+         private IntPtr cb_eval_user_data;
++
++        /// <summary>
++        /// Maximum number of output tokens in a batch. Not a hard limit: the first image is always
++        /// added even when it exceeds this. (native default: 1024)
++        /// </summary>
++        public int batch_max_tokens;
++
++        private IntPtr /* mtmd_progress_callback */ progress_callback;
++        private IntPtr progress_callback_user_data;
++    }
++
++    /// <summary>
++    /// Result of the mtmd bitmap helper constructors. The bitmap is the media payload; video_ctx is
++    /// only non-null for video inputs created through the C++ video helper and must outlive the
++    /// bitmap while its frames are consumed.
++    /// </summary>
++    [StructLayout(LayoutKind.Sequential)]
++    internal struct mtmd_helper_bitmap_wrapper
++    {
++        public IntPtr bitmap;
++        public IntPtr video_ctx;
+     }
+ 
+     [DllImport(mtmdLibraryName, EntryPoint = "mtmd_default_marker", CallingConvention = CallingConvention.Cdecl)]
+@@ -295,17 +316,90 @@ public static partial class NativeApi
+     [DllImport(mtmdLibraryName, EntryPoint = "mtmd_test_create_input_chunks", CallingConvention = CallingConvention.Cdecl)]
+     internal static extern IntPtr mtmd_test_create_input_chunks();
+ 
++    // new-surface APIs (latest mtmd.h) ----------------------------------
++
++    /// <summary>
++    /// Get the current media marker string for this context.
++    /// </summary>
++    [DllImport(mtmdLibraryName, EntryPoint = "mtmd_get_marker", CallingConvention = CallingConvention.Cdecl)]
++    internal static extern IntPtr mtmd_get_marker(SafeMtmdModelHandle ctx);
++
++    /// <summary>
++    /// Callback used by <see cref="mtmd_bitmap_init_lazy"/>: invoked during mtmd_tokenize to
++    /// produce the bitmap (or replacement text) for the chunk. Return 0 on success, -1 on EOF
++    /// (move on), -2 on error (abort tokenization).
++    /// </summary>
++    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
++    internal delegate int MtmdBitmapLazyCallback(nuint chunk_idx, IntPtr user_data, IntPtr out_bitmap, IntPtr out_text);
++
++    /// <summary>
++    /// Create a lazy bitmap whose pixel data is produced on demand during tokenization.
++    /// </summary>
++    [DllImport(mtmdLibraryName, EntryPoint = "mtmd_bitmap_init_lazy", CallingConvention = CallingConvention.Cdecl)]
++    internal static extern unsafe IntPtr mtmd_bitmap_init_lazy(SafeMtmdModelHandle ctx, byte* id, IntPtr user_data, MtmdBitmapLazyCallback callback);
++
++    /// <summary>
++    /// Save a chunk's METADATA to a buffer (media payload is not saved; the loaded chunk is a
++    /// placeholder unusable for encoding). Pass null out_buf to query expected_out_len. 0 on success.
++    /// </summary>
++    [DllImport(mtmdLibraryName, EntryPoint = "mtmd_input_chunk_save", CallingConvention = CallingConvention.Cdecl)]
++    internal static extern unsafe int mtmd_input_chunk_save(IntPtr chunk, byte* out_buf, nuint out_len, nuint* expected_out_len);
++
++    /// <summary>
++    /// Load a chunk previously saved with <see cref="mtmd_input_chunk_save"/>. Null on failure.
++    /// </summary>
++    [DllImport(mtmdLibraryName, EntryPoint = "mtmd_input_chunk_load", CallingConvention = CallingConvention.Cdecl)]
++    internal static extern unsafe IntPtr mtmd_input_chunk_load(byte* buf, nuint len);
++
++    // batch encoding API. Chunks are not owned by the batch and a batch is only valid for the
++    // context that created it.
++
++    [DllImport(mtmdLibraryName, EntryPoint = "mtmd_batch_init", CallingConvention = CallingConvention.Cdecl)]
++    internal static extern IntPtr mtmd_batch_init(SafeMtmdModelHandle ctx);
++
++    [DllImport(mtmdLibraryName, EntryPoint = "mtmd_batch_free", CallingConvention = CallingConvention.Cdecl)]
++    internal static extern void mtmd_batch_free(IntPtr batch);
++
++    /// <summary>
++    /// Add a media chunk to the batch (text chunks are rejected). 0 = success, 1 = generic error,
++    /// 2 = batch too large, 3 = cannot be batched with the chunks already present.
++    /// </summary>
++    [DllImport(mtmdLibraryName, EntryPoint = "mtmd_batch_add_chunk", CallingConvention = CallingConvention.Cdecl)]
++    internal static extern int mtmd_batch_add_chunk(IntPtr batch, IntPtr chunk);
++
++    [DllImport(mtmdLibraryName, EntryPoint = "mtmd_batch_encode", CallingConvention = CallingConvention.Cdecl)]
++    internal static extern int mtmd_batch_encode(IntPtr batch);
++
+     [DllImport(mtmdLibraryName, EntryPoint = "mtmd_helper_bitmap_init_from_file", CallingConvention = CallingConvention.Cdecl)]
+-    private static extern unsafe IntPtr mtmd_helper_bitmap_init_from_file_native(SafeMtmdModelHandle ctx, byte* fname);
++    private static extern unsafe mtmd_helper_bitmap_wrapper mtmd_helper_bitmap_init_from_file_native(
++        SafeMtmdModelHandle ctx,
++        byte* fname,
++        [MarshalAs(UnmanagedType.I1)] bool placeholder);
+ 
+     internal static unsafe IntPtr mtmd_helper_bitmap_init_from_file(SafeMtmdModelHandle ctx, string fname)
+     {
+         using var pinned = PinnedUtf8String.Create(fname) ?? throw new ArgumentNullException(nameof(fname));
+-        return mtmd_helper_bitmap_init_from_file_native(ctx, (byte*)pinned.Pointer);
++        // Non-placeholder loads of images/audio never populate video_ctx; the C++-only video path is
++        // not reachable through these entry points.
++        return mtmd_helper_bitmap_init_from_file_native(ctx, (byte*)pinned.Pointer, false).bitmap;
+     }
+ 
+     [DllImport(mtmdLibraryName, EntryPoint = "mtmd_helper_bitmap_init_from_buf", CallingConvention = CallingConvention.Cdecl)]
+-    internal static extern unsafe IntPtr mtmd_helper_bitmap_init_from_buf(SafeMtmdModelHandle ctx, byte* buf, nuint len);
++    private static extern unsafe mtmd_helper_bitmap_wrapper mtmd_helper_bitmap_init_from_buf_native(
++        SafeMtmdModelHandle ctx,
++        byte* buf,
++        nuint len,
++        [MarshalAs(UnmanagedType.I1)] bool placeholder);
++
++    internal static unsafe IntPtr mtmd_helper_bitmap_init_from_buf(SafeMtmdModelHandle ctx, byte* buf, nuint len)
++        => mtmd_helper_bitmap_init_from_buf_native(ctx, buf, len, false).bitmap;
++
++    /// <summary>
++    /// Whether the C++ video helper is available for this context.
++    /// </summary>
++    [DllImport(mtmdLibraryName, EntryPoint = "mtmd_helper_support_video", CallingConvention = CallingConvention.Cdecl)]
++    [return: MarshalAs(UnmanagedType.I1)]
++    internal static extern bool mtmd_helper_support_video(SafeMtmdModelHandle ctx);
+ 
+     [DllImport(mtmdLibraryName, EntryPoint = "mtmd_helper_get_n_tokens", CallingConvention = CallingConvention.Cdecl)]
+     internal static extern UIntPtr mtmd_helper_get_n_tokens(SafeMtmdInputChunks chunks);
+diff --git a/LLama/Native/NativeApi.cs b/LLama/Native/NativeApi.cs
+index 2e06f83e..5f8c9297 100644
+--- a/LLama/Native/NativeApi.cs
++++ b/LLama/Native/NativeApi.cs
+@@ -59,6 +59,36 @@ namespace LLama.Native
+         [return: MarshalAs(UnmanagedType.U1)]
+         public static extern bool llama_supports_mlock();
+ 
++        /// <summary>
++        /// Get the model file type (quantization) as a string, e.g. "Q8_0" or "Q4_K - Medium"
++        /// </summary>
++        [DllImport(libraryName, EntryPoint = "llama_ftype_name", CallingConvention = CallingConvention.Cdecl)]
++        private static extern IntPtr llama_ftype_name_native(LLamaFtype ftype);
++
++        /// <summary>
++        /// Get the model file type (quantization) as a string, e.g. "Q8_0" or "Q4_K - Medium"
++        /// </summary>
++        public static string? llama_ftype_name(LLamaFtype ftype)
++            => llama_ftype_name_native(ftype).PtrToString();
++
++        /// <summary>
++        /// Get the name of a load mode as a string, e.g. "mmap"
++        /// </summary>
++        [DllImport(libraryName, EntryPoint = "llama_load_mode_name", CallingConvention = CallingConvention.Cdecl)]
++        private static extern IntPtr llama_load_mode_name_native(LLamaLoadMode loadMode);
++
++        /// <summary>
++        /// Get the name of a load mode as a string, e.g. "mmap"
++        /// </summary>
++        public static string? llama_load_mode_name(LLamaLoadMode loadMode)
++            => llama_load_mode_name_native(loadMode).PtrToString();
++
++        /// <summary>
++        /// Parse a load mode from its string name
++        /// </summary>
++        [DllImport(libraryName, CallingConvention = CallingConvention.Cdecl)]
++        public static extern LLamaLoadMode llama_load_mode_from_str(string str);
++
+         /// <summary>
+         /// Check if GPU offload is supported
+         /// </summary>
+@@ -448,6 +478,28 @@ namespace LLama.Native
+         [DllImport(ggmlLibraryName, CallingConvention = CallingConvention.Cdecl)]
+         public static extern IntPtr ggml_backend_dev_get(nuint i);
+ 
++        /// <summary>Short device name, e.g. "CUDA0" or "CPU".</summary>
++        [DllImport(ggmlBaseLibraryName, EntryPoint = "ggml_backend_dev_name", CallingConvention = CallingConvention.Cdecl)]
++        private static extern IntPtr ggml_backend_dev_name_native(IntPtr dev);
++
++        /// <summary>Short device name, e.g. "CUDA0" or "CPU".</summary>
++        public static string? ggml_backend_dev_name(IntPtr dev) => ggml_backend_dev_name_native(dev).PtrToString();
++
++        /// <summary>Human-readable device description, e.g. the adapter model.</summary>
++        [DllImport(ggmlBaseLibraryName, EntryPoint = "ggml_backend_dev_description", CallingConvention = CallingConvention.Cdecl)]
++        private static extern IntPtr ggml_backend_dev_description_native(IntPtr dev);
++
++        /// <summary>Human-readable device description, e.g. the adapter model.</summary>
++        public static string? ggml_backend_dev_description(IntPtr dev) => ggml_backend_dev_description_native(dev).PtrToString();
++
++        /// <summary>Device type: 0 = CPU, 1 = GPU, 2 = accelerator (ggml_backend_dev_type).</summary>
++        [DllImport(ggmlBaseLibraryName, CallingConvention = CallingConvention.Cdecl)]
++        public static extern int ggml_backend_dev_type(IntPtr dev);
++
++        /// <summary>Free and total memory on the device, in bytes.</summary>
++        [DllImport(ggmlBaseLibraryName, CallingConvention = CallingConvention.Cdecl)]
++        public static extern unsafe void ggml_backend_dev_memory(IntPtr dev, nuint* free, nuint* total);
++
+         /// <summary>
+         /// Get the buffer type for a backend device
+         /// </summary>
+diff --git a/LLama/Native/SafeLLamaContextHandle.cs b/LLama/Native/SafeLLamaContextHandle.cs
+index f805addb..643c9803 100644
+--- a/LLama/Native/SafeLLamaContextHandle.cs
++++ b/LLama/Native/SafeLLamaContextHandle.cs
+@@ -168,6 +168,51 @@ namespace LLama.Native
+         /// <returns></returns>
+         private unsafe delegate bool GgmlAbortCallback(void* data);
+ 
++        /// <summary>
++        /// The abort callback currently installed on this context, held so the GC cannot collect the
++        /// delegate while native code still holds its function pointer. A collected delegate would
++        /// leave ggml calling into freed memory mid-graph.
++        /// </summary>
++        private GgmlAbortCallback? _abortCallback;
++
++        /// <summary>
++        /// Install a callback that ggml polls between graph nodes; returning true aborts the
++        /// computation in progress.
++        ///
++        /// <para>
++        /// This is the ONLY way to interrupt an in-flight <see cref="Decode(LLamaBatch)"/>. A cancellation
++        /// token can only be observed between decode calls, so without this a long prompt's prefill — a
++        /// single decode that can run for tens of seconds — cannot be stopped at all.
++        /// </para>
++        ///
++        /// <para>
++        /// The callback runs ON the inference thread, from native code, many times per graph. It must be
++        /// cheap and it must never throw: an exception crossing back into ggml tears down the process.
++        /// </para>
++        ///
++        /// <para>
++        /// An aborted decode returns <see cref="DecodeResult.ComputeAborted"/>. Per llama.h, the ubatches
++        /// that already completed REMAIN in the memory state — callers must resync their own position
++        /// accounting from <see cref="MemorySequenceMaxPosition"/> rather than assume the whole batch was
++        /// either applied or discarded.
++        /// </para>
++        /// </summary>
++        /// <param name="shouldAbort">Polled predicate; true aborts. Pass null to remove the callback.</param>
++        public unsafe void SetAbortCallback(Func<bool>? shouldAbort)
++        {
++            if (shouldAbort is null)
++            {
++                llama_set_abort_callback(this, null!, null);
++                _abortCallback = null;
++                return;
++            }
++
++            // Store before installing: once the native side has the pointer the delegate must already be
++            // rooted, and native code may invoke it on another thread the moment a decode starts.
++            _abortCallback = _ => shouldAbort();
++            llama_set_abort_callback(this, _abortCallback, null);
++        }
++
+         /// <summary>
+         /// Process a batch of tokens.
+         /// Requires the context to have a memory.
+diff --git a/LLama/Native/SafeLLamaSamplerHandle.cs b/LLama/Native/SafeLLamaSamplerHandle.cs
+index 9de5eada..ac231e70 100644
+--- a/LLama/Native/SafeLLamaSamplerHandle.cs
++++ b/LLama/Native/SafeLLamaSamplerHandle.cs
+@@ -491,16 +491,18 @@ public sealed class SafeLLamaSamplerChainHandle
+     ///
+     /// Avoid using on the full vocabulary as searching for repeated tokens can become slow. For example, apply top-k or top-p sampling first.
+     /// </summary>
+-    /// <param name="penaltyCount">How many tokens of history to consider when calculating penalties</param>
++    /// <param name="vocabCount">Size of the model vocabulary</param>
++    /// <param name="penaltyCount">How many tokens of history to consider when calculating penalties (0 = disable penalty)</param>
+     /// <param name="repeat">Repetition penalty</param>
+     /// <param name="freq">Frequency penalty</param>
+     /// <param name="presence">Presence penalty</param>
+     /// <returns></returns>
+-    public void AddPenalties(int penaltyCount, float repeat, float freq, float presence)
++    public void AddPenalties(int vocabCount, int penaltyCount, float repeat, float freq, float presence)
+     {
+         llama_sampler_chain_add(
+             this,
+             llama_sampler_init_penalties(
++                vocabCount,
+                 penaltyCount,
+                 repeat,
+                 freq,
+@@ -511,10 +513,11 @@ public sealed class SafeLLamaSamplerChainHandle
+         // ReSharper disable InconsistentNaming
+         [DllImport(NativeApi.libraryName, CallingConvention = CallingConvention.Cdecl)]
+         static extern IntPtr llama_sampler_init_penalties(
+-            int penalty_last_n,     // last n tokens to penalize (0 = disable penalty, -1 = context size)
+-            float penalty_repeat,   // 1.0 = disabled
+-            float penalty_freq,     // 0.0 = disabled
+-            float penalty_present   // 0.0 = disabled
++            int n_vocab,
++            int penalty_last_n,     // last n tokens to penalize (0 = disable penalty)
++            float penalty_repeat,   // must be > 0.0, 1.0 = disabled
++            float penalty_freq,     // must be finite, 0.0 = disabled
++            float penalty_present   // must be finite, 0.0 = disabled
+         );
+         // ReSharper restore InconsistentNaming
+     }
+@@ -548,7 +551,6 @@ public sealed class SafeLLamaSamplerChainHandle
+                 this,
+                 llama_sampler_init_dry(
+                     model.Vocab.VocabNative,
+-                    model.ContextSize,
+                     multiplier,
+                     @base,
+                     allowedLength,
+@@ -567,11 +569,10 @@ public sealed class SafeLLamaSamplerChainHandle
+         [DllImport(NativeApi.libraryName, CallingConvention = CallingConvention.Cdecl)]
+         static extern unsafe IntPtr llama_sampler_init_dry(
+             LLamaVocabNative* vocab,
+-            int n_ctx_train,
+             float dry_multiplier,
+             float dry_base,
+             int    dry_allowed_length,
+-            int dry_penalty_last_n,
++            int dry_penalty_last_n, // last n tokens to penalize (0 = disable penalty)
+             byte** seq_breakers,
+             nuint    num_breakers
+         );
+diff --git a/LLama/Native/SafeLlamaModelHandle.cs b/LLama/Native/SafeLlamaModelHandle.cs
+index ae4a7a33..8149c990 100644
+--- a/LLama/Native/SafeLlamaModelHandle.cs
++++ b/LLama/Native/SafeLlamaModelHandle.cs
+@@ -50,6 +50,16 @@ namespace LLama.Native
+         /// </summary>
+         public int LayerCount => llama_model_n_layer(this);
+ 
++        /// <summary>
++        /// Get the number of MTP (multi token prediction) layers in this model
++        /// </summary>
++        public int NextnLayerCount => llama_model_n_layer_nextn(this);
++
++        /// <summary>
++        /// Get the file type (quantization) of this model
++        /// </summary>
++        public LLamaFtype FileType => llama_model_ftype(this);
++
+         /// <summary>
+         /// Get the number of heads in this model
+         /// </summary>
+@@ -338,6 +348,22 @@ namespace LLama.Native
+         [DllImport(NativeApi.libraryName, CallingConvention = CallingConvention.Cdecl)]
+         private static extern int llama_model_n_layer(SafeLlamaModelHandle model);
+ 
++        /// <summary>
++        /// Get the number of MTP (multi token prediction) layers in this model
++        /// </summary>
++        /// <param name="model"></param>
++        /// <returns></returns>
++        [DllImport(NativeApi.libraryName, CallingConvention = CallingConvention.Cdecl)]
++        private static extern int llama_model_n_layer_nextn(SafeLlamaModelHandle model);
++
++        /// <summary>
++        /// Get the model file type (quantization), e.g. LLAMA_FTYPE_MOSTLY_Q8_0
++        /// </summary>
++        /// <param name="model"></param>
++        /// <returns></returns>
++        [DllImport(NativeApi.libraryName, CallingConvention = CallingConvention.Cdecl)]
++        private static extern LLamaFtype llama_model_ftype(SafeLlamaModelHandle model);
++
+         /// <summary>
+         /// Get the number of heads in this model
+         /// </summary>
+diff --git a/LLama/Sampling/DefaultSamplingPipeline.cs b/LLama/Sampling/DefaultSamplingPipeline.cs
+index 77d20e36..77455392 100644
+--- a/LLama/Sampling/DefaultSamplingPipeline.cs
++++ b/LLama/Sampling/DefaultSamplingPipeline.cs
+@@ -192,7 +192,7 @@ public class DefaultSamplingPipeline
+ 
+         }
+ 
+-        chain.AddPenalties(PenaltyCount, RepeatPenalty, FrequencyPenalty, PresencePenalty);
++        chain.AddPenalties(context.Vocab.Count, PenaltyCount, RepeatPenalty, FrequencyPenalty, PresencePenalty);
+ 
+         chain.AddTopK(TopK);
+         chain.AddTypical(TypicalP, MinKeep);

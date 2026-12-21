@@ -1,0 +1,1 @@
+import {readFileSync} from "node:fs"; import {it,expect} from "vitest"; import {load} from "js-yaml"; it("does not update community builds into proprietary official builds",()=>{expect((load(readFileSync("electron-builder.yml","utf8")) as {publish:unknown}).publish).toBeNull();});

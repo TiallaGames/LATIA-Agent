@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="ModelContextProtocol.Core" />
+    <PackageReference Include="NAudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LLATIA.Agent\LLATIA.Agent.csproj" />
+    <ProjectReference Include="..\LLATIA.Core\LLATIA.Core.csproj" />
+    <ProjectReference Include="..\LLATIA.Observability\LLATIA.Observability.csproj" />
+    <ProjectReference Include="..\LLATIA.SettingsSchema\LLATIA.SettingsSchema.csproj" />
+    <ProjectReference Include="..\LLATIA.Server\LLATIA.Server.csproj" />
+    <ProjectReference Include="..\LLATIA.RemoteHelper\LLATIA.RemoteHelper.csproj"
+                      ReferenceOutputAssembly="false"
+                      Private="false"
+                      OutputItemType="_RemoteHelperAssembly"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained" />
+
+  </ItemGroup>
+
+
+  <Import Project="..\tools\RemoteHelperBundle.targets" />
+</Project>

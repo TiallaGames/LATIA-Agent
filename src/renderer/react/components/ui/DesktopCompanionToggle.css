@@ -1,0 +1,4 @@
+.cy-desktop-companion-toggle{flex-shrink:0;padding:8px 14px;color:var(--rb-text-secondary)}
+.cy-desktop-companion-toggle__row{display:flex;align-items:center;gap:9px;font-size:12px;min-height:32px}
+.cy-desktop-companion-toggle__row>span{flex:1;min-width:0}
+.cy-desktop-companion-toggle small{display:block;color:var(--rb-text-primary);font-size:11px;padding:4px 0}

@@ -1,0 +1,1906 @@
+[
+  {
+    "path": "src/renderer/toast/assets/toast-avatar.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/栗子.png",
+    "width": 1278,
+    "height": 1288,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/墨墨.png",
+    "width": 1360,
+    "height": 1440,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/月桂.png",
+    "width": 1379,
+    "height": 1360,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/贝壳.png",
+    "width": 1356,
+    "height": 1369,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/青柠.png",
+    "width": 1440,
+    "height": 1440,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/纽扣.png",
+    "width": 1261,
+    "height": 1278,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/可可.png",
+    "width": 1272,
+    "height": 1210,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/纸鸢.png",
+    "width": 1280,
+    "height": 1253,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/薄荷.png",
+    "width": 1280,
+    "height": 1298,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/星砂.png",
+    "width": 1230,
+    "height": 1204,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/琥珀.png",
+    "width": 1263,
+    "height": 1216,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/tast/铃兰.png",
+    "width": 1294,
+    "height": 1302,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/settings/100.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/settings/llatia.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/栗子.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/墨墨.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/月桂.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/拉蒂娅.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/贝壳.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/青柠.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/纽扣.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/可可.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/纸鸢.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/薄荷.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/星砂.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/琥珀.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/avatars/铃兰.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/model.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/moments.png",
+    "width": 1238,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/new.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/plugin.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/sidebar-bg.png",
+    "width": 750,
+    "height": 1624,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/tools.png",
+    "width": 480,
+    "height": 480,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/思考组件.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/welcome/chat.png",
+    "width": 1238,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/welcome/code.png",
+    "width": 1208,
+    "height": 1164,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/welcome/learn.png",
+    "width": 1236,
+    "height": 1249,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/welcome/work.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/todo/codetodo.png",
+    "width": 1175,
+    "height": 1162,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/todo/learntodo.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/todo/worktodo.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/元气.png",
+    "width": 2040,
+    "height": 2040,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/原生.png",
+    "width": 1238,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/学习.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/害羞.png",
+    "width": 1364,
+    "height": 1364,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/工作中.png",
+    "width": 1175,
+    "height": 1162,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/已中断.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/已处理.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/平静.png",
+    "width": 1364,
+    "height": 1364,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/开心.png",
+    "width": 1364,
+    "height": 1364,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/思考中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/思考强度.png",
+    "width": 1364,
+    "height": 1364,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/感动.png",
+    "width": 1364,
+    "height": 1364,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/担心.png",
+    "width": 1364,
+    "height": 1364,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/提醒.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/撒娇.png",
+    "width": 1254,
+    "height": 1131,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/治愈.png",
+    "width": 2040,
+    "height": 2040,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/温柔.png",
+    "width": 1208,
+    "height": 1095,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/激动.png",
+    "width": 1364,
+    "height": 1364,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/知性.png",
+    "width": 2040,
+    "height": 2040,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/离线.png",
+    "width": 1340,
+    "height": 1355,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/聆听中.png",
+    "width": 2040,
+    "height": 2040,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/自定义.png",
+    "width": 1364,
+    "height": 1364,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/连接中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/陪伴中.png",
+    "width": 480,
+    "height": 379,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-moods/难过.png",
+    "width": 1364,
+    "height": 1364,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-float/提醒.png",
+    "width": 1211,
+    "height": 1229,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-float/离线.png",
+    "width": 1340,
+    "height": 1355,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-float/聆听中.png",
+    "width": 2040,
+    "height": 2040,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/status-float/陪伴中.png",
+    "width": 2040,
+    "height": 2040,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/铃兰/status-moods/工作中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/铃兰/status-moods/已中断.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/铃兰/status-moods/已处理.png",
+    "width": 1241,
+    "height": 1267,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/铃兰/status-moods/思考中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/铃兰/status-moods/提醒.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/铃兰/status-moods/连接中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/琥珀/status-moods/工作中.png",
+    "width": 1159,
+    "height": 1358,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/琥珀/status-moods/已中断.png",
+    "width": 1159,
+    "height": 1358,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/琥珀/status-moods/已处理.png",
+    "width": 1159,
+    "height": 1358,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/琥珀/status-moods/思考中.png",
+    "width": 1159,
+    "height": 1358,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/琥珀/status-moods/提醒.png",
+    "width": 1159,
+    "height": 1358,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/琥珀/status-moods/连接中.png",
+    "width": 1159,
+    "height": 1358,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/星砂/status-moods/工作中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/星砂/status-moods/已中断.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/星砂/status-moods/已处理.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/星砂/status-moods/思考中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/星砂/status-moods/提醒.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/星砂/status-moods/连接中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/薄荷/status-moods/工作中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/薄荷/status-moods/已中断.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/薄荷/status-moods/已处理.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/薄荷/status-moods/思考中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/薄荷/status-moods/提醒.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/薄荷/status-moods/连接中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纸鸢/status-moods/工作中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纸鸢/status-moods/已中断.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纸鸢/status-moods/已处理.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纸鸢/status-moods/思考中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纸鸢/status-moods/提醒.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纸鸢/status-moods/连接中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/可可/status-moods/工作中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/可可/status-moods/已中断.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/可可/status-moods/已处理.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/可可/status-moods/思考中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/可可/status-moods/提醒.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/可可/status-moods/连接中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纽扣/status-moods/工作中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纽扣/status-moods/已中断.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纽扣/status-moods/已处理.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纽扣/status-moods/思考中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纽扣/status-moods/提醒.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/纽扣/status-moods/连接中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/青柠/status-moods/工作中.png",
+    "width": 1199,
+    "height": 1312,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/青柠/status-moods/已中断.png",
+    "width": 1129,
+    "height": 1393,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/青柠/status-moods/已处理.png",
+    "width": 1109,
+    "height": 1418,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/青柠/status-moods/思考中.png",
+    "width": 1024,
+    "height": 1536,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/青柠/status-moods/提醒.png",
+    "width": 1159,
+    "height": 1357,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/青柠/status-moods/连接中.png",
+    "width": 1159,
+    "height": 1358,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/贝壳/status-moods/工作中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/贝壳/status-moods/已中断.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/贝壳/status-moods/已处理.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/贝壳/status-moods/思考中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/贝壳/status-moods/提醒.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/贝壳/status-moods/连接中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/月桂/status-moods/工作中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/月桂/status-moods/已中断.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/月桂/status-moods/已处理.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/月桂/status-moods/思考中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/月桂/status-moods/提醒.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/月桂/status-moods/连接中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/墨墨/status-moods/工作中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/墨墨/status-moods/已中断.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/墨墨/status-moods/已处理.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/墨墨/status-moods/思考中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/墨墨/status-moods/提醒.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/墨墨/status-moods/连接中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/栗子/status-moods/工作中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/栗子/status-moods/已中断.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/栗子/status-moods/已处理.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/栗子/status-moods/思考中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/栗子/status-moods/提醒.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/characters/栗子/status-moods/连接中.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/avatars/avatar-dark.png",
+    "width": 1910,
+    "height": 1910,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/avatars/avatar-light.png",
+    "width": 1910,
+    "height": 1910,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/ask/ask.png",
+    "width": 1208,
+    "height": 1095,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/ask/planmode批准.png",
+    "width": 1254,
+    "height": 990,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/react/assets/ask/审批.png",
+    "width": 1254,
+    "height": 1131,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/latia-welcome.png",
+    "width": 1672,
+    "height": 941,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/loading.png",
+    "width": 1001,
+    "height": 1202,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/stickers/Airkiss.jpg",
+    "width": 1380,
+    "height": 1380,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/Allset.jpg",
+    "width": 1365,
+    "height": 1365,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/awesome.jpg",
+    "width": 1416,
+    "height": 1416,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/awkward.jpg",
+    "width": 1368,
+    "height": 1368,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/blushhard.jpg",
+    "width": 1348,
+    "height": 1348,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/calm.png",
+    "width": 2040,
+    "height": 2040,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/stickers/clingy-confused.gif",
+    "width": 500,
+    "height": 500,
+    "pages": 33,
+    "alpha": true,
+    "format": "webp",
+    "delay": [
+      30,
+      30,
+      60,
+      30,
+      30,
+      30,
+      30,
+      60,
+      30,
+      30,
+      30,
+      30,
+      60,
+      30,
+      30,
+      30,
+      30,
+      60,
+      30,
+      30,
+      30,
+      30,
+      60,
+      30,
+      30,
+      30,
+      30,
+      60,
+      30,
+      30,
+      30,
+      30,
+      60
+    ]
+  },
+  {
+    "path": "src/renderer/public/stickers/confident.png",
+    "width": 2040,
+    "height": 2040,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/stickers/copythat.jpg",
+    "width": 1365,
+    "height": 1365,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/deadtired.jpg",
+    "width": 1388,
+    "height": 1388,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/Dreak.jpg",
+    "width": 1384,
+    "height": 1384,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/eating.jpg",
+    "width": 1332,
+    "height": 1332,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/fighting.jpg",
+    "width": 682,
+    "height": 682,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/foryou.jpg",
+    "width": 1365,
+    "height": 1365,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/Free.jpg",
+    "width": 1364,
+    "height": 1364,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/Gigglelots.jpg",
+    "width": 1365,
+    "height": 1365,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/giveup.jpg",
+    "width": 1320,
+    "height": 1320,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/goodmoring1.jpg",
+    "width": 1380,
+    "height": 1380,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/goodnight.jpg",
+    "width": 1016,
+    "height": 1016,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/hello.jpg",
+    "width": 1440,
+    "height": 1440,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/hellyeah.jpg",
+    "width": 1360,
+    "height": 1360,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/HI.jpg",
+    "width": 1324,
+    "height": 1324,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/hmph.jpg",
+    "width": 1384,
+    "height": 1384,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/hugtight.jpg",
+    "width": 1376,
+    "height": 1376,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/Hurtcry.jpg",
+    "width": 1344,
+    "height": 1344,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/love-calm.png",
+    "width": 504,
+    "height": 504,
+    "pages": 1,
+    "alpha": false,
+    "format": "webp"
+  },
+  {
+    "path": "src/renderer/public/stickers/love-happy.png",
+    "width": 2040,
+    "height": 2040,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/stickers/Madnow.jpg",
+    "width": 1376,
+    "height": 1376,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/midmeh.jpg",
+    "width": 1440,
+    "height": 1440,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/missme.jpg",
+    "width": 668,
+    "height": 668,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/OK.jpg",
+    "width": 1384,
+    "height": 1384,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/outfast.jpg",
+    "width": 1432,
+    "height": 1432,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/PanincCrying.jpg",
+    "width": 1360,
+    "height": 1360,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/peek.gif",
+    "width": 475,
+    "height": 475,
+    "pages": 15,
+    "alpha": true,
+    "format": "webp",
+    "delay": [
+      50,
+      150,
+      50,
+      150,
+      50,
+      100,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      100,
+      50,
+      850
+    ]
+  },
+  {
+    "path": "src/renderer/public/stickers/playful.png",
+    "width": 2040,
+    "height": 2040,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/stickers/please.jpg",
+    "width": 682,
+    "height": 682,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/poorwallet.jpg",
+    "width": 1344,
+    "height": 1344,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/putmd.jpg",
+    "width": 1380,
+    "height": 1380,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/serious.png",
+    "width": 2040,
+    "height": 2040,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/stickers/shyshort.jpg",
+    "width": 1440,
+    "height": 1440,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/sleepynow.jpg",
+    "width": 1340,
+    "height": 1340,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/Sobbinghard.jpg",
+    "width": 1364,
+    "height": 1364,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/sogood.jpg",
+    "width": 1440,
+    "height": 1440,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/sonice.jpg",
+    "width": 1392,
+    "height": 1392,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/sotired.jpg",
+    "width": 1280,
+    "height": 1280,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/teatime.jpg",
+    "width": 1440,
+    "height": 1440,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/Thanks.jpg",
+    "width": 1440,
+    "height": 1440,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/thinking.jpg",
+    "width": 1380,
+    "height": 1380,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/Thumbsup.jpg",
+    "width": 1372,
+    "height": 1372,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/Vcayover.jpg",
+    "width": 1388,
+    "height": 1388,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/weeploud.jpg",
+    "width": 1388,
+    "height": 1388,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/stickers/Whatswrong.jpg",
+    "width": 1365,
+    "height": 1365,
+    "pages": 1,
+    "alpha": false,
+    "format": "jpeg"
+  },
+  {
+    "path": "src/renderer/public/models/latia/texture_0.png",
+    "width": 8192,
+    "height": 8192,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/icons/latia-avatar-line-white.png",
+    "width": 96,
+    "height": 92,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/icons/latia-pink.png",
+    "width": 1024,
+    "height": 1024,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/icons/latia-sun.png",
+    "width": 1024,
+    "height": 1024,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/icons/mimi.png",
+    "width": 96,
+    "height": 96,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/icons/sticker-picker.png",
+    "width": 128,
+    "height": 128,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/context-usage/alert.png",
+    "width": 1126,
+    "height": 1133,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/context-usage/compact.png",
+    "width": 1208,
+    "height": 1095,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/context-usage/normal.png",
+    "width": 1177,
+    "height": 1152,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/context-usage/warm.png",
+    "width": 1156,
+    "height": 1083,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/public/avatars/latia-avatar.png",
+    "width": 1200,
+    "height": 1200,
+    "pages": 1,
+    "alpha": false,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/music/assets/logo.png",
+    "width": 1254,
+    "height": 1254,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "src/renderer/music/assets/music2.png",
+    "width": 1187,
+    "height": 1120,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/ui/latia-thinking-loop/frame-01.png",
+    "width": 443,
+    "height": 443,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/ui/latia-thinking-loop/frame-02.png",
+    "width": 443,
+    "height": 443,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/ui/latia-thinking-loop/frame-03.png",
+    "width": 443,
+    "height": 443,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/ui/latia-thinking-loop/frame-04.png",
+    "width": 443,
+    "height": 443,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/ui/latia-thinking-loop/frame-05.png",
+    "width": 443,
+    "height": 443,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/ui/latia-thinking-loop/frame-06.png",
+    "width": 443,
+    "height": 443,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/ui/latia-thinking-loop/frame-07.png",
+    "width": 443,
+    "height": 443,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/ui/latia-thinking-loop/frame-08.png",
+    "width": 443,
+    "height": 443,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/ui/latia-thinking-loop/sprite-sheet.png",
+    "width": 1774,
+    "height": 887,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/ui/latia-thinking-loop/thinking-loop.gif",
+    "width": 443,
+    "height": 443,
+    "pages": 8,
+    "alpha": true,
+    "format": "gif",
+    "delay": [
+      130,
+      120,
+      130,
+      120,
+      130,
+      120,
+      130,
+      130
+    ]
+  },
+  {
+    "path": "assets/ui/latia-thinking-loop/thinking-loop.webp",
+    "width": 443,
+    "height": 443,
+    "pages": 8,
+    "alpha": true,
+    "format": "webp",
+    "delay": [
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125
+    ]
+  },
+  {
+    "path": "assets/models/latia/texture_0.png",
+    "width": 8192,
+    "height": 8192,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/icon-presets/latia-pink.png",
+    "width": 1024,
+    "height": 1024,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  },
+  {
+    "path": "assets/icon-presets/latia-sun.png",
+    "width": 1024,
+    "height": 1024,
+    "pages": 1,
+    "alpha": true,
+    "format": "png"
+  }
+]

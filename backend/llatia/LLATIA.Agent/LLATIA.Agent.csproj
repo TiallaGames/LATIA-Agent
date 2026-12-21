@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <ProjectReference Include="..\LLATIA.Core\LLATIA.Core.csproj" />
+    <ProjectReference Include="..\LLATIA.Observability\LLATIA.Observability.csproj" />
+    <ProjectReference Include="..\LLATIA.Trust\LLATIA.Trust.csproj" />
+    <ProjectReference Include="..\LLATIA.RemoteHelper\LLATIA.RemoteHelper.csproj"
+                      ReferenceOutputAssembly="false"
+                      Private="false"
+                      OutputItemType="_RemoteHelperAssembly"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained" />
+  </ItemGroup>
+
+  <Target Name="GenerateRemoteHelperTrustAnchor"
+          BeforeTargets="CoreCompile"
+          DependsOnTargets="ResolveProjectReferences">
+    <Error Condition="'@(_RemoteHelperAssembly)' == ''" Text="The remote helper build output is missing." />
+    <GetFileHash Files="@(_RemoteHelperAssembly)"
+                 Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_RemoteHelperTrustHash" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(IntermediateOutputPath)RemoteHelperTrustAnchor.g.cs"
+                      Lines="@(_RemoteHelperTrustHash->'namespace LLATIA.Agent.Execution.Backends { internal static class RemoteHelperTrustAnchor { internal const string Version = &quot;1.0.0&quot;&#59; internal const string Sha256 = &quot;%(FileHash)&quot;&#59; } }')"
+                      Overwrite="true"
+                      WriteOnlyWhenDifferent="true"
+                      Encoding="UTF-8" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)RemoteHelperTrustAnchor.g.cs" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Cronos" />
+    <PackageReference Include="HtmlAgilityPack" />
+    <PackageReference Include="JsonSchema.Net" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="Microsoft.Playwright" />
+    <PackageReference Include="ModelContextProtocol.Core" />
+    <PackageReference Include="PdfPig" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" />
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+
+  
+  <ItemGroup>
+    <Compile Remove="Assets\**\*" />
+    <EmbeddedResource Remove="Assets\**\*" />
+    <None Include="Assets\**\*.cs"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Assets\skills\**\*"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Assets\extensions\**\*"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Assets\extensions\plugins\**\*"
+          CopyToOutputDirectory="Never"
+          CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+</Project>

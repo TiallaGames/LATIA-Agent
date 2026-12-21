@@ -1,0 +1,112 @@
+appId: com.tialla.latia.agent
+productName: LATIA
+publish: null
+directories:
+  output: release
+asar: true
+beforePack: scripts/packaging/release-resources.cjs
+afterPack: scripts/packaging/edition-marker.cjs
+asarUnpack:
+  # Transformers.js 会静态加载 sharp；连同 libvips 依赖 DLL 一起解包，确保原生扩展能找到依赖。
+  - "**/node_modules/sharp/**"
+  - "**/vendor/srt-win/**"
+  - "**/node_modules/@ast-grep/**"
+  # Playwright MCP 以 ELECTRON_RUN_AS_NODE 模式运行，读不了 asar 虚拟路径，
+  # 需真实磁盘文件（cli.js + 其依赖的 playwright / playwright-core）
+  - "**/node_modules/@playwright/**"
+  - "**/node_modules/playwright/**"
+  - "**/node_modules/playwright-core/**"
+  # 文件系统 MCP 的完整 JS 依赖闭包由 build:main 打成独立 ESM，子进程只读取此文件。
+  - "**/dist/main/main/filesystem-mcp.mjs"
+electronDist: node_modules/electron/dist
+files:
+  - dist/**/*
+  - "!dist/components/**/*"
+  # 这些是本地性能测试、旧构建备份和模拟器产物，正式应用不依赖。
+  - "!dist/perf-normal{,/**/*}"
+  - "!dist/perf-profiling{,/**/*}"
+  - "!dist/renderer-old-*{,/**/*}"
+  - "!dist/sim{,/**/*}"
+  - "!dist/virtualization-*-build.log"
+  # 源码映射只供调试定位源码，正式运行不读取。
+  - "!**/*.map"
+  # Windows x64 安装包只携带 Windows x64 原生扩展，排除跨平台二进制与未使用的浏览器 WASM 运行时。
+  - "!**/onnxruntime-node/bin/napi-v3/darwin/**/*"
+  - "!**/onnxruntime-node/bin/napi-v3/linux/**/*"
+  - "!**/onnxruntime-node/bin/napi-v3/win32/arm64/**/*"
+  - "!**/node_modules/onnxruntime-web/**/*"
+  - "!**/node_modules/@ast-grep/napi-darwin-*/**/*"
+  - "!**/node_modules/@ast-grep/napi-linux-*/**/*"
+  - "!**/node_modules/@ast-grep/napi-win32-arm64-*/**/*"
+  - "!**/node_modules/@ast-grep/napi-win32-ia32-*/**/*"
+  - "!**/node_modules/@node-rs/jieba-darwin-*/**/*"
+  - "!**/node_modules/@node-rs/jieba-linux-*/**/*"
+  - "!**/node_modules/@node-rs/jieba-win32-arm64-*/**/*"
+  - "!**/node_modules/@node-rs/jieba-win32-ia32-*/**/*"
+  - "!**/node_modules/@img/sharp-darwin-*/**/*"
+  - "!**/node_modules/@img/sharp-linux-*/**/*"
+  - "!**/node_modules/@img/sharp-win32-arm64-*/**/*"
+  - "!**/node_modules/@img/sharp-win32-ia32-*/**/*"
+  - "!**/node_modules/@nut-tree-fork/**/*"
+  - "!**/node_modules/@types/**/*"
+  - package.json
+  - assets/**/*
+  - "!assets/models/**/*"
+  - "!dist/renderer/models/**/*"
+  - vendor/**/*
+  - "!vendor/cloud-music-mcp/**/*"
+  - "!vendor/latia-skills/**/*"
+  - "!vendor/cyrene-skills/**/*"
+  - "!vendor/agentos-local/**/*"
+  - "!dist/main/plugins/agentos-local/runtime/**/*"
+  - "!models/**/*"
+  # prompts / skills 作为安装目录根下的独立文件夹，方便用户修改
+extraFiles:
+  - from: prompts
+    to: prompts
+  - from: skills
+    to: skills
+extraResources:
+  - from: vendor/agentos-local
+    to: agentos-local
+  - from: LICENSE
+    to: notices/LICENSE
+  - from: THIRD_PARTY_NOTICES.md
+    to: notices/THIRD_PARTY_NOTICES.md
+  - from: MODEL_LICENSE.md
+    to: notices/MODEL_LICENSE.md
+  - from: resources/llatia
+    to: llatia
+  - from: resources/bin/latia-screenshot.exe
+    to: bin/latia-screenshot.exe
+  - from: resources/bin/mpv
+    to: bin/mpv
+  - from: resources/mingit
+    to: mingit
+  - from: resources/components
+    to: components
+  # 第三方 skills 快照归档：首启解压到 userData/skills（见 src/main/skills/snapshot-install.ts）
+  - from: vendor/latia-skills
+    to: latia-skills
+win:
+  icon: assets/llatia.ico
+  # 保留应用支持的英文、简体中文和繁体中文界面语言。
+  electronLanguages:
+    - en-US
+    - ja
+    - zh-CN
+    - zh-TW
+  target:
+    - nsis
+nsis:
+  artifactName: LATIA Agent ${version} Windows x64 Offline.${ext}
+  oneClick: false
+  differentialPackage: true
+  allowToChangeInstallationDirectory: true
+  # Shortcut creation is controlled by the assisted install page below.
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  menuCategory: LATIA
+  include: build/installer/installer.nsh
+  installerSidebar: build/installer/installer-sidebar.bmp
+  uninstallerSidebar: build/installer/installer-sidebar.bmp

@@ -1,0 +1,37 @@
+{
+  "manifestVersion": 1,
+  "kind": "code",
+  "id": "org.example.llatia-plugin",
+  "name": "LlatiaPlugin.Template",
+  "displayName": "LlatiaPlugin.Template",
+  "description": "Isolated LLATIA Desktop plugin.",
+  "version": "1.0.0",
+  "capabilities": ["Code", "Tools"],
+  "entrypoint": {
+    "assemblyPath": "lib/LlatiaPlugin.Template.dll",
+    "typeName": "LlatiaPlugin.Template.Plugin",
+    "protocolVersion": 1
+  },
+  "publisher": {
+    "id": "org.example.publisher",
+    "displayName": "Replace with publisher display name",
+    "certificateSha256": "PUBLISHER_CERTIFICATE_SHA256"
+  },
+  "signature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "certificate": "publisher.cer",
+    "file": "plugin.sig"
+  },
+  "license": { "expression": "MIT", "filePath": "LICENSE.txt" },
+  "sbom": "sbom.cdx.json",
+  "tools": [
+    {
+      "id": "hello",
+      "name": "plugin_hello",
+      "description": "Return a greeting from an isolated LLATIA plugin.",
+      "inputSchema": { "type": "object", "additionalProperties": false },
+      "timeoutMilliseconds": 5000,
+      "maximumResultCharacters": 4000
+    }
+  ]
+}

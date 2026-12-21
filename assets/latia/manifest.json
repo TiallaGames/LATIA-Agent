@@ -1,0 +1,1830 @@
+{
+  "generator": "Built-in image_gen",
+  "identityReference": "reference.png",
+  "outputs": [
+    {
+      "path": "src/renderer/toast/assets/toast-avatar.png",
+      "source": "avatar-master",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/栗子.png",
+      "source": "reference",
+      "width": 1278,
+      "height": 1288,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/墨墨.png",
+      "source": "reference",
+      "width": 1360,
+      "height": 1440,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/月桂.png",
+      "source": "reference",
+      "width": 1379,
+      "height": 1360,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/贝壳.png",
+      "source": "reference",
+      "width": 1356,
+      "height": 1369,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/青柠.png",
+      "source": "reference",
+      "width": 1440,
+      "height": 1440,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/纽扣.png",
+      "source": "reference",
+      "width": 1261,
+      "height": 1278,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/可可.png",
+      "source": "reference",
+      "width": 1272,
+      "height": 1210,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/纸鸢.png",
+      "source": "reference",
+      "width": 1280,
+      "height": 1253,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/薄荷.png",
+      "source": "reference",
+      "width": 1280,
+      "height": 1298,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/星砂.png",
+      "source": "reference",
+      "width": 1230,
+      "height": 1204,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/琥珀.png",
+      "source": "reference",
+      "width": 1263,
+      "height": 1216,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/tast/铃兰.png",
+      "source": "reference",
+      "width": 1294,
+      "height": 1302,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/settings/100.png",
+      "source": "avatar-master",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/栗子.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/墨墨.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/月桂.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/拉蒂娅.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/贝壳.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/青柠.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/纽扣.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/可可.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/纸鸢.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/薄荷.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/星砂.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/琥珀.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/avatars/铃兰.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/model.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/moments.png",
+      "source": "avatar-master",
+      "width": 1238,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/new.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/plugin.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/sidebar-bg.png",
+      "source": "background",
+      "width": 750,
+      "height": 1624,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/tools.png",
+      "source": "avatar-master",
+      "width": 480,
+      "height": 480,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/思考组件.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/welcome/chat.png",
+      "source": "welcome-chat",
+      "width": 1238,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/welcome/code.png",
+      "source": "welcome-code",
+      "width": 1208,
+      "height": 1164,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/welcome/learn.png",
+      "source": "welcome-learn",
+      "width": 1236,
+      "height": 1249,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/welcome/work.png",
+      "source": "welcome-work",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/todo/codetodo.png",
+      "source": "welcome-code",
+      "width": 1175,
+      "height": 1162,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/todo/learntodo.png",
+      "source": "welcome-learn",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/todo/worktodo.png",
+      "source": "welcome-work",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/元气.png",
+      "source": "moods-atlas:0",
+      "width": 2040,
+      "height": 2040,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/原生.png",
+      "source": "moods-atlas:1",
+      "width": 1238,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/学习.png",
+      "source": "moods-atlas:2",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/害羞.png",
+      "source": "moods-atlas:3",
+      "width": 1364,
+      "height": 1364,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1175,
+      "height": 1162,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/平静.png",
+      "source": "moods-atlas:7",
+      "width": 1364,
+      "height": 1364,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/开心.png",
+      "source": "moods-atlas:8",
+      "width": 1364,
+      "height": 1364,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/思考强度.png",
+      "source": "moods-atlas:10",
+      "width": 1364,
+      "height": 1364,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/感动.png",
+      "source": "moods-atlas:11",
+      "width": 1364,
+      "height": 1364,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/担心.png",
+      "source": "moods-atlas:12",
+      "width": 1364,
+      "height": 1364,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/撒娇.png",
+      "source": "moods-atlas:14",
+      "width": 1254,
+      "height": 1131,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/治愈.png",
+      "source": "moods-atlas:15",
+      "width": 2040,
+      "height": 2040,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/温柔.png",
+      "source": "moods-atlas:16",
+      "width": 1208,
+      "height": 1095,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/激动.png",
+      "source": "moods-atlas:17",
+      "width": 1364,
+      "height": 1364,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/知性.png",
+      "source": "moods-atlas:18",
+      "width": 2040,
+      "height": 2040,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/离线.png",
+      "source": "moods-atlas:19",
+      "width": 1340,
+      "height": 1355,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/聆听中.png",
+      "source": "moods-atlas:20",
+      "width": 2040,
+      "height": 2040,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/自定义.png",
+      "source": "moods-atlas:21",
+      "width": 1364,
+      "height": 1364,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/陪伴中.png",
+      "source": "moods-atlas:23",
+      "width": 480,
+      "height": 379,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-moods/难过.png",
+      "source": "moods-atlas:24",
+      "width": 1364,
+      "height": 1364,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-float/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1211,
+      "height": 1229,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-float/离线.png",
+      "source": "moods-atlas:19",
+      "width": 1340,
+      "height": 1355,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-float/聆听中.png",
+      "source": "moods-atlas:20",
+      "width": 2040,
+      "height": 2040,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/status-float/陪伴中.png",
+      "source": "moods-atlas:23",
+      "width": 2040,
+      "height": 2040,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/铃兰/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/铃兰/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/铃兰/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1241,
+      "height": 1267,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/铃兰/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/铃兰/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/铃兰/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/琥珀/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1159,
+      "height": 1358,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/琥珀/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1159,
+      "height": 1358,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/琥珀/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1159,
+      "height": 1358,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/琥珀/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1159,
+      "height": 1358,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/琥珀/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1159,
+      "height": 1358,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/琥珀/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1159,
+      "height": 1358,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/星砂/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/星砂/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/星砂/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/星砂/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/星砂/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/星砂/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/薄荷/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/薄荷/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/薄荷/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/薄荷/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/薄荷/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/薄荷/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纸鸢/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纸鸢/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纸鸢/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纸鸢/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纸鸢/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纸鸢/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/可可/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/可可/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/可可/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/可可/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/可可/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/可可/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纽扣/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纽扣/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纽扣/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纽扣/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纽扣/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/纽扣/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/青柠/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1199,
+      "height": 1312,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/青柠/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1129,
+      "height": 1393,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/青柠/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1109,
+      "height": 1418,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/青柠/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1024,
+      "height": 1536,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/青柠/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1159,
+      "height": 1357,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/青柠/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1159,
+      "height": 1358,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/贝壳/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/贝壳/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/贝壳/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/贝壳/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/贝壳/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/贝壳/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/月桂/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/月桂/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/月桂/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/月桂/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/月桂/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/月桂/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/墨墨/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/墨墨/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/墨墨/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/墨墨/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/墨墨/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/墨墨/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/栗子/status-moods/工作中.png",
+      "source": "moods-atlas:4",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/栗子/status-moods/已中断.png",
+      "source": "moods-atlas:5",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/栗子/status-moods/已处理.png",
+      "source": "moods-atlas:6",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/栗子/status-moods/思考中.png",
+      "source": "moods-atlas:9",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/栗子/status-moods/提醒.png",
+      "source": "moods-atlas:13",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/characters/栗子/status-moods/连接中.png",
+      "source": "moods-atlas:22",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/avatars/avatar-dark.png",
+      "source": "avatar-master",
+      "width": 1910,
+      "height": 1910,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/avatars/avatar-light.png",
+      "source": "avatar-master",
+      "width": 1910,
+      "height": 1910,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/ask/ask.png",
+      "source": "avatar-master",
+      "width": 1208,
+      "height": 1095,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/ask/planmode批准.png",
+      "source": "avatar-master",
+      "width": 1254,
+      "height": 990,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/react/assets/ask/审批.png",
+      "source": "avatar-master",
+      "width": 1254,
+      "height": 1131,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/latia-welcome.png",
+      "source": "avatar-master",
+      "width": 1672,
+      "height": 941,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/loading.png",
+      "source": "avatar-master",
+      "width": 1001,
+      "height": 1202,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/stickers/Airkiss.jpg",
+      "source": "stickers-a:1",
+      "width": 1380,
+      "height": 1380,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/Allset.jpg",
+      "source": "stickers-b:23",
+      "width": 1365,
+      "height": 1365,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/awesome.jpg",
+      "source": "stickers-a:2",
+      "width": 1416,
+      "height": 1416,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/awkward.jpg",
+      "source": "stickers-a:3",
+      "width": 1368,
+      "height": 1368,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/blushhard.jpg",
+      "source": "stickers-a:5",
+      "width": 1348,
+      "height": 1348,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/calm.png",
+      "source": "stickers-a:4",
+      "width": 2040,
+      "height": 2040,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/stickers/clingy-confused.gif",
+      "source": "stickers-a:6",
+      "width": 500,
+      "height": 500,
+      "frames": 33,
+      "format": "webp"
+    },
+    {
+      "path": "src/renderer/public/stickers/confident.png",
+      "source": "stickers-a:7",
+      "width": 2040,
+      "height": 2040,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/stickers/copythat.jpg",
+      "source": "stickers-a:8",
+      "width": 1365,
+      "height": 1365,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/deadtired.jpg",
+      "source": "stickers-a:9",
+      "width": 1388,
+      "height": 1388,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/Dreak.jpg",
+      "source": "stickers-a:10",
+      "width": 1384,
+      "height": 1384,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/eating.jpg",
+      "source": "stickers-a:11",
+      "width": 1332,
+      "height": 1332,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/fighting.jpg",
+      "source": "stickers-a:12",
+      "width": 682,
+      "height": 682,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/foryou.jpg",
+      "source": "stickers-a:24",
+      "width": 1365,
+      "height": 1365,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/Free.jpg",
+      "source": "stickers-a:23",
+      "width": 1364,
+      "height": 1364,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/Gigglelots.jpg",
+      "source": "stickers-a:22",
+      "width": 1365,
+      "height": 1365,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/giveup.jpg",
+      "source": "stickers-a:21",
+      "width": 1320,
+      "height": 1320,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/goodmoring1.jpg",
+      "source": "stickers-a:20",
+      "width": 1380,
+      "height": 1380,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/goodnight.jpg",
+      "source": "stickers-a:19",
+      "width": 1016,
+      "height": 1016,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/hello.jpg",
+      "source": "stickers-a:18",
+      "width": 1440,
+      "height": 1440,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/hellyeah.jpg",
+      "source": "stickers-a:17",
+      "width": 1360,
+      "height": 1360,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/HI.jpg",
+      "source": "stickers-a:0",
+      "width": 1324,
+      "height": 1324,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/hmph.jpg",
+      "source": "stickers-a:15",
+      "width": 1384,
+      "height": 1384,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/hugtight.jpg",
+      "source": "stickers-a:14",
+      "width": 1376,
+      "height": 1376,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/Hurtcry.jpg",
+      "source": "stickers-a:13",
+      "width": 1344,
+      "height": 1344,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/love-calm.png",
+      "source": "stickers-b:0",
+      "width": 504,
+      "height": 504,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/stickers/love-happy.png",
+      "source": "stickers-a:29",
+      "width": 2040,
+      "height": 2040,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/stickers/Madnow.jpg",
+      "source": "stickers-a:28",
+      "width": 1376,
+      "height": 1376,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/midmeh.jpg",
+      "source": "stickers-a:27",
+      "width": 1440,
+      "height": 1440,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/missme.jpg",
+      "source": "stickers-a:26",
+      "width": 668,
+      "height": 668,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/OK.jpg",
+      "source": "stickers-a:25",
+      "width": 1384,
+      "height": 1384,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/outfast.jpg",
+      "source": "stickers-b:4",
+      "width": 1432,
+      "height": 1432,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/PanincCrying.jpg",
+      "source": "stickers-b:3",
+      "width": 1360,
+      "height": 1360,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/peek.gif",
+      "source": "stickers-b:2",
+      "width": 475,
+      "height": 475,
+      "frames": 15,
+      "format": "webp"
+    },
+    {
+      "path": "src/renderer/public/stickers/playful.png",
+      "source": "stickers-b:1",
+      "width": 2040,
+      "height": 2040,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/stickers/please.jpg",
+      "source": "stickers-b:6",
+      "width": 682,
+      "height": 682,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/poorwallet.jpg",
+      "source": "stickers-b:5",
+      "width": 1344,
+      "height": 1344,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/putmd.jpg",
+      "source": "stickers-b:7",
+      "width": 1380,
+      "height": 1380,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/serious.png",
+      "source": "stickers-a:7",
+      "width": 2040,
+      "height": 2040,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/stickers/shyshort.jpg",
+      "source": "stickers-b:8",
+      "width": 1440,
+      "height": 1440,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/sleepynow.jpg",
+      "source": "stickers-b:9",
+      "width": 1340,
+      "height": 1340,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/Sobbinghard.jpg",
+      "source": "stickers-b:10",
+      "width": 1364,
+      "height": 1364,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/sogood.jpg",
+      "source": "stickers-b:11",
+      "width": 1440,
+      "height": 1440,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/sonice.jpg",
+      "source": "stickers-b:12",
+      "width": 1392,
+      "height": 1392,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/sotired.jpg",
+      "source": "stickers-b:13",
+      "width": 1280,
+      "height": 1280,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/teatime.jpg",
+      "source": "stickers-b:14",
+      "width": 1440,
+      "height": 1440,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/Thanks.jpg",
+      "source": "stickers-b:15",
+      "width": 1440,
+      "height": 1440,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/thinking.jpg",
+      "source": "stickers-b:16",
+      "width": 1380,
+      "height": 1380,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/Thumbsup.jpg",
+      "source": "stickers-b:17",
+      "width": 1372,
+      "height": 1372,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/Vcayover.jpg",
+      "source": "stickers-b:18",
+      "width": 1388,
+      "height": 1388,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/weeploud.jpg",
+      "source": "stickers-b:19",
+      "width": 1388,
+      "height": 1388,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/stickers/Whatswrong.jpg",
+      "source": "stickers-b:20",
+      "width": 1365,
+      "height": 1365,
+      "frames": 1,
+      "format": "jpeg"
+    },
+    {
+      "path": "src/renderer/public/icons/latia-avatar-line-white.png",
+      "source": "avatar-master",
+      "width": 96,
+      "height": 92,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/icons/latia-pink.png",
+      "source": "avatar-master",
+      "width": 1024,
+      "height": 1024,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/icons/latia-sun.png",
+      "source": "avatar-master",
+      "width": 1024,
+      "height": 1024,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/icons/mimi.png",
+      "source": "avatar-master",
+      "width": 96,
+      "height": 96,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/icons/sticker-picker.png",
+      "source": "avatar-master",
+      "width": 128,
+      "height": 128,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/context-usage/alert.png",
+      "source": "moods-atlas:13",
+      "width": 1126,
+      "height": 1133,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/context-usage/compact.png",
+      "source": "moods-atlas:18",
+      "width": 1208,
+      "height": 1095,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/context-usage/normal.png",
+      "source": "moods-atlas:1",
+      "width": 1177,
+      "height": 1152,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/context-usage/warm.png",
+      "source": "moods-atlas:12",
+      "width": 1156,
+      "height": 1083,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/avatars/latia-avatar.png",
+      "source": "avatar-master",
+      "width": 1200,
+      "height": 1200,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/music/assets/logo.png",
+      "source": "moods-atlas:20",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/music/assets/music2.png",
+      "source": "moods-atlas:20",
+      "width": 1187,
+      "height": 1120,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "assets/ui/latia-thinking-loop/frame-01.png",
+      "source": "thinking-atlas:0",
+      "width": 443,
+      "height": 443,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "assets/ui/latia-thinking-loop/frame-02.png",
+      "source": "thinking-atlas:1",
+      "width": 443,
+      "height": 443,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "assets/ui/latia-thinking-loop/frame-03.png",
+      "source": "thinking-atlas:2",
+      "width": 443,
+      "height": 443,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "assets/ui/latia-thinking-loop/frame-04.png",
+      "source": "thinking-atlas:3",
+      "width": 443,
+      "height": 443,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "assets/ui/latia-thinking-loop/frame-05.png",
+      "source": "thinking-atlas:4",
+      "width": 443,
+      "height": 443,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "assets/ui/latia-thinking-loop/frame-06.png",
+      "source": "thinking-atlas:5",
+      "width": 443,
+      "height": 443,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "assets/ui/latia-thinking-loop/frame-07.png",
+      "source": "thinking-atlas:6",
+      "width": 443,
+      "height": 443,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "assets/ui/latia-thinking-loop/frame-08.png",
+      "source": "thinking-atlas:7",
+      "width": 443,
+      "height": 443,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "assets/ui/latia-thinking-loop/sprite-sheet.png",
+      "source": "thinking-atlas",
+      "width": 1774,
+      "height": 887,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "assets/ui/latia-thinking-loop/thinking-loop.gif",
+      "source": "avatar-master",
+      "width": 443,
+      "height": 443,
+      "frames": 8,
+      "format": "gif"
+    },
+    {
+      "path": "assets/ui/latia-thinking-loop/thinking-loop.webp",
+      "source": "avatar-master",
+      "width": 443,
+      "height": 443,
+      "frames": 8,
+      "format": "webp"
+    },
+    {
+      "path": "assets/icon-presets/latia-pink.png",
+      "source": "avatar-master",
+      "width": 1024,
+      "height": 1024,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "assets/icon-presets/latia-sun.png",
+      "source": "avatar-master",
+      "width": 1024,
+      "height": 1024,
+      "frames": 1,
+      "format": "png"
+    },
+    {
+      "path": "src/renderer/public/pet/latia-*.png",
+      "source": "pet-atlas",
+      "width": 400,
+      "height": 500,
+      "frames": 8,
+      "format": "png"
+    },
+    {
+      "path": "build/installer/installer-sidebar.bmp",
+      "source": "background",
+      "width": 164,
+      "height": 314,
+      "frames": 1,
+      "format": "bmp"
+    }
+  ]
+}

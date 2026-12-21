@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font:14px/1.6 system-ui,sans-serif;color:var(--text-primary,inherit);margin:0;padding:20px}h2{font-size:18px;margin:0 0 8px}p{opacity:.8}label{display:block;margin:12px 0}button,select{font:inherit;border:1px solid #8885;border-radius:10px;padding:9px 14px;background:transparent;color:inherit}button{cursor:pointer;transition:transform .18s ease,background .18s ease}button:hover{transform:translateY(-2px);background:#8882}select{max-width:100%;margin-right:8px}#status{white-space:pre-wrap;margin-top:12px}small{opacity:.7}@media(prefers-reduced-motion:reduce){button{transition:none}button:hover{transform:none}}
+</style></head><body>
+<h2>AgentOS · 工作区整理</h2>
+<p>登记本轮 AI 产出，保留源码和真实交付物。未处理及延期项目持续累计，文件留在本机。AI 不会生成清理脚本，也不会自动删除文件。</p>
+<label><input id="automatic" type="checkbox"> 在代码和工作任务结束后整理产出</label>
+<label><input id="popup" type="checkbox"> 整理结束后打开累计审核页</label>
+<p><select id="workspace" aria-label="已使用的工作区"></select><button id="review">打开累计审核</button></p>
+<small>请先在绑定工作区的代码或工作会话中完成一次任务。隔离、恢复和永久清除均在审核页操作；隔离不会立即释放空间。普通聊天不额外调用模型，补充分类使用当前配置的 AI，可能产生模型费用。</small>
+<div id="status" role="status"></div>
+<script src="/.latia/panel-bridge.js"></script>
+<script>
+const statusEl=document.querySelector('#status');
+const automatic=document.querySelector('#automatic'),popup=document.querySelector('#popup'),workspace=document.querySelector('#workspace'),review=document.querySelector('#review');
+async function refresh(){try{const state=await LatiaPanel.invoke('status');automatic.checked=state.settings.automatic;popup.checked=state.settings.popup;workspace.replaceChildren(...state.workspaces.map(root=>{const option=document.createElement('option');option.value=root;option.textContent=root;return option}));review.disabled=!state.workspaces.length;statusEl.textContent=state.lastError?`最近一次整理未完成：${state.lastError}`:state.active?'正在整理产出…':'准备就绪'}catch(error){statusEl.textContent=error.message}}
+for(const input of [automatic,popup])input.addEventListener('change',async()=>{try{await LatiaPanel.invoke('settings',{automatic:automatic.checked,popup:popup.checked});statusEl.textContent='设置已保存'}catch(error){statusEl.textContent=error.message}});
+review.addEventListener('click',async()=>{review.disabled=true;try{await LatiaPanel.invoke('review',workspace.value);statusEl.textContent='累计审核页已打开'}catch(error){statusEl.textContent=error.message}finally{review.disabled=!workspace.options.length}});
+refresh();
+</script></body></html>

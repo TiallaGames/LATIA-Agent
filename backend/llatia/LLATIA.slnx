@@ -1,0 +1,14 @@
+<Solution>
+  <Project Path="LLATIA.Agent/LLATIA.Agent.csproj" />
+  <Project Path="LLATIA.Core/LLATIA.Core.csproj" Id="7a8f341a-a81f-46e7-9d65-76959ce61c1b" />
+  <Project Path="LLATIA.Desktop/LLATIA.Desktop.csproj" />
+  <Project Path="LLATIA.RemoteHelper/LLATIA.RemoteHelper.csproj" />
+  <Project Path="LLATIA.PluginHost/LLATIA.PluginHost.csproj" />
+  <Project Path="LLATIA.PluginSdk/LLATIA.PluginSdk.csproj" />
+  <Project Path="LLATIA.Observability/LLATIA.Observability.csproj" />
+  <Project Path="LLATIA.Server/LLATIA.Server.csproj" />
+  <Project Path="LLATIA.SettingsSchema/LLATIA.SettingsSchema.csproj" />
+  <Project Path="LLATIA.Trust/LLATIA.Trust.csproj" />
+  <Project Path="LLATIA/LLATIA.csproj" />
+  <Project Path="tools/LLATIA.PluginValidator/LLATIA.PluginValidator.csproj" />
+</Solution>

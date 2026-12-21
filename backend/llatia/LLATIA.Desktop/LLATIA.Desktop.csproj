@@ -1,0 +1,188 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    
+    <TargetFramework Condition="$([MSBuild]::IsOSPlatform('Windows'))">net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="!$([MSBuild]::IsOSPlatform('Windows'))">net10.0</TargetFramework>
+    <LlatiaDesktopRid Condition="$([MSBuild]::IsOSPlatform('Windows'))">win-x64</LlatiaDesktopRid>
+    <LlatiaDesktopRid Condition="$([MSBuild]::IsOSPlatform('OSX'))">osx-arm64</LlatiaDesktopRid>
+    <LlatiaPluginHostName Condition="$([MSBuild]::IsOSPlatform('Windows'))">LLATIA.PluginHost.exe</LlatiaPluginHostName>
+    <LlatiaPluginHostName Condition="!$([MSBuild]::IsOSPlatform('Windows'))">LLATIA.PluginHost</LlatiaPluginHostName>
+    
+    <RuntimeIdentifiers>$(LlatiaDesktopRid)</RuntimeIdentifiers>
+    <Nullable>enable</Nullable>
+    <UseWPF Condition="$([MSBuild]::IsOSPlatform('Windows'))">true</UseWPF>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\LLATIA\Assets\tialla.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(LlatiaReleaseBuild)' == 'true'">
+    <AssemblyMetadata Include="LLATIA.UpdatePublicKey.$(LlatiaUpdateKeyId)" Value="$(PublicKeySpkiBase64)" />
+    <AssemblyMetadata Include="LLATIA.UpdatePublisherCertificate.$(LlatiaUpdateKeyId)" Value="$(PublisherCertificateSha256)" />
+    <AssemblyMetadata Include="LLATIA.UpdateChannelUrl.stable" Value="$(StableManifestUrl)" />
+    <AssemblyMetadata Include="LLATIA.UpdateChannelSignatureUrl.stable" Value="$(StableSignatureUrl)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(LlatiaReleaseBuild)' == 'true' and '$(LlatiaSecondaryUpdateKeyId)' != ''">
+    <AssemblyMetadata Include="LLATIA.UpdatePublicKey.$(LlatiaSecondaryUpdateKeyId)" Value="$(SecondaryPublicKeySpkiBase64)" />
+    <AssemblyMetadata Include="LLATIA.UpdatePublisherCertificate.$(LlatiaSecondaryUpdateKeyId)" Value="$(SecondaryPublisherCertificateSha256)" />
+  </ItemGroup>
+
+  <Target Name="ValidateLlatiaReleaseMetadata"
+          BeforeTargets="GenerateAssemblyInfo"
+          Condition="'$(LlatiaReleaseBuild)' == 'true'">
+    <Error Condition="'$(LlatiaUpdateKeyId)' == ''" Text="LlatiaUpdateKeyId is required for a release build." />
+    <Error Condition="'$(PublicKeySpkiBase64)' == ''" Text="PublicKeySpkiBase64 is required for a release build." />
+    <Error Condition="'$(PublisherCertificateSha256)' == ''" Text="PublisherCertificateSha256 is required for a release build." />
+    <Error Condition="'$(StableManifestUrl)' == ''" Text="StableManifestUrl is required for a release build." />
+    <Error Condition="'$(StableSignatureUrl)' == ''" Text="StableSignatureUrl is required for a release build." />
+    <Error Condition="'$(LlatiaSecondaryUpdateKeyId)' == '' and ('$(SecondaryPublicKeySpkiBase64)' != '' or '$(SecondaryPublisherCertificateSha256)' != '')" Text="The secondary update key ID, public SPKI, and publisher certificate SHA-256 must be configured together." />
+    <Error Condition="'$(LlatiaSecondaryUpdateKeyId)' != '' and ('$(SecondaryPublicKeySpkiBase64)' == '' or '$(SecondaryPublisherCertificateSha256)' == '')" Text="The secondary update key ID, public SPKI, and publisher certificate SHA-256 must be configured together." />
+    <Error Condition="'$(LlatiaSecondaryUpdateKeyId)' != '' and '$(LlatiaSecondaryUpdateKeyId)' == '$(LlatiaUpdateKeyId)'" Text="The primary and secondary update key IDs must be different." />
+  </Target>
+
+
+  
+  <PropertyGroup>
+    <LlamaCppNativeDir Condition="'$(LlamaCppNativeDir)' == ''">$(LlatiaLlamaSharpSource)\llama.cpp\build-cuda\bin</LlamaCppNativeDir>
+    <CudaRedistDir Condition="'$(CudaRedistDir)' == '' and '$(CUDA_PATH_V12_9)' != ''">$(CUDA_PATH_V12_9)\bin</CudaRedistDir>
+    <CudaRedistDir Condition="'$(CudaRedistDir)' == '' and '$(ProgramW6432)' != ''">$(ProgramW6432)\NVIDIA GPU Computing Toolkit\CUDA\v12.9\bin</CudaRedistDir>
+    <_LlamaUsesCuda Condition="Exists('$(LlamaCppNativeDir)\ggml-cuda.dll')">true</_LlamaUsesCuda>
+  </PropertyGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <_LlamaNativeFiles Include="$(LlamaCppNativeDir)\*.dll" />
+    <_LlamaNativeRuntime Include="@(_LlamaNativeFiles->WithMetadataValue('Filename', 'llama'));
+                                  @(_LlamaNativeFiles->WithMetadataValue('Filename', 'mtmd'));
+                                  @(_LlamaNativeFiles->WithMetadataValue('Filename', 'ggml'));
+                                  @(_LlamaNativeFiles->WithMetadataValue('Filename', 'ggml-base'));
+                                  @(_LlamaNativeFiles->WithMetadataValue('Filename', 'ggml-cpu'));
+                                  @(_LlamaNativeFiles->WithMetadataValue('Filename', 'ggml-cuda'))" />
+    <None Include="@(_LlamaNativeRuntime)"
+          Link="runtimes\win-x64\native\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="@(_LlamaNativeRuntime)"
+          Condition="'$(_LlamaUsesCuda)' != 'true'"
+          Link="runtimes\win-x64\native\noavx\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows')) and '$(_LlamaUsesCuda)' == 'true'">
+    <None Include="@(_LlamaNativeRuntime)"
+          Link="runtimes\win-x64\native\cuda12\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="@(_LlamaNativeRuntime->WithMetadataValue('Filename', 'ggml-cpu'))"
+          Link="runtimes\win-x64\native\avx512\ggml-cpu.dll"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="@(_LlamaNativeRuntime->WithMetadataValue('Filename', 'ggml-cpu'))"
+          Link="runtimes\win-x64\native\avx2\ggml-cpu.dll"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="@(_LlamaNativeRuntime->WithMetadataValue('Filename', 'ggml-cpu'))"
+          Link="runtimes\win-x64\native\avx\ggml-cpu.dll"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="@(_LlamaNativeRuntime->WithMetadataValue('Filename', 'ggml-cpu'))"
+          Link="runtimes\win-x64\native\noavx\ggml-cpu.dll"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(CudaRedistDir)\cudart64_*.dll;$(CudaRedistDir)\cublas64_*.dll;$(CudaRedistDir)\cublasLt64_*.dll"
+          Condition="'$(CudaRedistDir)' != ''"
+          Link="runtimes\win-x64\native\cuda12\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LLATIA.Core\LLATIA.Core.csproj" />
+    <ProjectReference Include="..\LLATIA\LLATIA.csproj" />
+    <ProjectReference Include="..\LLATIA.RemoteHelper\LLATIA.RemoteHelper.csproj"
+                      ReferenceOutputAssembly="false"
+                      Private="false"
+                      OutputItemType="_RemoteHelperAssembly"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained" />
+    <ProjectReference Include="..\LLATIA.PluginHost\LLATIA.PluginHost.csproj"
+                      ReferenceOutputAssembly="false"
+                      Private="false" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <PluginHostOutputDirectory>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'trusted-plugin-host', '$(Configuration)', '$(LlatiaDesktopRid)'))</PluginHostOutputDirectory>
+  </PropertyGroup>
+
+  <Target Name="BuildTrustedPluginHostBundle"
+          DependsOnTargets="ResolveProjectReferences">
+    <MakeDir Directories="$(PluginHostOutputDirectory)" />
+    <MSBuild Projects="..\LLATIA.PluginHost\LLATIA.PluginHost.csproj"
+             Targets="Publish"
+             BuildInParallel="false"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=$(LlatiaDesktopRid);SelfContained=true;PublishSingleFile=true;IncludeNativeLibrariesForSelfExtract=true;PublishDir=$(PluginHostOutputDirectory)" />
+  </Target>
+
+  <Target Name="BindTrustedPluginHostBundle"
+          BeforeTargets="CoreCompile"
+          DependsOnTargets="BuildTrustedPluginHostBundle">
+    <ItemGroup>
+      <_PluginHostFiles Include="$(PluginHostOutputDirectory)$(LlatiaPluginHostName)" />
+    </ItemGroup>
+    <Error Condition="!Exists('$(PluginHostOutputDirectory)$(LlatiaPluginHostName)')"
+           Text="The trusted LLATIA.PluginHost build output is missing." />
+    <GetFileHash Files="@(_PluginHostFiles)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_PluginHostBoundHashes" />
+    </GetFileHash>
+    <ItemGroup>
+      <_PluginHostAssemblyMetadata Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>LLATIA.PluginHost.BundleHash.%(_PluginHostBoundHashes.Filename)%(_PluginHostBoundHashes.Extension)</_Parameter1>
+        <_Parameter2>%(_PluginHostBoundHashes.FileHash)</_Parameter2>
+      </_PluginHostAssemblyMetadata>
+    </ItemGroup>
+    <WriteCodeFragment Language="C#"
+                       OutputFile="$(IntermediateOutputPath)LLATIA.PluginHost.BundleHash.g.cs"
+                       AssemblyAttributes="@(_PluginHostAssemblyMetadata)">
+      <Output TaskParameter="OutputFile" ItemName="Compile" />
+    </WriteCodeFragment>
+  </Target>
+
+  <Target Name="CopyTrustedPluginHost" AfterTargets="Build">
+    <ItemGroup>
+      <_PluginHostBuildFiles Include="$(PluginHostOutputDirectory)$(LlatiaPluginHostName)" />
+    </ItemGroup>
+    <MakeDir Directories="$(OutDir)PluginHost" />
+    <Copy SourceFiles="@(_PluginHostBuildFiles)"
+          DestinationFiles="@(_PluginHostBuildFiles->'$(OutDir)PluginHost\%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <GetFileHash Files="$(OutDir)PluginHost\$(LlatiaPluginHostName)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_PluginHostHash" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(OutDir)PluginHost\$(LlatiaPluginHostName).sha256"
+                      Lines="@(_PluginHostHash->'%(FileHash)')"
+                      Overwrite="true" />
+  </Target>
+
+  <Target Name="PublishTrustedPluginHost" AfterTargets="Publish">
+    <ItemGroup>
+      <_PluginHostPublishFiles Include="$(PluginHostOutputDirectory)$(LlatiaPluginHostName)" />
+    </ItemGroup>
+    <MakeDir Directories="$(PublishDir)PluginHost" />
+    <Copy SourceFiles="@(_PluginHostPublishFiles)"
+          DestinationFiles="@(_PluginHostPublishFiles->'$(PublishDir)PluginHost\%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <GetFileHash Files="$(PublishDir)PluginHost\$(LlatiaPluginHostName)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_PublishedPluginHostHash" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(PublishDir)PluginHost\$(LlatiaPluginHostName).sha256"
+                      Lines="@(_PublishedPluginHostHash->'%(FileHash)')"
+                      Overwrite="true" />
+  </Target>
+  <Target Name="CopyLlamaServerRuntime" AfterTargets="Publish">
+    <ItemGroup>
+      <_LlamaServerRuntime Include="$(LlatiaSourceRoot)runtimes\llama-server\**\*"
+                           Condition="Exists('$(LlatiaSourceRoot)runtimes\llama-server\llama-server.exe')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_LlamaServerRuntime)"
+          DestinationFiles="@(_LlamaServerRuntime->'$(PublishDir)llama-server\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true"
+          Condition="'@(_LlamaServerRuntime)' != ''" />
+  </Target>
+  <ItemGroup Condition="!$([MSBuild]::IsOSPlatform('Windows'))">
+    <Compile Remove="WindowsNativeComputerUseBackend.cs;WindowsPackageUpdateLauncher.cs" />
+  </ItemGroup>
+  <Import Project="..\tools\RemoteHelperBundle.targets" />
+</Project>

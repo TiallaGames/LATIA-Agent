@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://llatia.example/schemas/promotion-evidence.schema.json",
+  "title": "LLATIA Desktop canary promotion evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "releaseId",
+    "channel",
+    "observationStartedAtUtc",
+    "observationEndedAtUtc",
+    "installedDevices",
+    "successfulUpdates",
+    "failedUpdates",
+    "rollbackDrill"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "releaseId": {
+      "type": "string",
+      "maxLength": 121,
+      "pattern": "^[0-9A-Za-z][0-9A-Za-z._+-]{0,79}@[0-9a-f]{40}$"
+    },
+    "channel": { "const": "canary" },
+    "observationStartedAtUtc": { "type": "string", "format": "date-time" },
+    "observationEndedAtUtc": { "type": "string", "format": "date-time" },
+    "installedDevices": { "type": "integer", "minimum": 1 },
+    "successfulUpdates": { "type": "integer", "minimum": 1 },
+    "failedUpdates": { "type": "integer", "minimum": 0 },
+    "rollbackDrill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["completed", "evidenceUri"],
+      "properties": {
+        "completed": { "const": true },
+        "evidenceUri": { "type": "string", "format": "uri", "pattern": "^https://" }
+      }
+    }
+  }
+}

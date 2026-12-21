@@ -1,0 +1,10 @@
+{
+  "$schema": "skill-license-policy.schema.json",
+  "schemaVersion": 1,
+  "acceptedFrontMatterLicenses": [
+    "Apache-2.0",
+    "MIT"
+  ],
+  "excludedFromSource": [],
+  "exceptions": []
+}

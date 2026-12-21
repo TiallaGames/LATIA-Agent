@@ -1,0 +1,232 @@
+/* RightInspector — 统一右侧挤出式面板 */
+
+/* 宽度由外层 react-resizable-panels Panel 控制（默认 45%、320px～70% 窗口），这里只撑满 */
+.cy-right-inspector {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--rb-bg-1, #FFFBFC);
+  background-image: url("../../../../../../assets/ui/latia-surface-pattern.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border: 1px solid var(--rb-border-default, #f2f2f2);
+  border-radius: 14px;
+  overflow: hidden;
+  color: var(--rb-text-primary, #1d1d1f);
+  box-shadow: var(--rb-shadow-card, -4px 0 16px rgb(44 31 38 / 5%));
+  animation: cy-right-inspector-slide-in 0.22s ease;
+  app-region: no-drag;
+}
+
+@keyframes cy-right-inspector-slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── 顶部：shadcn Tabs（Radix 提供焦点与键盘切换，本地样式沿用工作区主题） ── */
+
+.cy-right-inspector__tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+}
+
+.cy-right-inspector__tabbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: 0;
+  min-height: 38px;
+  border-bottom: 1px solid var(--rb-border-default, #f0ebee);
+  background: color-mix(in srgb, var(--rb-bg-2, #fafafc) 92%, transparent);
+  padding: 0 2px 0 4px;
+}
+
+.cy-right-inspector__tablist {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  align-items: stretch;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.cy-right-inspector__tab {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+  max-width: 260px;
+  min-height: 37px;
+  color: var(--rb-text-secondary, #99939a);
+}
+
+.cy-right-inspector__tab-trigger {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: 37px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-family: var(--rb-font-sans, sans-serif);
+  transition: color 0.12s, background-color 0.12s;
+}
+
+.cy-right-inspector__tab-trigger[data-state="active"] {
+  background: var(--rb-bg-1, #fffbfc);
+  color: var(--rb-text-primary, #2f2d31);
+  box-shadow: inset 0 -2px 0 var(--rb-accent, #ff5b8a);
+}
+
+.cy-right-inspector__tab-trigger[data-state="inactive"]:hover {
+  color: var(--rb-text-primary, #2f2d31);
+  background: var(--rb-surface-hover, #fff1f6);
+}
+
+.cy-right-inspector__tab-trigger:focus-visible,
+.cy-right-inspector__tab-close:focus-visible,
+.cy-right-inspector__close:focus-visible {
+  outline: 2px solid var(--rb-accent, #ff5b8a);
+  outline-offset: -2px;
+}
+
+.cy-right-inspector__tab-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+}
+
+.cy-right-inspector__tab-icon > img,
+.cy-right-inspector__tab-icon > svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.cy-right-inspector__tab-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.cy-right-inspector__tab-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--rb-text-secondary, #99939a);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s, background-color 0.12s, color 0.12s;
+}
+
+.cy-right-inspector__tab:hover .cy-right-inspector__tab-close,
+.cy-right-inspector__tab:focus-within .cy-right-inspector__tab-close,
+.cy-right-inspector__tab:has([data-state="active"]) .cy-right-inspector__tab-close {
+  opacity: 1;
+}
+
+.cy-right-inspector__tab-close:hover {
+  background: var(--rb-surface-hover, #fff1f6);
+  color: var(--rb-text-primary, #2f2d31);
+}
+
+.cy-right-inspector__close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rb-text-secondary, #99939a);
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.cy-right-inspector__close:hover {
+  background: var(--rb-surface-hover, #fff1f6);
+  color: var(--rb-text-primary, #2f2d31);
+}
+
+.cy-right-inspector__dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 999px;
+  background: var(--rb-text-secondary, #a99fa5);
+}
+.cy-right-inspector__dot.is-review { background: var(--rb-accent, #ff5b8a); }
+.cy-right-inspector__dot.is-executing { background: #d98f2b; animation: cy-right-inspector-dot-pulse 1.4s ease-in-out infinite; }
+.cy-right-inspector__dot.is-completed { background: #3e9c63; }
+
+@keyframes cy-right-inspector-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.cy-right-inspector__close {
+  flex-shrink: 0;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--rb-text-secondary, #99939a);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.cy-right-inspector__close:hover {
+  background: var(--rb-surface-hover, #fff1f6);
+  color: var(--rb-text-primary, #2f2d31);
+}
+
+.cy-right-inspector__content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cy-right-inspector__content[data-state="inactive"] {
+  display: none;
+}
+
+.cy-right-inspector__content-body {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}

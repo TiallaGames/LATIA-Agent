@@ -1,0 +1,20 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+const state=vi.hoisted(()=>({settings:{ttsEngine:'tialla',ttsAutoRead:false,ttsVoiceMode:'off',ttsSpeed:1},file:''}));
+vi.mock('../../settings/settings-facade',()=>({loadGeneralSettings:()=>state.settings}));
+vi.mock('../../chats/chats-store',()=>({getSession:async()=>({mode:'chat',messages:[{id:'m',role:'model',content:'你好'}]})}));
+vi.mock('../../tts/tialla-engine',()=>({synthesize:vi.fn(async()=>({audio:Buffer.from('RIFF-test-WAVE'),format:'wav'}))}));
+vi.mock('../../tts/tts-cache',async(importOriginal)=>({...(await importOriginal<any>()),getTtsCachePath:()=>state.file}));
+import { synthesize } from '../../tts/tialla-engine';
+import { createTtsSynthesisService } from './tts-synthesis-service';
+afterEach(()=>{vi.clearAllMocks();if(state.file)fs.rmSync(path.dirname(state.file),{recursive:true,force:true});});
+it('off skips automatic synthesis but manual read-aloud still calls TIALLA and caches the result',async()=>{
+ state.file=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'llatia-voice-mode-')),'voice.wav');
+ const service=createTtsSynthesisService();const request={requestId:'r',conversationId:'c',messageId:'m',speechText:'你好',converterVersion:'v1'};
+ expect((await service.synthesizeSession({...request,automatic:true},new AbortController().signal,()=>{})).status).toBe('skipped');
+ expect(synthesize).not.toHaveBeenCalled();
+ const result=await service.synthesizeSession(request,new AbortController().signal,()=>{});
+ expect(result.status).toBe('ready');expect(synthesize).toHaveBeenCalledTimes(1);expect(fs.readFileSync(state.file).toString()).toBe('RIFF-test-WAVE');
+});

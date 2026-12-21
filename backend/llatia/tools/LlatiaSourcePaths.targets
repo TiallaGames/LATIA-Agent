@@ -1,0 +1,10 @@
+<Project>
+  <Target Name="LlatiaMapSourceRoots"
+          BeforeTargets="InitializeSourceRootMappedPaths"
+          Condition="'$(ContinuousIntegrationBuild)' == 'true'">
+    <ItemGroup>
+      <SourceRoot Include="$(LlatiaSourceRoot)" Condition="'$(LlatiaSourceRoot)' != ''" />
+      <SourceRoot Include="$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)'))" />
+    </ItemGroup>
+  </Target>
+</Project>

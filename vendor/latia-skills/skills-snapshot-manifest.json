@@ -1,0 +1,19 @@
+{
+  "formatVersion": 1,
+  "generatedAt": "2026-12-19T07:52:41.717Z",
+  "skills": [
+    "latia-browser-control"
+  ],
+  "sha256": "800f510f111bb27762246c8fddd78817a5c32c4aea42c8c88064619ac1ef0927",
+  "byteSize": 2136,
+  "selfSkills": [
+    "latia-diagram",
+    "latia-exam-paper",
+    "latia-learn-tutor",
+    "latia-obsidian-workspace",
+    "latia-original-voice",
+    "latia-plan-mode",
+    "latia-plugin-dev",
+    "latia-work-hygiene"
+  ]
+}
