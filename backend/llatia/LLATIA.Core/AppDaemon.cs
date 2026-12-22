@@ -123,7 +123,7 @@ public sealed class AppDaemon : IHostedService, IDisposable
         try
         {
             await _engines.UseLocalAsync(_lora.BuildOptionsFor(_persona.Active?.Id), ct).ConfigureAwait(false);
-            _log.LogInformation("Chat engine: local LlamaSharp ({Model}).", _engines.Current?.ModelId);
+            _log.LogInformation("Chat engine: local inference ({Model}).", _engines.Current?.ModelId);
             return true;
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }

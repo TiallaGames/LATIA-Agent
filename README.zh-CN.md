@@ -14,16 +14,16 @@
 
 ## 构建
 
-需要 Node.js 24、pnpm 10.33、.NET 10 SDK，以及兼容的已修补 LLamaSharp 源码。后者是外部 C# 构建依赖，不包含在本仓库中。请先阅读[开发说明](LLATIA-DEVELOPMENT.md)；本地模型和推理环境需要另外准备。
+需要 Node.js 24、Corepack / pnpm 10.33 和 .NET 10 SDK。仓库已包含全部 C# 工程源码；构建不需要 LLamaSharp、私有仓库、账号或 API Key。模型权重与推理运行时另行配置。详见[开发说明](LLATIA-DEVELOPMENT.md)。
 
 ```powershell
 git clone https://github.com/TiallaGames/LATIA-Agent.git
 cd LATIA-Agent
 corepack pnpm install --frozen-lockfile
-$env:LLATIA_LLAMA_SOURCE = 'C:/path/to/LLamaSharp'
-corepack pnpm build:backend
 corepack pnpm build
 corepack pnpm dev
 ```
+
+`build` 同时编译 C# 后端与 Electron 前端；`dev` 也会自动准备后端。仅开发前端可用 `corepack pnpm build:frontend`。CI 检查 Windows、macOS、Linux 源码构建；原生桌面集成能力依平台而定。
 
 应用源码采用 [AGPL-3.0](LICENSE)。第三方代码、模型和角色素材保留各自的许可条件。[第三方声明](THIRD_PARTY_NOTICES.md) · [模型与素材条款](MODEL_LICENSE.md) · [数据流](DATA_FLOW.md) · [安全反馈](SECURITY.md)。

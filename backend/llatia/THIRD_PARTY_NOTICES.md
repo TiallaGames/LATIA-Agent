@@ -61,9 +61,7 @@ resolved version, declared license, and project URL. Native binaries delivered
 through those packages remain governed by the package's declared terms and
 included notices.
 
-LLATIA also builds against a patched LLamaSharp source checkout and the
-corresponding llama.cpp native libraries. The upstream-compatible patch and MIT license are in `third-party/llamasharp/`. See [build instructions](README.md) for the pinned revisions. Review the patched sources, library notices, and any
-GPU redistributables included in a package before public distribution.
+The C# build no longer depends on LLamaSharp or an external source checkout. Local inference uses a separately configured Strata or llama.cpp process. Redistributed runtimes and GPU libraries retain their own licenses; historical notices remain in third-party/llamasharp.
 
 The Windows CPU community installer is built with [NSIS](https://nsis.sourceforge.io/) and includes its installer runtime under the NSIS distribution terms. The native CPU libraries use the Microsoft Visual C++ redistributable runtime under Microsoft's redistribution terms. The release includes native and installer license notices alongside the NuGet package notices and SBOM.
 

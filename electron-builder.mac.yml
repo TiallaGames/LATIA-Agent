@@ -41,6 +41,11 @@ extraResources:
     to: notices/DATA_FLOW.md
   - from: resources/llatia
     to: llatia
+    filter:
+      - '**/*'
+      - '!**/*.pdb'
+      - '!**/*.dbg'
+      - '!**/LLamaSharp.*'
 mac:
   icon: assets/llatia.icns
   extendInfo:

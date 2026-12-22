@@ -85,6 +85,11 @@ extraResources:
     to: notices/MODEL_LICENSE.md
   - from: resources/llatia
     to: llatia
+    filter:
+      - '**/*'
+      - '!**/*.pdb'
+      - '!**/*.dbg'
+      - '!**/LLamaSharp.*'
   - from: resources/bin/latia-screenshot.exe
     to: bin/latia-screenshot.exe
   - from: resources/bin/mpv

@@ -570,7 +570,7 @@ namespace LLATIA.Startup
                 var p = comp.Policy;
                 sb.AppendLine($"policy: warn {p.WarningThreshold:P0} / compact {p.CompactionThreshold:P0} / hardstop {p.HardStopThreshold:P0}; "
                     + $"keep {p.MinRecentTurnsToKeep} turns; summary≤{p.MaxSummaryTokens} tok; tail≤{p.MaxLiveTailTokens} tok");
-                sb.AppendLine("token usage: ESTIMATED (LLamaSharp exact KV usage not exposed)");
+                sb.AppendLine("token usage: ESTIMATED (exact inference KV usage unavailable)");
                 foreach (var s in comp.RecentPressure(15))
                     sb.AppendLine($"  pressure {s.ConversationId}: {s.PressureRatio:P0} [{s.State}] live~{s.EstimatedLiveTokens}/{s.ContextSize}");
                 foreach (var c in comp.RecentCompactions(15))

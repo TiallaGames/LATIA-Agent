@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using LLama.Abstractions;
-using LLama.Native;
 using LLATIA.Core.Events;
 
 namespace LLATIA.Core.Ai.Loading
@@ -126,6 +124,7 @@ namespace LLATIA.Core.Ai.Loading
 
         public string Summary => Status switch
         {
+            NativeBackendProbeStatus.Succeeded when SelectedBackend == NativeBackendKind.Unknown => "Inference runtime is available. Device capabilities are checked at model load.",
             NativeBackendProbeStatus.Succeeded => SelectedBackend == NativeBackendKind.Cuda
                 ? "CUDA backend is selected."
                 : FallbackUsed ? "CPU backend selected after fallback." : "CPU backend is selected.",
@@ -213,179 +212,28 @@ namespace LLATIA.Core.Ai.Loading
     {
         public static NativeBackendProbeSnapshot Configure(ModelLoadMode mode, Action<string>? log = null)
         {
-            if (LlamaServerEngine.IsExecutableAvailable)
-                return Store(ProbeConfigured(mode), log);
-            var desired = NativeBackendPolicy.DesiredBackend(mode);
-            var allowFallback = NativeBackendPolicy.AllowsNativeFallback(mode);
-            var checkedUtc = DateTimeOffset.UtcNow;
-
-            try
-            {
-                if (NativeLibraryConfig.LLama.LibraryHasLoaded)
-                {
-                    var loaded = SafeLoadedKind();
-                    return Store(new NativeBackendProbeSnapshot
-                    {
-                        Status = NativeBackendProbeStatus.AlreadyLoaded,
-                        Policy = mode,
-                        DesiredBackend = desired,
-                        SelectedBackend = loaded,
-                        CudaUsable = loaded == NativeBackendKind.Cuda,
-                        FallbackAllowed = allowFallback,
-                        FallbackUsed = desired == NativeBackendKind.Cuda && loaded == NativeBackendKind.Cpu,
-                        CheckedUtc = checkedUtc,
-                        RecoveryHint = "Restart the app to apply a different native backend policy."
-                    }, log);
-                }
-
-                NativeLibraryConfig.All
-                    .WithCuda(true)
-                    .WithAutoFallback(true)
-                    .SkipCheck(false);
-
-#if DEBUG
-                NativeLibraryConfig.All.WithLogCallback((level, message) =>
-                    System.Diagnostics.Debug.Write($"[llama.cpp] {NormalizeNativeLevel(level, message)}: {message}"));
-#endif
-
-                return Store(ProbeConfigured(mode), log);
-            }
-            catch (Exception ex)
-            {
-                return Store(Failure(mode, desired, allowFallback, ex, checkedUtc), log);
-            }
-        }
-
-        public static NativeBackendProbeSnapshot ProbeConfigured(ModelLoadMode mode)
-        {
-            var desired = NativeBackendPolicy.DesiredBackend(mode);
-            var allowFallback = NativeBackendPolicy.AllowsNativeFallback(mode);
-            var checkedUtc = DateTimeOffset.UtcNow;
-            if (LlamaServerEngine.IsExecutableAvailable)
-                return new NativeBackendProbeSnapshot
-                {
-                    Status = NativeBackendProbeStatus.Succeeded,
-                    Policy = mode,
-                    DesiredBackend = desired,
-                    SelectedBackend = desired == NativeBackendKind.Cpu ? NativeBackendKind.Cpu : NativeBackendKind.Unknown,
-                    FallbackAllowed = allowFallback,
-                    CheckedUtc = checkedUtc,
-                    RecoveryHint = "llama-server is available. CPU/GPU availability is checked when the model is loaded."
-                };
-            try
-            {
-                if (NativeLibraryConfig.LLama.LibraryHasLoaded)
-                {
-                    var loaded = SafeLoadedKind();
-                    return new NativeBackendProbeSnapshot
-                    {
-                        Status = NativeBackendProbeStatus.AlreadyLoaded,
-                        Policy = mode,
-                        DesiredBackend = desired,
-                        SelectedBackend = loaded,
-                        CudaUsable = loaded == NativeBackendKind.Cuda,
-                        FallbackAllowed = allowFallback,
-                        FallbackUsed = desired == NativeBackendKind.Cuda && loaded == NativeBackendKind.Cpu,
-                        CheckedUtc = checkedUtc,
-                        RecoveryHint = "Restart the app to apply a different native backend policy."
-                    };
-                }
-
-                if (!NativeLibraryConfig.LLama.DryRun(out var llama) || llama is null)
-                {
-                    throw new DllNotFoundException("The llama.cpp native backend could not be loaded.");
-                }
-                var selected = KindFromLibrary(llama);
-                return new NativeBackendProbeSnapshot
-                {
-                    Status = NativeBackendProbeStatus.Succeeded,
-                    Policy = mode,
-                    DesiredBackend = desired,
-                    SelectedBackend = selected,
-                    CudaUsable = selected == NativeBackendKind.Cuda,
-                    FallbackAllowed = allowFallback,
-                    FallbackUsed = desired == NativeBackendKind.Cuda && selected == NativeBackendKind.Cpu,
-                    CheckedUtc = checkedUtc,
-                    RecoveryHint = selected == NativeBackendKind.Cuda
-                        ? "CUDA is available for local model loading."
-                        : "CPU backend is available; GPU acceleration is not currently selected."
-                };
-            }
-            catch (Exception ex)
-            {
-                return Failure(mode, desired, allowFallback, ex, checkedUtc);
-            }
-        }
-
-        private static NativeBackendProbeSnapshot Store(NativeBackendProbeSnapshot snapshot, Action<string>? log)
-        {
+            var snapshot = ProbeConfigured(mode);
             NativeBackendRuntimeState.Set(snapshot);
             try { log?.Invoke(snapshot.Summary); } catch { }
             return snapshot;
         }
 
-        private static NativeBackendProbeSnapshot Failure(
-            ModelLoadMode mode,
-            NativeBackendKind desired,
-            bool allowFallback,
-            Exception ex,
-            DateTimeOffset checkedUtc)
+        public static NativeBackendProbeSnapshot ProbeConfigured(ModelLoadMode mode)
         {
-            var reason = ModelLoadFailureClassifier.Classify(ex);
+            var ready = LlamaServerEngine.IsExecutableAvailable;
+            var desired = NativeBackendPolicy.DesiredBackend(mode);
             return new NativeBackendProbeSnapshot
             {
-                Status = NativeBackendProbeStatus.Failed,
+                Status = ready ? NativeBackendProbeStatus.Succeeded : NativeBackendProbeStatus.Failed,
                 Policy = mode,
                 DesiredBackend = desired,
-                SelectedBackend = NativeBackendKind.Unknown,
-                CudaUsable = false,
-                FallbackAllowed = allowFallback,
-                FailureReason = reason,
-                RedactedReason = $"{ex.GetType().Name}: {Clip(Agents.SecretRedactor.Redact(ex.Message) ?? ex.Message)}",
-                RecoveryHint = reason switch
-                {
-                    ModelLoadFailureReason.CudaUnavailable => "Use Automatic/CPU safe mode, or update the NVIDIA driver.",
-                    ModelLoadFailureReason.CudaDriverMismatch => "Update the NVIDIA driver, or use CPU safe mode.",
-                    ModelLoadFailureReason.NativeBackendUnavailable => "Verify the LLamaSharp native backend files are present.",
-                    _ => "Use CPU safe mode or review the native backend installation."
-                },
-                CheckedUtc = checkedUtc
+                SelectedBackend = ready && desired == NativeBackendKind.Cpu ? NativeBackendKind.Cpu : NativeBackendKind.Unknown,
+                FallbackAllowed = NativeBackendPolicy.AllowsNativeFallback(mode),
+                FailureReason = ready ? ModelLoadFailureReason.Unknown : ModelLoadFailureReason.NativeBackendUnavailable,
+                RecoveryHint = ready ? "CPU/GPU capabilities are checked by the inference process when loading a model."
+                    : "Prepare llama-server or register an enabled Strata model with its runtime."
             };
         }
-
-        internal static LLamaLogLevel NormalizeNativeLevel(LLamaLogLevel level, string message)
-        {
-            if (level != LLamaLogLevel.Error || string.IsNullOrEmpty(message))
-                return level;
-
-            return IsAbortNoise(message) ? LLamaLogLevel.Info : level;
-        }
-
-        private static bool IsAbortNoise(string message) =>
-            message.Contains("ret = 2", StringComparison.Ordinal)
-            || message.Contains("compute status: 1", StringComparison.Ordinal)
-            || (message.Contains("ggml_backend_sched_graph_compute_async", StringComparison.Ordinal)
-                && message.Contains("error 1", StringComparison.Ordinal));
-
-        private static NativeBackendKind SafeLoadedKind()
-        {
-            try { return KindFromLibrary(NativeApi.GetLoadedNativeLibrary(NativeLibraryName.LLama)); }
-            catch { return NativeBackendKind.Unknown; }
-        }
-
-        private static NativeBackendKind KindFromLibrary(INativeLibrary? library)
-        {
-            try
-            {
-                var metadata = library?.Metadata;
-                if (metadata?.UseCuda == true) return NativeBackendKind.Cuda;
-                if (library is not null) return NativeBackendKind.Cpu;
-            }
-            catch { }
-            return NativeBackendKind.Unknown;
-        }
-
-        private static string Clip(string value) => value.Length <= 180 ? value : value[..180] + "...";
     }
 
     public interface IModelLoadFallbackService
@@ -493,7 +341,7 @@ namespace LLATIA.Core.Ai.Loading
         {
             ModelLoadFailureReason.ModelPathMissing => new(reason, "The model file was not found.", "Re-pick the GGUF in the Model Library."),
             ModelLoadFailureReason.ModelFileInvalid => new(reason, "The file is not a valid GGUF model.", "Re-download the model; the file may be corrupt."),
-            ModelLoadFailureReason.NativeBackendUnavailable => new(reason, "The native inference backend could not load.", "Reinstall the app or verify the LLamaSharp backend files exist."),
+            ModelLoadFailureReason.NativeBackendUnavailable => new(reason, "The native inference backend could not load.", "Reinstall the app or prepare llama-server or verify the registered Strata runtime."),
             ModelLoadFailureReason.CudaUnavailable => new(reason, "CUDA is unavailable on this machine.", "Use Automatic/CPU safe mode, or update the NVIDIA driver."),
             ModelLoadFailureReason.CudaDriverMismatch => new(reason, "The CUDA driver does not match the runtime.", "Update the NVIDIA driver, or use CPU safe mode."),
             ModelLoadFailureReason.VramInsufficient => new(reason, "Not enough free VRAM for these settings.", "Lower context size or GPU layers, or pick a smaller quantization."),

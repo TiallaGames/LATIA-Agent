@@ -14,16 +14,16 @@ This Community Edition does not include the Official Edition’s cross-device co
 
 ## Build
 
-Requires Node.js 24, pnpm 10.33, .NET 10 SDK, and a compatible patched LLamaSharp source checkout for the C# build. The latter is an external build prerequisite, not included in this repository. See [development setup](LLATIA-DEVELOPMENT.md) before building; local models and inference environments are prepared separately.
+Requires Node.js 24, Corepack / pnpm 10.33 and .NET 10 SDK. The repository contains all C# project sources; no LLamaSharp checkout, private repository, account or API key is required to build. Model weights and inference runtimes are configured separately. See [development setup](LLATIA-DEVELOPMENT.md).
 
 ```powershell
 git clone https://github.com/TiallaGames/LATIA-Agent.git
 cd LATIA-Agent
 corepack pnpm install --frozen-lockfile
-$env:LLATIA_LLAMA_SOURCE = 'C:/path/to/LLamaSharp'
-corepack pnpm build:backend
 corepack pnpm build
 corepack pnpm dev
 ```
+
+`build` compiles both the C# backend and Electron frontend. `dev` also prepares the backend automatically. To build only the frontend, use `corepack pnpm build:frontend`. Windows, macOS and Linux source builds are checked by CI; native desktop integrations depend on the platform.
 
 Application source uses [AGPL-3.0](LICENSE). Third-party code, models and character assets keep their respective terms. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Model/asset terms](MODEL_LICENSE.md) · [Data flow](DATA_FLOW.md) · [Security](SECURITY.md).

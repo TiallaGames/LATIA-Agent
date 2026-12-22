@@ -370,24 +370,16 @@ namespace LLATIA.Services
 
                 var count = request.Messages.Count;
                 bool reset;
-                Guid switchedAwayFrom;
                 lock (_lastSentCount)
                 {
                     reset = request.ResetConversation
                             || conversationId != _warmConversationId
                             || !_lastSentCount.TryGetValue(conversationId, out var last)
                             || count <= last;
-                    switchedAwayFrom = conversationId != _warmConversationId ? _warmConversationId : Guid.Empty;
                     _warmConversationId = conversationId;
                     _lastSentCount[conversationId] = count;
                 }
 
-                if (reset && !request.ResetConversation && switchedAwayFrom != Guid.Empty)
-                {
-                    await ParkConversationAsync(switchedAwayFrom, cancellationToken).ConfigureAwait(false);
-                    if (TryResumeConversation(conversationId))
-                        reset = false;
-                }
 
                 var effectiveSampling = request.Sampling is { MaxTokens: > 0 } rs
                     ? _sampling with { MaxTokens = rs.MaxTokens }
@@ -475,9 +467,6 @@ namespace LLATIA.Services
 
                 if (_sharedHost is not null) await _sharedHost.UnloadAsync().ConfigureAwait(false);
 
-                ConversationSnapshotCache? snapshots;
-                lock (_snapshotGate) { snapshots = _snapshots; }
-                snapshots?.Clear();
 
                 GC.Collect();
                 GC.WaitForPendingFinalizers();
@@ -568,87 +557,6 @@ namespace LLATIA.Services
             };
         }
 
-
-        private ConversationSnapshotCache? _snapshots;
-        private readonly object _snapshotGate = new();
-
-        private ConversationSnapshotCache Snapshots
-        {
-            get
-            {
-                lock (_snapshotGate)
-                {
-                    return _snapshots ??= new ConversationSnapshotCache(
-                        System.IO.Path.Combine(
-                            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                            "LLATIA", "kv-snapshots"),
-                        requestConsent: AskToUseDiskAsync);
-                }
-            }
-        }
-
-        private async Task<bool> AskToUseDiskAsync(SnapshotDiskConsentRequest request, CancellationToken ct)
-        {
-            if (_approvalBroker is null) return false;
-
-            return (await _approvalBroker.RequestApprovalAsync(
-                LLATIA.Core.Permissions.ToolPermissionRequest.Create(
-                    LLATIA.Core.Permissions.ToolPermissionCategory.FileWrite,
-                    "local-model.snapshot", "Store local conversation snapshots on disk", "directory", request.Directory,
-                    reason: $"About {request.ProjectedTotalBytes / (1024 * 1024)} MB of local KV cache."), ct).ConfigureAwait(false)).Approved;
-        }
-
-        private async Task ParkConversationAsync(Guid conversationId, CancellationToken ct)
-        {
-            if (_factory.Current is not LlamaSharpEngine engine) return;
-
-            try
-            {
-                var snapshot = engine.TrySnapshotConversation();
-                if (snapshot is null) return;
-
-                var key = conversationId.ToString("N");
-                await Snapshots.StoreAsync(key, snapshot, path => engine.TrySnapshotConversationToFile(path), ct)
-                    .ConfigureAwait(false);
-            }
-            catch
-            {
-            }
-        }
-
-        private bool TryResumeConversation(Guid conversationId)
-        {
-            if (_factory.Current is not LlamaSharpEngine engine) return false;
-
-            try
-            {
-                var key = conversationId.ToString("N");
-                if (!Snapshots.TryTake(
-                        key,
-                        path => engine.TryRestoreConversationFromFile(path, Array.Empty<ChatMessage>(), 0),
-                        out var snapshot))
-                {
-                    return false;
-                }
-
-                if (snapshot is null)
-                {
-                    return true;
-                }
-
-                var restored = engine.TryRestoreConversation(snapshot);
-                if (restored)
-                {
-                    Snapshots.Remove(key);
-                }
-
-                return restored;
-            }
-            catch
-            {
-                return false;
-            }
-        }
 
         private static IReadOnlyList<string>? SplitList(string? text)
         {

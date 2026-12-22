@@ -4,8 +4,10 @@
     
     <TargetFramework Condition="$([MSBuild]::IsOSPlatform('Windows'))">net10.0-windows10.0.19041.0</TargetFramework>
     <TargetFramework Condition="!$([MSBuild]::IsOSPlatform('Windows'))">net10.0</TargetFramework>
-    <LlatiaDesktopRid Condition="$([MSBuild]::IsOSPlatform('Windows'))">win-x64</LlatiaDesktopRid>
-    <LlatiaDesktopRid Condition="$([MSBuild]::IsOSPlatform('OSX'))">osx-arm64</LlatiaDesktopRid>
+    <LlatiaDesktopRid Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</LlatiaDesktopRid>
+    <LlatiaDesktopRid Condition="'$(LlatiaDesktopRid)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">win-x64</LlatiaDesktopRid>
+    <LlatiaDesktopRid Condition="'$(LlatiaDesktopRid)' == '' and $([MSBuild]::IsOSPlatform('OSX'))">osx-arm64</LlatiaDesktopRid>
+    <LlatiaDesktopRid Condition="'$(LlatiaDesktopRid)' == ''">linux-x64</LlatiaDesktopRid>
     <LlatiaPluginHostName Condition="$([MSBuild]::IsOSPlatform('Windows'))">LLATIA.PluginHost.exe</LlatiaPluginHostName>
     <LlatiaPluginHostName Condition="!$([MSBuild]::IsOSPlatform('Windows'))">LLATIA.PluginHost</LlatiaPluginHostName>
     
@@ -46,50 +48,6 @@
 
 
   
-  <PropertyGroup>
-    <LlamaCppNativeDir Condition="'$(LlamaCppNativeDir)' == ''">$(LlatiaLlamaSharpSource)\llama.cpp\build-cuda\bin</LlamaCppNativeDir>
-    <CudaRedistDir Condition="'$(CudaRedistDir)' == '' and '$(CUDA_PATH_V12_9)' != ''">$(CUDA_PATH_V12_9)\bin</CudaRedistDir>
-    <CudaRedistDir Condition="'$(CudaRedistDir)' == '' and '$(ProgramW6432)' != ''">$(ProgramW6432)\NVIDIA GPU Computing Toolkit\CUDA\v12.9\bin</CudaRedistDir>
-    <_LlamaUsesCuda Condition="Exists('$(LlamaCppNativeDir)\ggml-cuda.dll')">true</_LlamaUsesCuda>
-  </PropertyGroup>
-  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
-    <_LlamaNativeFiles Include="$(LlamaCppNativeDir)\*.dll" />
-    <_LlamaNativeRuntime Include="@(_LlamaNativeFiles->WithMetadataValue('Filename', 'llama'));
-                                  @(_LlamaNativeFiles->WithMetadataValue('Filename', 'mtmd'));
-                                  @(_LlamaNativeFiles->WithMetadataValue('Filename', 'ggml'));
-                                  @(_LlamaNativeFiles->WithMetadataValue('Filename', 'ggml-base'));
-                                  @(_LlamaNativeFiles->WithMetadataValue('Filename', 'ggml-cpu'));
-                                  @(_LlamaNativeFiles->WithMetadataValue('Filename', 'ggml-cuda'))" />
-    <None Include="@(_LlamaNativeRuntime)"
-          Link="runtimes\win-x64\native\%(Filename)%(Extension)"
-          CopyToOutputDirectory="PreserveNewest" Visible="false" />
-    <None Include="@(_LlamaNativeRuntime)"
-          Condition="'$(_LlamaUsesCuda)' != 'true'"
-          Link="runtimes\win-x64\native\noavx\%(Filename)%(Extension)"
-          CopyToOutputDirectory="PreserveNewest" Visible="false" />
-  </ItemGroup>
-  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows')) and '$(_LlamaUsesCuda)' == 'true'">
-    <None Include="@(_LlamaNativeRuntime)"
-          Link="runtimes\win-x64\native\cuda12\%(Filename)%(Extension)"
-          CopyToOutputDirectory="PreserveNewest" Visible="false" />
-    <None Include="@(_LlamaNativeRuntime->WithMetadataValue('Filename', 'ggml-cpu'))"
-          Link="runtimes\win-x64\native\avx512\ggml-cpu.dll"
-          CopyToOutputDirectory="PreserveNewest" Visible="false" />
-    <None Include="@(_LlamaNativeRuntime->WithMetadataValue('Filename', 'ggml-cpu'))"
-          Link="runtimes\win-x64\native\avx2\ggml-cpu.dll"
-          CopyToOutputDirectory="PreserveNewest" Visible="false" />
-    <None Include="@(_LlamaNativeRuntime->WithMetadataValue('Filename', 'ggml-cpu'))"
-          Link="runtimes\win-x64\native\avx\ggml-cpu.dll"
-          CopyToOutputDirectory="PreserveNewest" Visible="false" />
-    <None Include="@(_LlamaNativeRuntime->WithMetadataValue('Filename', 'ggml-cpu'))"
-          Link="runtimes\win-x64\native\noavx\ggml-cpu.dll"
-          CopyToOutputDirectory="PreserveNewest" Visible="false" />
-    <None Include="$(CudaRedistDir)\cudart64_*.dll;$(CudaRedistDir)\cublas64_*.dll;$(CudaRedistDir)\cublasLt64_*.dll"
-          Condition="'$(CudaRedistDir)' != ''"
-          Link="runtimes\win-x64\native\cuda12\%(Filename)%(Extension)"
-          CopyToOutputDirectory="PreserveNewest" Visible="false" />
-  </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\LLATIA.Core\LLATIA.Core.csproj" />
     <ProjectReference Include="..\LLATIA\LLATIA.csproj" />
@@ -174,7 +132,7 @@
   <Target Name="CopyLlamaServerRuntime" AfterTargets="Publish">
     <ItemGroup>
       <_LlamaServerRuntime Include="$(LlatiaSourceRoot)runtimes\llama-server\**\*"
-                           Condition="Exists('$(LlatiaSourceRoot)runtimes\llama-server\llama-server.exe')" />
+                           Condition="Exists('$(LlatiaSourceRoot)runtimes\llama-server\llama-server.exe') or Exists('$(LlatiaSourceRoot)runtimes\llama-server\llama-server')" />
     </ItemGroup>
     <Copy SourceFiles="@(_LlamaServerRuntime)"
           DestinationFiles="@(_LlamaServerRuntime->'$(PublishDir)llama-server\%(RecursiveDir)%(Filename)%(Extension)')"

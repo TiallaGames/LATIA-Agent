@@ -18,22 +18,11 @@
     
     <WarningsAsErrors>$(WarningsAsErrors);NU1605;NU1903;NU1904</WarningsAsErrors>
 
-    <LlatiaLlamaSharpSource Condition="'$(LlatiaLlamaSharpSource)' == '' and '$(LLATIA_LLAMA_SOURCE)' != ''">$(LLATIA_LLAMA_SOURCE)</LlatiaLlamaSharpSource>
-    <LlatiaLlamaSharpSource Condition="'$(LlatiaLlamaSharpSource)' == ''">$(MSBuildThisFileDirectory)..\LLamaSharp</LlatiaLlamaSharpSource>
-    <LlatiaLlamaSharpProject>$([MSBuild]::NormalizePath('$(LlatiaLlamaSharpSource)', 'LLama', 'LLamaSharp.csproj'))</LlatiaLlamaSharpProject>
-    <LlatiaLlamaSharpBuildProperties>SkipDownloadReleaseBinaries=true;ContinuousIntegrationBuild=$(ContinuousIntegrationBuild);CustomBeforeMicrosoftCommonTargets=$(LlatiaSourceRoot)tools\LlatiaSourcePaths.targets</LlatiaLlamaSharpBuildProperties>
 
     
   </PropertyGroup>
 
   <Import Project="tools\LlatiaSourcePaths.targets" />
 
-  <Target Name="ConfigureLlatiaLlamaSharpReferences" AfterTargets="IncludeTransitiveProjectReferences">
-    <ItemGroup>
-      <ProjectReference Update="@(ProjectReference)" Condition="'%(ProjectReference.FullPath)' == '$(LlatiaLlamaSharpProject)'">
-        <AdditionalProperties>$(LlatiaLlamaSharpBuildProperties)</AdditionalProperties>
-      </ProjectReference>
-    </ItemGroup>
-  </Target>
 
 </Project>

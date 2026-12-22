@@ -75,8 +75,7 @@ export async function verifyInstallerArtifacts(options = {}) {
 
   // 4. win-unpacked 内的随包二进制（与安装器内容一致，免去装机检查）
   const resourcesDir = path.join(outputDir, "win-unpacked", "resources");
-  for (const file of ["LLATIA.Desktop.exe", "LLATIA.Agent.dll", "LLATIA.Core.dll", "LLamaSharp.dll",
-    "runtimes/win-x64/native/llama.dll", "runtimes/win-x64/native/ggml-cpu.dll"]) {
+  for (const file of ["LLATIA.Desktop.exe", "LLATIA.Agent.dll", "LLATIA.Core.dll", "PluginHost/LLATIA.PluginHost.exe"]) {
     const metadata = await stat(path.join(resourcesDir, "llatia", file));
     if (metadata.size <= 0) throw new Error(`后端文件为空：${file}`);
   }

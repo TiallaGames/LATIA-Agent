@@ -5,20 +5,20 @@ Electron / TypeScript 前端调用 `backend/llatia` 中的 C# Agent 主机，提
 ## 构建前提
 
 - Node.js 24、pnpm 10.33、.NET SDK 10。
-- 与当前 C# 接口兼容的已修补 LLamaSharp 源码目录，其中必须存在 `LLama/LLamaSharp.csproj`。此依赖仍用于编译，不代表推理必须经过 LLamaSharp。它不随本仓库提供；仅克隆本仓库尚不足以完成后端构建。不要随意替换为旧的 NuGet 二进制来绕过依赖检查。
-- 使用本地模型时，另外准备模型文件和适配的推理环境。Strata / MTP 仅用于已适配模型与环境；llama.cpp 路径使用 C++ `llama-server`。构建脚本会验证或准备对应运行组件，不包含模型授权。
+- 仓库包含全部 C# 工程；NuGet 仅使用公开的 nuget.org 源。无需 LLamaSharp 源码、私有补丁、账号或服务凭据。
+- 模型文件与推理环境是可选运行配置，不是编译前提。Strata / MTP 仅用于已适配模型与环境；其他受支持的 GGUF 模型使用 C++ `llama-server`。首次构建不会自动下载大体积模型或 GPU 组件。
 
 ```powershell
 corepack pnpm install --frozen-lockfile
-$env:LLATIA_LLAMA_SOURCE = 'C:/path/to/LLamaSharp'
 # 若 dotnet 未加入 PATH，可设置 SDK 可执行文件的绝对路径。
 # $env:LLATIA_DOTNET = 'C:/path/to/dotnet.exe'
-corepack pnpm build:backend
 corepack pnpm build
 corepack pnpm dev
 ```
 
-`LLATIA_LLAMA_NATIVE_DIR` 可指定自行准备的兼容 llama.cpp 原生库目录。`LLATIA_BACKEND_EXECUTABLE` 可在开发时指向已构建的 C# 主机。正式打包前需要生成 `resources/llatia`；自包含后端不要求最终用户另装 .NET。
+`build` 编译 C# 后端和全部前端，`dev` 自动编译后端后启动开发界面。`build:backend`、`build:frontend` 可分别运行；`dev:frontend` 可复用已有后端。`LLATIA_BACKEND_EXECUTABLE` 可在开发时指向自己构建的 C# 主机。自包含发行后端不要求最终用户另装 .NET。
+
+需要本地 GGUF 推理时，Windows 可运行 `corepack pnpm prepare:llama-server` 下载经过摘要校验的公开运行时，再执行 `corepack pnpm build:backend`。其他平台可将兼容的 `llama-server` 放到 `backend/llatia/runtimes/llama-server` 后构建，或设置 `LLATIA_LLAMA_SERVER_EXECUTABLE` 指向已有程序。Strata 模型在本地 AI 设置中登记各自的运行环境；权重和运行依赖适用其自身条款。
 
 ## 数据与服务边界
 
@@ -39,4 +39,4 @@ dotnet run --project scripts/llatia/tests/openrouter-auth/OpenRouterAuthProbe.cs
 dotnet run --project scripts/llatia/tests/openrouter-storage/OpenRouterStorageProbe.csproj -c Release --artifacts-path .artifacts/llatia
 ```
 
-存储验证需要上述 LLamaSharp 构建依赖。原生 Agent 集成测试另需设置 `LLATIA_TEST_BACKEND`；已有 `smoke:embedded` 检查鉴权、玩家记忆隔离及重启持久化。测试应使用独立临时数据、假模型和假凭据，不调用真实收费服务。
+`node scripts/verify/community-build.mjs` 核对实际产物、内部工程引用及不再携带 LLamaSharp。CI 从全新检出执行安装、构建和验证，不依赖私有仓库或用户资料。原生 Agent 集成测试可设置 `LLATIA_TEST_BACKEND`；已有 `smoke:embedded` 检查鉴权、玩家记忆隔离及重启持久化。测试应使用独立临时数据、假模型和假凭据，不调用真实收费服务。
