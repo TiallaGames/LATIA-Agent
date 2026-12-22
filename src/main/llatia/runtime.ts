@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 import { DeviceHost } from "./device-host";
 import { executeDeviceCommand, completeDeviceCommand } from "./device-command";
 import { readBroadcastSettings, saveBroadcastSettings } from "./broadcast-settings";
-import { broadcastSources, prepareBroadcastCapture, openObsProjector } from "./broadcast-capture";
+import { broadcastSources, prepareBroadcastCapture } from "./broadcast-capture";
 import { BackendClient } from "./backend-client";
 import { type BackendRpcMethod, type WorkspaceEvent } from "./backend-protocol";
 import { LLATIA_CLOUD_PROFILE_ID, LLATIA_LOCAL_PROFILE_ID, isLlatiaCloudProfile, isLlatiaLocalProfile } from "../../shared/llatia";
@@ -264,7 +264,6 @@ export function registerLlatiaIpc(ipc: IpcScope): void {
     if (action === "save-settings") return saveBroadcastSettings(state.profile.uuid, params);
     if (action === "sources") return broadcastSources();
     if (action === "capture" && typeof params.id === "string") return prepareBroadcastCapture(event.sender, params.id);
-    if (action === "projector") return openObsProjector();
     throw Error("Unknown broadcast operation");
   });
   ipc.handle("llatia:device-internal", async (event, op:string, uuid:string, id:string, name:string, args:Record<string,unknown>)=>{
