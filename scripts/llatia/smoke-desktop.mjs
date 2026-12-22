@@ -25,10 +25,11 @@ const model = createServer(async (request, response) => {
   } else { response.setHeader("Content-Type", "application/json"); response.end(JSON.stringify({ ...base, object: "chat.completion", choices: [{ index: 0, message, finish_reason: "stop" }], usage: { prompt_tokens: 20, completion_tokens: 5, total_tokens: 25 } })); }
 });
 await new Promise(resolve => model.listen(0, "127.0.0.1", resolve));
-const environment = { ...process.env, LLATIA_USER_DATA_DIR: data, LLATIA_AGENT_HOME: path.join(data, "agent"), LLATIA_DATA_ROOT: path.join(data, "storage") };
+const environment = { ...process.env, LLATIA_AGENT_PROFILE: "default", LLATIA_USER_DATA_DIR: data, LLATIA_AGENT_HOME: path.join(data, "agent"), LLATIA_DATA_ROOT: path.join(data, "storage") };
 delete environment.ELECTRON_RUN_AS_NODE;
 const packagedExecutable = process.env.LLATIA_SMOKE_EXECUTABLE;
-let application = await electron.launch({ executablePath: packagedExecutable, args: packagedExecutable ? [] : [root], cwd: root, env: environment, timeout: 45000 });
+const args = ['--disable-gpu', '--disable-backgrounding-occluded-windows', ...(packagedExecutable ? [] : [root])];
+let application = await electron.launch({ executablePath: packagedExecutable, args, cwd: root, env: environment, timeout: 45000 });
 application.process().stdout?.on("data", chunk => { void appendFile(path.join(data, "main.log"), chunk); });
 application.process().stderr?.on("data", chunk => { void appendFile(path.join(data, "main.log"), chunk); });
 const errors = [];
@@ -48,6 +49,10 @@ try {
   if (!main) throw new Error(`Main window missing. Details: ${data}`);
   main.setDefaultTimeout(30000);
   await main.waitForFunction(() => Boolean(window.settings && window.llatia), { timeout: 45000 });
+  await (await application.browserWindow(main)).evaluate(window => window.show());
+  await main.waitForFunction(async () => {
+    try { await window.llatia.connect(); return true; } catch { return false; }
+  }, undefined, { timeout: 90000 });
   const buttons = await main.getByRole("button").allTextContents();
   await writeFile(path.join(data, "buttons.json"), JSON.stringify(buttons, null, 2));
   if (!(await main.getByRole("button", { name: "LATIA Agent", exact: true }).isVisible())) {
@@ -127,7 +132,7 @@ try {
   const petWindow = await application.browserWindow(pet);
   assert.equal(await petWindow.evaluate(window => window.isVisible()), false, 'Switch must hide the companion');
   await application.close();
-  application = await electron.launch({ executablePath: packagedExecutable, args: packagedExecutable ? [] : [root], cwd: root, env: environment, timeout: 45000 });
+  application = await electron.launch({ executablePath: packagedExecutable, args, cwd: root, env: environment, timeout: 45000 });
   main = undefined;
   for (let n=0;n<160;n++) {
     main=application.windows().find(window => window.url().includes('/renderer/react/index.html'));

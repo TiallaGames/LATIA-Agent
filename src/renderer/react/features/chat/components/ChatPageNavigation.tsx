@@ -1,8 +1,4 @@
 import { PeerGroups, type PeerWorkspace } from "./PeerSessions";
-import {MonitorSmartphone} from "lucide-react";
-import {Modal, Button} from "antd";
-import {DevicePanel} from "../../settings/DevicePanel";
-import { BroadcastPanel } from "../../broadcast/BroadcastPanel";
 import React from "react";
 import { Search } from "lucide-react";
 import type { ChatSessionMeta, ConversationMode } from "../../../../../shared/chat-types";
@@ -82,8 +78,6 @@ export const ChatPageNavigation = React.memo(function ChatPageNavigation({
   reportChatPerfRender("navigationRenders");
   const hasOpenPanel = activePanel !== null;
   const { t } = useTranslation();
-  const [devicesOpen,setDevicesOpen]=React.useState(false);
-  const [broadcastOpen,setBroadcastOpen]=React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -159,10 +153,6 @@ export const ChatPageNavigation = React.memo(function ChatPageNavigation({
         <RuntimeComponentsPanel compact />
         <div className="cy-page-sidebar-bottom">
           <UserAvatar />
-          <Button type="text" title="直播传输 / Live broadcast" onClick={() => setBroadcastOpen(true)}>直播</Button>
-          <Modal forceRender open={broadcastOpen} title="LATIA · 直播传输 / Live broadcast" footer={null} width={840} onCancel={() => setBroadcastOpen(false)}><BroadcastPanel /></Modal>
-          <Button type="text" aria-label="在线设备" title="在线设备" onClick={()=>setDevicesOpen(true)} icon={<MonitorSmartphone size={18}/>}/>
-          <Modal open={devicesOpen} destroyOnHidden title="TIALLA · 设备互联" footer={null} width={760} onCancel={()=>setDevicesOpen(false)}><DevicePanel compact/></Modal>
           <SettingsButton onClick={onOpenSettings} />
         </div>
       </div>

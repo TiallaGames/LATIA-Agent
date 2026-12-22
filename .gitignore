@@ -267,3 +267,7 @@ dist/renderer/latia-welcome.png
 /.cache/
 **/bin/
 **/obj/
+
+# Renderer build copies these from src/renderer/public.
+/dist/renderer/avatars/**
+/dist/renderer/icons/**
