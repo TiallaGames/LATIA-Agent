@@ -16,7 +16,7 @@ corepack pnpm build
 corepack pnpm dev
 ```
 
-`build` 编译 C# 后端和全部前端，`dev` 自动编译后端后启动开发界面。`build:backend`、`build:frontend` 可分别运行；`dev:frontend` 可复用已有后端。`LLATIA_BACKEND_EXECUTABLE` 可在开发时指向自己构建的 C# 主机。自包含发行后端不要求最终用户另装 .NET。
+`build` 编译 C# 后端和全部前端，`dev` 自动编译后端后启动开发界面。构建会提前准备锁定版本的 Electron，避免首次启动才下载而触发启动超时。`build:backend`、`build:frontend` 可分别运行；`dev:frontend` 可复用已有后端。`LLATIA_BACKEND_EXECUTABLE` 可在开发时指向自己构建的 C# 主机。自包含发行后端不要求最终用户另装 .NET。
 
 需要本地 GGUF 推理时，Windows 可运行 `corepack pnpm prepare:llama-server` 下载经过摘要校验的公开运行时，再执行 `corepack pnpm build:backend`。其他平台可将兼容的 `llama-server` 放到 `backend/llatia/runtimes/llama-server` 后构建，或设置 `LLATIA_LLAMA_SERVER_EXECUTABLE` 指向已有程序。Strata 模型在本地 AI 设置中登记各自的运行环境；权重和运行依赖适用其自身条款。
 

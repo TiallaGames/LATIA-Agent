@@ -2,14 +2,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const require = createRequire(import.meta.url);
 const backend = path.join(root, 'resources/llatia');
 const suffix = process.platform === 'win32' ? '.exe' : '';
 const required = ['dist/main/main/index.js', 'dist/preload/preload/index.js', 'dist/renderer/react/index.html',
   'dist/cli/index.js', `resources/llatia/LLATIA.Desktop${suffix}`, 'resources/llatia/LLATIA.Agent.dll',
   'resources/llatia/LLATIA.Core.dll', `resources/llatia/PluginHost/LLATIA.PluginHost${suffix}`];
 for (const file of required) assert.ok(fs.statSync(path.join(root, file)).size > 0, `Missing build artifact: ${file}`);
+assert.ok(fs.statSync(require('electron')).size > 0, 'Electron runtime must be prepared before the first launch');
 assert.equal(fs.realpathSync(path.join(root, 'node_modules')), path.join(fs.realpathSync(root), 'node_modules'), 'Validation must use this checkout’s own dependency installation');
 for (const file of fs.readdirSync(backend)) assert.doesNotMatch(file, /^LLamaSharp(?:\.|$)/i);
 const dependencies = JSON.parse(fs.readFileSync(path.join(backend, 'LLATIA.Desktop.deps.json'), 'utf8'));

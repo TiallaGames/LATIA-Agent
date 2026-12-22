@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const executable = process.env.LLATIA_BACKEND_EXECUTABLE ?? path.join(root, "resources/llatia/LLATIA.Desktop.exe");
+const executable = process.env.LLATIA_BACKEND_EXECUTABLE ?? path.join(root, `resources/llatia/LLATIA.Desktop${process.platform === "win32" ? ".exe" : ""}`);
 await fs.mkdir(path.join(root, ".artifacts"), { recursive: true });
 const data = await fs.mkdtemp(path.join(root, ".artifacts/embedded-smoke-"));
 const socket = net.createServer();
@@ -19,7 +19,7 @@ let failure;
 const launch = () => {
   const embedded = spawn(executable, ["--embedded"], {
   cwd: path.dirname(executable), windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
-  env: { ...process.env, LLATIA_AGENT_HOME: path.join(data, "agent"), LLATIA_DATA_ROOT: path.join(data, "storage"),
+  env: { ...process.env, LLATIA_USER_DATA_DIR: data, LLATIA_AGENT_PROFILE: "default", LLATIA_AGENT_HOME: path.join(data, "agent"), LLATIA_DATA_ROOT: path.join(data, "storage"),
     LLATIA_EMBED_PORT: String(port), LLATIA_EMBED_TOKEN: token, LLATIA_EMBED_PARENT: String(process.pid),
     LLATIA_EMBED_WORKSPACE: data, LLATIA_EMBED_EDITS: "0", LLATIA_EMBED_TERMINAL: "0", LLATIA_EMBED_TASK_MODEL: "0" },
   });
@@ -36,7 +36,8 @@ const url = `${base}/status`;
 const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
 const waitReady = async () => {
   let ready = false;
-  for (let attempt = 0; attempt < 100; attempt++) {
+  const started = Date.now();
+  for (; Date.now() - started < 90000;) {
     if (failure) throw failure;
     if (child.exitCode !== null) throw new Error(`Embedded host exited (${child.exitCode})`);
     let response;
@@ -46,6 +47,7 @@ const waitReady = async () => {
     await delay(200);
   }
   assert.ok(ready, "LATIA Companion host must become ready");
+  console.log(`LATIA Companion ready after ${Date.now() - started} ms.`);
 };
 try {
   await waitReady();

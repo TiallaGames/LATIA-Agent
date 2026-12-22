@@ -36,7 +36,7 @@
     "build:music-component": "node scripts/packaging/build-music-component.mjs",
     "package:win:dir": "corepack pnpm run build && corepack pnpm run build:screenshot-helper && corepack pnpm run prepare:mingit && corepack pnpm run prepare:mpv && electron-builder --win --dir",
     "dev": "corepack pnpm run build:backend && corepack pnpm run dev:frontend",
-    "start": "electron .",
+    "start": "corepack pnpm run prepare:electron && electron .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:scripts": "node --test \"scripts/**/*.test.mjs\" \"scripts/verify/qq-module/upgrade-integration-runner.test.cjs\"",
@@ -61,8 +61,9 @@
     "test:runtime": "node scripts/llatia/test-runtime.mjs",
     "smoke:embedded": "node scripts/llatia/smoke-embedded.mjs",
     "package:mac:dir": "corepack pnpm run build && node scripts/llatia/package-macos.mjs",
-    "build:frontend": "corepack pnpm run check:main && corepack pnpm run check:preload && corepack pnpm run build:main && corepack pnpm run build:preload && corepack pnpm run build:cli && corepack pnpm run build:renderer",
-    "dev:frontend": "corepack pnpm run build:main && corepack pnpm run build:preload && corepack pnpm run build:cli && concurrently \"vite --strictPort\" \"cross-env VITE_DEV=1 electron .\""
+    "build:frontend": "corepack pnpm run prepare:electron && corepack pnpm run check:main && corepack pnpm run check:preload && corepack pnpm run build:main && corepack pnpm run build:preload && corepack pnpm run build:cli && corepack pnpm run build:renderer",
+    "dev:frontend": "corepack pnpm run prepare:electron && corepack pnpm run build:main && corepack pnpm run build:preload && corepack pnpm run build:cli && concurrently \"vite --strictPort\" \"cross-env VITE_DEV=1 electron .\"",
+    "prepare:electron": "node scripts/llatia/prepare-electron.mjs"
   },
   "engines": {
     "node": ">=24 <25",
