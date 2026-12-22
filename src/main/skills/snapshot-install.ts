@@ -55,7 +55,7 @@ export async function installSkillsSnapshot(options: SnapshotInstallOptions): Pr
     writeFileSync = (p, c) => fs.writeFileSync(p, c, "utf8"),
     readdirSync = (p) => fs.readdirSync(p),
     extract = async (a, o) => {
-      const { default: extractZip } = await import("extract-zip");
+      const { extractSafeZip: extractZip } = await import("../safe-zip.js");
       await extractZip(a, o);
     },
   } = options;

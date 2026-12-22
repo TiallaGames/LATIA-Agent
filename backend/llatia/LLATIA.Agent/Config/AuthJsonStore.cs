@@ -3,6 +3,8 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using LLATIA.Agent.Credentials;
+using LLATIA.Core.Identity;
 
 namespace LLATIA.Agent.Config;
 
@@ -138,6 +140,9 @@ public sealed class AuthJsonStore
             if (root["providers"] is JsonObject || root["credential_pool"] is JsonObject)
             {
                 root["providers"] ??= new JsonObject();
+                var migrate = PlatformProtectedData.IsSupported && OpenRouterKeyVault.HasPlaintext(root);
+                OpenRouterKeyVault.Unseal(root);
+                if (migrate) await WriteCoreAsync(root, cancellationToken).ConfigureAwait(false);
                 return root;
             }
 
@@ -170,7 +175,7 @@ public sealed class AuthJsonStore
     {
         authStore["version"] = StoreVersion;
         authStore["updated_at"] = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture);
-        var json = authStore.ToJsonString(new JsonSerializerOptions { WriteIndented = true })
+        var json = OpenRouterKeyVault.Seal(authStore).ToJsonString(new JsonSerializerOptions { WriteIndented = true })
             + Environment.NewLine;
         await AtomicFile.WriteTextAsync(_home.AuthJsonPath, json, cancellationToken);
         ApplyOwnerOnlyModes();

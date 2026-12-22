@@ -1,4 +1,15 @@
 {
+  "openrouter": {
+    "billing": "连接你自己的 OpenRouter 账号或 API Key。请求消耗本人 OpenRouter 余额，与 TIALLA AI 套餐、语音额度分开计费。授权前请在 OpenRouter 确认密钥预算和有效期。LATIA Agent 不会自动购买余额。",
+    "connected": "账号已连接",
+    "login": "使用 OpenRouter 账号登录",
+    "cancel": "取消登录",
+    "manage": "管理密钥与预算",
+    "disconnect": "移除本机授权",
+    "disconnectHint": "此操作清除本机保存的连接。如需在所有设备停用此密钥，请前往 OpenRouter 管理页吊销。",
+    "waiting": "请在浏览器完成授权，此页面会自动更新。",
+    "failed": "无法连接 OpenRouter，请重新发起登录。"
+  },
   "common": {
     "cancel": "取消",
     "confirm": "确认",
@@ -2908,7 +2919,8 @@
     "warning": "实时语音需等待首句语音生成，开始回复会比纯文字慢。",
     "saveFailed": "语音模式保存失败，请重试",
     "description": "实时语音同步显示和播放；延迟语音先显示文字；关闭后仍可手动朗读。"
-  },
+  }
+,
   "tiallaAccountUi": {
     "signIn": "登录 TIALLA",
     "menu": "TIALLA 账号菜单",

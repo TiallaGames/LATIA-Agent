@@ -55,6 +55,7 @@ import type { ModelPreset } from "../../../settings/shared/types";
 import { useTranslation } from "../../i18n";
 import { SettingsInput, SettingsPasswordInput, SettingsSwitch } from "../../components/ui/SettingsControls";
 import { Card } from "../../components/ui/Card";
+import { OpenRouterConnection } from "./OpenRouterConnection";
 
 type ProviderIcon = (props: { size?: number | string; style?: CSSProperties }) => ReactNode;
 
@@ -841,6 +842,7 @@ export function ModelSettingsPanel({ searchTarget }: { searchTarget?: { id: stri
         <Button icon={<Plus size={16} />} onClick={() => startNewDraft()}>{t("settingsPage.modelSettings.addProfile")}</Button>
       </header>
 
+      <OpenRouterConnection />
       <section className="cy-model-layout" aria-label={t("settingsPage.modelSettings.title")}>
         <div className="cy-model-sidebar">
           <aside className="cy-model-list">

@@ -1004,6 +1004,13 @@ public sealed partial class AgentSettingsGateway : IAgentSettingsGateway, IAgent
         }
         SecretRedactor.RememberKnownSecret(secret.Trim());
 
+        if (definition.Id == "openrouter")
+        {
+            await WithWriteLockAsync(() => SaveOAuthTokensAsync("openrouter", secret.Trim(), null,
+                new JsonObject { ["source"] = "api-key-ui", ["auth_mode"] = "api_key", ["base_url"] = definition.BaseUrl }, cancellationToken), cancellationToken).ConfigureAwait(false);
+            return (await GetProvidersAsync(cancellationToken).ConfigureAwait(false)).First(item => item.Id == "openrouter");
+        }
+
         await WithWriteLockAsync(
             () => new ProviderCredentialLifecycle(_home).SaveAsync(
                 keyName,

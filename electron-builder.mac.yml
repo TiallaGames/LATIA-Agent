@@ -35,6 +35,10 @@ extraResources:
     to: notices/LICENSE
   - from: THIRD_PARTY_NOTICES.md
     to: notices/THIRD_PARTY_NOTICES.md
+  - from: LICENSES
+    to: notices/licenses
+  - from: DATA_FLOW.md
+    to: notices/DATA_FLOW.md
   - from: resources/llatia
     to: llatia
 mac:

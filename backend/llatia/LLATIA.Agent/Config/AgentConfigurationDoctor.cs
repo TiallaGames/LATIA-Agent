@@ -766,6 +766,7 @@ public sealed partial class AgentConfigurationDoctor
                 return new AuthReadResult(AuthReadStatus.InvalidSchema);
             }
 
+            LLATIA.Agent.Credentials.OpenRouterKeyVault.Unseal(root);
             var providerNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             if (root["providers"] is JsonObject providers)
             {

@@ -1,4 +1,15 @@
 {
+  "openrouter": {
+    "billing": "Connect your own OpenRouter account or API key. Requests use your OpenRouter credits, separately from TIALLA AI subscriptions and voice. Review the key's spending limit and expiry on OpenRouter before authorizing. LATIA Agent does not purchase credits automatically.",
+    "connected": "Account connected",
+    "login": "Sign in with OpenRouter",
+    "cancel": "Cancel sign-in",
+    "manage": "Manage keys and limits",
+    "disconnect": "Remove local authorization",
+    "disconnectHint": "This removes the saved connection on this device. Revoke the key on OpenRouter to disable it everywhere.",
+    "waiting": "Complete authorization in your browser. This page will update automatically.",
+    "failed": "Could not connect to OpenRouter. Please start a new sign-in."
+  },
   "common": {
     "cancel": "Cancel",
     "confirm": "Confirm",
@@ -2908,7 +2919,8 @@
     "warning": "Real-time voice waits for the first speech clip, so the reply starts later than text only.",
     "saveFailed": "Could not save voice mode. Try again.",
     "description": "Choose synchronized playback, text first, or manual read-aloud only."
-  },
+  }
+,
   "tiallaAccountUi": {
     "signIn": "Sign in to TIALLA",
     "menu": "TIALLA account menu",

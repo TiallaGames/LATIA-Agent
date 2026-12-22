@@ -2,7 +2,7 @@
 
 > LATIA 分支归档说明：以下为上游原始模型的许可记录，保留原文。
 > 原模型仅保存在源码归档中，未用于 LATIA 的透明帧桌宠，且从当前构建与安装包排除。
-> 当前角色素材说明见 [README](README.md#拉蒂娅角色素材)。
+> 当前角色素材说明见 [角色素材条款](#latia-character-assets)。
 
 ## Attribution / 署名
 
@@ -44,7 +44,7 @@ within this project, including but not limited to:
 under the creator's terms, please respect miHoYo / HoYoverse's fan policy
 that the underlying character IP ("Cyrene / 昔涟" from
 *Honkai: Star Rail*) may **not** be used for commercial purposes.
-See the [README § Disclaimer](./README.md#-disclaimer--免责声明) for
+See the [upstream asset terms below](#note-on-underlying-ip--关于底层-ip) for
 details.
 
 模型作者已**完全授权**本项目对本模型进行使用、修改、再分发和衍生
@@ -60,7 +60,7 @@ details.
 **非商用条款**：尽管模型本身可在作者条款下自由使用，请同时遵守
 米哈游 / HoYoverse 的同人创作规范 —— 底层角色 IP（《崩坏：星穹铁道》
 "昔涟"）**不得用于任何商业用途**。详见
-[README § 免责声明](./README.md#-disclaimer--免责声明)。
+[上游素材条款](#note-on-underlying-ip--关于底层-ip)。
 
 ---
 
@@ -77,3 +77,7 @@ to the underlying character IP.
 角色名、形象、设计及相关知识产权归 HoYoverse / 米哈游所有。
 本 MODEL_LICENSE 仅涵盖原作者创作的模型技术资产，不授予任何
 底层角色 IP 的相关权利。
+
+## LATIA character assets
+
+The LATIA build uses its configured character portraits and expressions. This audit does not change existing asset grants or third-party ownership. Check the notices attached to an asset before reuse; a source-code license does not grant rights to third-party character IP or trademarks. The former Cyrene Live2D model is excluded from the official LATIA Agent package.

@@ -41,6 +41,17 @@ public sealed class CredentialResolver : IProviderCredentialSource, IActiveProvi
         }
 
         JsonObject? authRoot = null;
+        if (request.ProviderId == "openrouter" && request.AllowStoredCredential)
+        {
+            authRoot = await _authStore.ReadAsync(cancellationToken).ConfigureAwait(false);
+            var connected = FindProviderState(authRoot, request.CredentialScope) ?? FindProviderState(authRoot, request.ProviderId);
+            if (ReadString(connected?["source"]) is "oauth-pkce" or "api-key-ui")
+            {
+                var secret = ReadExistingToken(connected, request.ProviderId);
+                return ProviderCredential.IsUsableForProvider(request.ProviderId, secret)
+                    ? new ProviderCredential(secret!.Trim(), $"auth.json:{request.CredentialScope}") : null;
+            }
+        }
         foreach (var environmentVariable in GetEnvironmentCandidates(request))
         {
             if (_configuration.Environment.TryGetValue(environmentVariable, out var value)

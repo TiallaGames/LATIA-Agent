@@ -7,7 +7,17 @@
     "overrides": {
       "rxjs": "7.8.1",
       "cross-spawn@^6.0.0": "^6.0.8",
-      "cross-spawn@^7.0.0": "^7.1.1"
+      "cross-spawn@^7.0.0": "^7.1.1",
+      "protobufjs@<7.6.6": "7.6.6",
+      "js-yaml@3": "3.15.2",
+      "fast-uri@3": "3.1.9",
+      "sharp": "0.35.6",
+      "nanoid@>=4 <5.1.16": "5.1.16",
+      "@anthropic-ai/sandbox-runtime>zod": "4.6.7",
+      "node-forge": "1.4.4",
+      "unzipper@<0.12.5": "0.12.5",
+      "semver@7": "7.8.6",
+      "uuid@8": "11.1.1"
     }
   },
   "description": "LATIA desktop companion and Agent with C# local AI",
@@ -149,7 +159,9 @@
     "unified": "^11.0.5",
     "vite": "8.4.4",
     "vitest": "^5.1.2",
-    "vscode-icons-js": "^11.6.1"
+    "vscode-icons-js": "^11.6.1",
+    "extract-zip": "^2.0.1",
+    "@types/yauzl": "^3.2.0"
   },
   "dependencies": {
     "@ag-ui/client": "1.0.5",
@@ -163,7 +175,6 @@
     "@larksuiteoapi/node-sdk": "^1.76.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@node-rs/jieba": "^2.0.4",
-    "@nut-tree-fork/nut-js": "^4.2.6",
     "@playwright/mcp": "0.0.79",
     "@xenova/transformers": "^2.17.2",
     "ai": "7.0.127",
@@ -174,7 +185,6 @@
     "docx": "^9.7.1",
     "electron-updater": "^6.8.9",
     "exceljs": "^4.4.0",
-    "extract-zip": "^2.0.1",
     "google-auth-library": "^11.1.0",
     "gray-matter": "^4.0.3",
     "marked": "^18.4.2",
@@ -194,7 +204,8 @@
     "vscode-jsonrpc": "^10.0.2",
     "vscode-languageserver-types": "^3.18.4",
     "ws": "^8.23.3",
-    "yaml": "^2.9.1"
+    "yaml": "^2.9.1",
+    "yauzl": "^3.2.0"
   },
   "license": "AGPL-3.0-only",
   "author": "TIALLA",

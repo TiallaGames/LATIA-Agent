@@ -95,6 +95,7 @@ public sealed partial class AgentSettingsGateway
 
     private static readonly AccountDefinition[] AccountDefinitions =
     [
+        new("openrouter", "OpenRouter", "pkce", "", "https://openrouter.ai/docs/guides/overview/auth/oauth", true),
         new("nous", "Nous Portal", "device_code", "", "https://portal.nousresearch.com", true),
         new("openai-codex", "OpenAI OAuth (ChatGPT)", "device_code", "", "https://platform.openai.com/docs"),
         new("qwen-oauth", "Qwen (via Qwen CLI)", "external", "qwen", "https://github.com/QwenLM/qwen-code"),
@@ -760,6 +761,7 @@ public sealed partial class AgentSettingsGateway
 
         return definition.Id switch
         {
+            "openrouter" => await StartOpenRouterLoginAsync(definition, cancellationToken).ConfigureAwait(false),
             "openai-codex" => await StartCodexLoginAsync(definition, cancellationToken).ConfigureAwait(false),
             "nous" => await StartNousLoginAsync(definition, cancellationToken).ConfigureAwait(false),
             _ => throw new NotSupportedException($"Provider login is not implemented for '{definition.Id}'."),
@@ -1124,6 +1126,8 @@ public sealed partial class AgentSettingsGateway
             providers[providerId] = state;
             root["active_provider"] = providerId;
         }, cancellationToken).ConfigureAwait(false);
+        if (providerId == "openrouter")
+            await DotEnvFile.RemoveAsync(_home.EnvPath, "OPENROUTER_API_KEY", cancellationToken).ConfigureAwait(false);
     }
 
     private async Task<AgentModelRefreshReceipt> TryRefreshModelsAsync(

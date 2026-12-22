@@ -77,6 +77,10 @@ extraResources:
     to: notices/LICENSE
   - from: THIRD_PARTY_NOTICES.md
     to: notices/THIRD_PARTY_NOTICES.md
+  - from: LICENSES
+    to: notices/licenses
+  - from: DATA_FLOW.md
+    to: notices/DATA_FLOW.md
   - from: MODEL_LICENSE.md
     to: notices/MODEL_LICENSE.md
   - from: resources/llatia

@@ -1,4 +1,15 @@
 {
+  "openrouter": {
+    "billing": "ご自身の OpenRouter アカウントまたは API キーを接続します。利用料金は OpenRouter の残高から引かれ、TIALLA AI のプランや音声枠とは別です。認証前に OpenRouter でキーの予算と有効期限を確認してください。LATIA Agent は残高を自動購入しません。",
+    "connected": "アカウント接続済み",
+    "login": "OpenRouter でログイン",
+    "cancel": "ログインをキャンセル",
+    "manage": "キーと予算を管理",
+    "disconnect": "この端末の認証を削除",
+    "disconnectHint": "この端末の保存済み接続を削除します。全端末でキーを無効にするには OpenRouter で取り消してください。",
+    "waiting": "ブラウザーで認証してください。完了後、この画面は自動更新されます。",
+    "failed": "OpenRouter に接続できませんでした。ログインをやり直してください。"
+  },
   "common": {
     "cancel": "キャンセル",
     "confirm": "確認",
@@ -2908,7 +2919,8 @@
     "warning": "リアルタイム音声は最初の音声生成を待つため、テキストのみより応答開始が遅くなります。",
     "saveFailed": "音声モードを保存できませんでした。",
     "description": "同時再生、文字を先に表示、手動読み上げのみを選択できます。"
-  },
+  }
+,
   "tiallaAccountUi": {
     "signIn": "TIALLAにログイン",
     "menu": "TIALLAアカウントメニュー",

@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Alert, Button, Collapse, Input, InputNumber, Select, Space, Spin, Tag } from "antd";
 import { Brain, Cloud, Cpu, Eye, Link, Plug, RefreshCw, Shield, Sparkles, Stethoscope, UserRound, Wrench } from "lucide-react";
 import { Card } from "../../components/ui/Card";
+import { OpenRouterConnection } from "./OpenRouterConnection";
 import { SettingsSwitch } from "../../components/ui/SettingsControls";
 import { useTranslation } from "../../i18n";
 import type {
@@ -216,6 +217,7 @@ export function LlatiaSettingsPanel({ page }: { page: Page }) {
           <Row title="API Key"><Input.Password aria-label="API Key" value={key} autoComplete="off" onChange={event => setKey(event.target.value)} /><Button disabled={!provider || !key || busy} onClick={() => void act(async () => { await api.invoke("provider.key", { providerId: provider, secret: key }); setKey(""); })}>{t("llatiaSettings.saveCredential")}</Button></Row>
         </Card></section>
 
+        <OpenRouterConnection onConnected={() => refresh(value => value + 1)} />
         <section className="cy-settings-section"><div className="cy-settings-section__heading"><h2><Shield size={18} />{t("llatiaSettings.permissions")}</h2></div><Card>
           <Row title={t("llatiaSettings.approvalMode")} description={t("llatiaSettings.approvalHint")}><Select aria-label={t("llatiaSettings.approvalMode")} value={mode} options={[{ value: "manual", label: t("llatiaSettings.approvalManual") }, { value: "smart", label: t("llatiaSettings.approvalSmart") }, { value: "off", label: t("llatiaSettings.approvalAuto") }, { value: "full_access", label: t("llatiaSettings.approvalFull") }]} onChange={value => void act(async () => {
             const result = await window.settings?.setPermissionLevel(value === "full_access" ? "full" : "per-action");
