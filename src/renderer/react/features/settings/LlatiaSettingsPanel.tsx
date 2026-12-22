@@ -332,7 +332,7 @@ export function LlatiaSettingsPanel({ page }: { page: Page }) {
               : t("llatiaSettings.noGpu")}
           >
             <Tag color={local.llamaServerReady ? "success" : "warning"}>
-              {local.llamaServerReady ? t("llatiaSettings.llamaReady") : t("llatiaSettings.llamaMissing")}
+              {local.runtime === "Strata" ? "Strata" : local.llamaServerReady ? t("llatiaSettings.llamaReady") : t("llatiaSettings.llamaMissing")}
             </Tag>
           </Row>
         </Card></section>

@@ -9,6 +9,9 @@ public static class LocalLlamaRoute
     public const int DefaultContextLength = 32_768;
     public const int DefaultInputBudgetTokens = DefaultContextLength / 2;
     public const int DefaultOutputBudgetTokens = DefaultContextLength / 2;
+
+    public static int OutputReservation(int contextLength)
+        => Math.Min(DefaultOutputBudgetTokens, Math.Max(1, contextLength / 2));
     public const string EnvironmentApiKey = "LLATIA_LOCAL_API_KEY";
     public const string EnvironmentPort = "LLATIA_LOCAL_API_PORT";
     public const int DefaultPort = 1234;

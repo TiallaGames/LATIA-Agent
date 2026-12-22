@@ -1,3 +1,5 @@
+using LLATIA.Agent.Providers;
+
 namespace LLATIA.Agent.Routing;
 
 public sealed class LocalModelResourceScheduler
@@ -21,6 +23,7 @@ public sealed class LocalModelResourceScheduler
     public event Action? Changed;
 
     public bool HasDynamicResourcePolicy => _resourcePolicy is not null;
+    public int ContextLimitTokens => Math.Clamp(SafeResourcePolicy().ContextLimitTokens, 1, 4_000_000);
 
     public IReadOnlyList<string> WarmModels
     {
@@ -83,7 +86,7 @@ public sealed class LocalModelResourceScheduler
                     ScoreAdjustment: scoreAdjustment,
                     ResourceProfile: resource.Profile);
             }
-            if (source.TotalVramGb is { } total)
+            if (!UsesManagedResidentBudget(candidate, source) && source.TotalVramGb is { } total)
             {
                 var usable = Math.Max(
                     0,
@@ -180,7 +183,7 @@ public sealed class LocalModelResourceScheduler
             return new(false, request, projected, "local concurrency queue is full", isWarm,
                 WillQueue: true, ResourceProfile: resource.Profile);
         }
-        if (source.TotalVramGb is { } total
+        if (!UsesManagedResidentBudget(candidate, source) && source.TotalVramGb is { } total
             && projected > Math.Max(
                 0,
                 total - Math.Max(0, source.SafetyMarginGb)
@@ -193,10 +196,25 @@ public sealed class LocalModelResourceScheduler
             ResourceProfile: resource.Profile);
     }
 
+    private static bool UsesManagedResidentBudget(
+        AdaptiveProviderCandidate candidate,
+        LocalModelResourceSnapshot source)
+        => source.ResidentManagesMemory
+           && LocalLlamaRoute.IsPreset(candidate.Route.RequestedProvider)
+           && !string.IsNullOrWhiteSpace(source.ResidentModel)
+           && source.ResidentContextTokens >= candidate.Metadata.ContextWindow;
+
     private static double EstimateRequestVram(
         AdaptiveProviderCandidate candidate,
         LocalModelResourceSnapshot source)
     {
+        if (LocalLlamaRoute.IsPreset(candidate.Route.RequestedProvider)
+            && !string.IsNullOrWhiteSpace(source.ResidentModel)
+            && source.ResidentContextTokens >= candidate.Metadata.ContextWindow)
+        {
+            // The resident runtime owns the context/MTP allocation and swap budget.
+            return 0.125;
+        }
         var kv = candidate.Metadata.ContextWindow * 0.125d / 1024d;
         var needsWeights = string.IsNullOrWhiteSpace(source.ResidentModel)
                            || !string.Equals(source.ResidentModel, candidate.Id, StringComparison.Ordinal);

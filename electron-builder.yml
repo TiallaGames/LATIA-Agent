@@ -67,6 +67,10 @@ extraFiles:
   - from: skills
     to: skills
 extraResources:
+  - from: scripts/llatia/strata/shared.py
+    to: strata/shared.py
+  - from: scripts/llatia/strata/strata_structured.py
+    to: strata/strata_structured.py
   - from: vendor/agentos-local
     to: agentos-local
   - from: LICENSE

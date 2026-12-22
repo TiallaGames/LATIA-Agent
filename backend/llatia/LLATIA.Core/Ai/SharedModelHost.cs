@@ -14,6 +14,7 @@ public sealed class SharedModelHost : IAsyncDisposable
     private bool _disposed;
 
     internal LlamaServerProcess? Server => _server;
+    public string RuntimeName => _server?.RuntimeName ?? "llama.cpp";
 
     public LlamaEngineOptions? CurrentOptions => _options;
 

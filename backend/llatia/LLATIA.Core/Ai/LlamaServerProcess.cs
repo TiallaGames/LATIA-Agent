@@ -16,6 +16,7 @@ internal sealed class LlamaServerProcess : IAsyncDisposable
     };
     private readonly Queue<string> _errors = new();
     private Process? _process;
+    private StrataServerProcess? _strata;
     private IDisposable? _lifetime;
     private string? _keyFile;
     private bool _disposed;
@@ -23,8 +24,9 @@ internal sealed class LlamaServerProcess : IAsyncDisposable
     public LlamaEngineOptions Options { get; private set; } = null!;
     public string BaseUrl { get; private set; } = "";
     public string ApiKey { get; private set; } = "";
-    public HttpClient Http => _http;
-    public bool IsReady => !_disposed && _process is { HasExited: false } && BaseUrl.Length > 0;
+    public string RuntimeName => _strata is null ? "llama.cpp" : "Strata";
+    public HttpClient Http => _strata?.Http ?? _http;
+    public bool IsReady => !_disposed && (_strata?.IsReady ?? (_process is { HasExited: false } && BaseUrl.Length > 0));
 
     public async Task StartAsync(LlamaEngineOptions options, bool enableEmbeddings, CancellationToken cancellationToken)
     {
@@ -32,6 +34,14 @@ internal sealed class LlamaServerProcess : IAsyncDisposable
         Options = options ?? throw new ArgumentNullException(nameof(options));
 
         var files = GgufModelFiles.Inspect(options.ModelPath);
+        if (StrataRuntime.Find(files.Path) is not null)
+        {
+            _strata = new StrataServerProcess();
+            await _strata.StartAsync(options, enableEmbeddings, cancellationToken).ConfigureAwait(false);
+            BaseUrl = _strata.BaseUrl;
+            ApiKey = _strata.ApiKey;
+            return;
+        }
         var executable = LlamaServerEngine.ResolveExecutable(options.GpuLayerCount > 0)
             ?? throw new FileNotFoundException("本地推理需要 llama.cpp C++ 运行时，请安装包含 llama-server 的 LATIA。", LlamaServerEngine.Executable);
 
@@ -107,6 +117,7 @@ internal sealed class LlamaServerProcess : IAsyncDisposable
 
     public int CountTokens(string? text)
     {
+        if (_strata is not null) return _strata.CountTokens(text);
         if (string.IsNullOrEmpty(text) || !IsReady) return 0;
         try
         {
@@ -128,6 +139,7 @@ internal sealed class LlamaServerProcess : IAsyncDisposable
 
     public async Task<float[]?> EmbedAsync(string text, CancellationToken cancellationToken)
     {
+        if (_strata is not null) return null;
         if (!IsReady || string.IsNullOrWhiteSpace(text)) return null;
         using var request = new HttpRequestMessage(HttpMethod.Post, BaseUrl + "/v1/embeddings");
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", ApiKey);
@@ -154,6 +166,7 @@ internal sealed class LlamaServerProcess : IAsyncDisposable
     {
         if (_disposed) return;
         _disposed = true;
+        if (_strata is not null) await _strata.DisposeAsync().ConfigureAwait(false);
         BaseUrl = "";
         if (_process is { } process)
         {

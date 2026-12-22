@@ -24,6 +24,7 @@ export interface LlatiaLocalModelStatus {
   vramTotalGb?: number;
   vramManualGb?: number;
   llamaServerReady?: boolean;
+  runtime?: string;
   llamaServerPath?: string | null;
 }
 

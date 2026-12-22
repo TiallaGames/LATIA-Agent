@@ -119,7 +119,11 @@ public sealed record LocalModelResourceSnapshot(
     double SafetyMarginGb,
     double TrackedVramGb,
     string ResidentModel,
-    int ActiveRequests);
+    int ActiveRequests)
+{
+    public int ResidentContextTokens { get; init; }
+    public bool ResidentManagesMemory { get; init; }
+}
 
 public sealed record LocalRuntimeResourcePolicySnapshot(
     string Profile,

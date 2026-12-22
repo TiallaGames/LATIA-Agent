@@ -332,6 +332,7 @@ public sealed partial class WorkspaceRpc : IDisposable
         }
         var vram = _model.DetectVram();
         var serverPath = LlamaServerEngine.FindExecutable();
+        var strata = string.IsNullOrWhiteSpace(inspectPath) ? null : StrataRuntime.Find(inspectPath);
         return new
         {
             state = _model.State,
@@ -340,6 +341,7 @@ public sealed partial class WorkspaceRpc : IDisposable
             error = _model.LastLoadError,
             modelName = string.IsNullOrWhiteSpace(inspectPath) ? null : Path.GetFileNameWithoutExtension(inspectPath),
             architecture,
+            runtime = strata is not null ? "Strata" : "llama.cpp",
             totalBytes = files?.TotalBytes ?? 0L,
             shardCount = files?.Shards.Count ?? 0,
             projectorPath = files?.ProjectorPath,
@@ -381,6 +383,7 @@ public sealed partial class WorkspaceRpc : IDisposable
                 if (item.ValueKind == JsonValueKind.String) AddDir(item.GetString());
         }
 
+        foreach (var registered in StrataRuntime.Models()) AddDir(Path.GetDirectoryName(registered.ModelPath));
         AddDir(Environment.GetEnvironmentVariable("LLATIA_MODELS_DIR"));
         if (!string.IsNullOrWhiteSpace(_model.LoadedModelPath)) AddDir(Path.GetDirectoryName(_model.LoadedModelPath));
         var saved = LlamaEngineManager.ReadCompanionBackendModel(_appSettings);

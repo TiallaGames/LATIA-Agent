@@ -2686,10 +2686,11 @@ public sealed partial class AgentEngineHost
                 modelMetadata.MaxOutputTokens);
             if (isLocalRoute)
             {
+                var localContext = Math.Min(modelMetadata.ContextWindow, _localModelResources.ContextLimitTokens);
                 contextOptions = (contextOptions with
                 {
-                    ContextLength = modelMetadata.ContextWindow,
-                    MaxOutputTokens = modelMetadata.MaxOutputTokens,
+                    ContextLength = localContext,
+                    MaxOutputTokens = Math.Min(modelMetadata.MaxOutputTokens, LocalLlamaRoute.OutputReservation(localContext)),
                 }).Validate();
             }
             var auxiliary = new AuxiliaryClient(

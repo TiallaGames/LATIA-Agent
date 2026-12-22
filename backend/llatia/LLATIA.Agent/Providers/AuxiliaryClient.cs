@@ -517,7 +517,8 @@ public sealed class AuxiliaryClient : IAuxiliaryClient
                                                          ? null
                                                          : DefaultMaxOutputTokens),
                                    Temperature = ResolveTemperature(task),
-                                   Reasoning = reasoning,
+                                   Reasoning = reasoning ?? (string.Equals(task, "compression", StringComparison.OrdinalIgnoreCase)
+                                       ? DefaultCompressionReasoning(resolved) : null),
                                    AdditionalParameters = additionalParameters,
                                },
                                deadline.Token).ConfigureAwait(false))
@@ -762,6 +763,15 @@ public sealed class AuxiliaryClient : IAuxiliaryClient
                 ? Math.Min(runtimeCap, userCap)
                 : callerMaxOutputTokens ?? configuredCap,
             callerReasoning ?? ReasoningConfiguration.Disabled);
+    }
+
+    private ReasoningConfiguration? DefaultCompressionReasoning(ResolvedProvider provider)
+    {
+        var configured = _configuration.Resolve("auxiliary.compression.reasoning_effort");
+        if (!(configured is string text && string.Equals(text, "auto", StringComparison.OrdinalIgnoreCase))
+            && ReasoningConfigurationResolver.TryParse(configured, out var parsed)) return parsed;
+        return Uri.TryCreate(provider.BaseUrl, UriKind.Absolute, out var endpoint) && endpoint.IsLoopback
+            ? ReasoningConfiguration.Disabled : null;
     }
 
     private TimeSpan ResolveConfiguredTimeout(string task)

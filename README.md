@@ -16,7 +16,7 @@
 
 - **Real AgentWorkspace (Work / Code / Learn / Chat)**: Read and edit project files, view structured Transcripts and live Todos, manage context budgets with automatic compaction, and control execution with graded permissions (`Manual` / `Smart` / `Auto` / `Full Access`).
 - **Independent Non-Blocking Terminal (`Ctrl+\``)**: Built-in OS subprocess terminal (PowerShell / Bash / CMD) so `Grep`, `AST-Grep`, `Glob`, and shell commands run asynchronously without freezing the UI.
-- **Local GGUF Inference & Multi-Provider Cloud**: Built-in `llama-server` management (auto-discovery, multi-shard GGUF, `mmproj` vision, MoE hybrid offload, KV cache quantization) plus BYOK support for OpenAI, Anthropic, Gemini, DeepSeek, Kimi Code, and custom OpenAI-compatible endpoints.
+- **Local AI & Your Own API Keys**: Strata inference with neural MTP for registered Qwen4 models, shared local model ownership, and strict JSON Schema validation. Existing llama.cpp support remains available for other GGUF models. BYOK supports OpenAI, Anthropic, Gemini, DeepSeek, Kimi Code, and custom OpenAI-compatible endpoints. See the [Strata setup guide](scripts/llatia/strata/README.md).
 - **TIALLA Cloud AI (Optional)**: Local models and BYOK require **no login**. Optionally sign in to your [TIALLA Account](https://tialla.org/account) for **5 free cloud requests/day**, or upgrade to the **\$4/mo TIALLA AI subscription** (100/day + prepaid credit packs) shared across desktop and web chat.
 - **Extensible Ecosystem**: Native **MCP** server support, reusable **Skills**, **Plugins**, and persistent cross-session **Memory**.
 

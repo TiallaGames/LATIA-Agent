@@ -27,19 +27,21 @@ public sealed class LlamaServerEngine : IAiStructuredEngine
     public AiEngineKind Kind => AiEngineKind.Local;
     public string ModelId => Path.GetFileNameWithoutExtension(_options.ModelPath);
     public int ContextSize => (int)_options.ContextSize;
+    public string RuntimeName => Process?.RuntimeName ?? "llama.cpp";
     public bool IsReady => !_disposed && Process is { IsReady: true };
     public AiFinishReason LastFinishReason { get; private set; }
 
     public static string Executable => ResolveExecutable()
         ?? Path.Combine(AppContext.BaseDirectory, "llama-server", OperatingSystem.IsWindows() ? "llama-server.exe" : "llama-server");
 
-    public static string? FindExecutable() => ResolveExecutable();
+    public static string? FindExecutable() => ResolveExecutable() ?? StrataRuntime.Models().FirstOrDefault()?.LauncherPath;
 
-    public static bool IsExecutableAvailable => ResolveExecutable() is not null;
+    public static bool IsExecutableAvailable => FindExecutable() is not null;
 
     public static bool RequiresServer(string modelPath)
     {
         if (string.IsNullOrWhiteSpace(modelPath)) return false;
+        if (StrataRuntime.Find(modelPath) is not null) return true;
         var architecture = GgufArchitecture.TryRead(modelPath);
         if (!string.IsNullOrWhiteSpace(architecture))
             return architecture.Equals("qwen4exp", StringComparison.OrdinalIgnoreCase);
@@ -75,7 +77,7 @@ public sealed class LlamaServerEngine : IAiStructuredEngine
             Kind = AiProviderKind.LocalOpenAiCompatible,
             Enabled = true,
             BaseUrl = process.BaseUrl + "/v1",
-            ModelId = "latia-local",
+            ModelId = process.RuntimeName == "Strata" ? "strata" : "latia-local",
             TimeoutSeconds = 600,
             CapabilityOverrides = AiProviderCapabilities.ToolsNative
         };

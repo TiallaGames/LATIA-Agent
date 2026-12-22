@@ -81,12 +81,23 @@ public static class TiallaAgentEngineStartup
                     var resident = host?.CurrentOptions?.ModelPath is { Length: > 0 } path
                         ? Path.GetFileNameWithoutExtension(path)
                         : string.Empty;
+                    var tracked = budget?.Gpu.EstimatedTrackedGb ?? 0;
+                    var strataResident = host?.IsLoaded == true && host.RuntimeName == "Strata";
+                    if (strataResident && host?.CurrentOptions?.ModelPath is { } modelPath)
+                    {
+                        // Strata maps/streams GGUF weights; file size is not GPU residency.
+                        tracked = Math.Max(0, tracked - new FileInfo(modelPath).Length / (1024d * 1024 * 1024));
+                        if (governor.Snapshot.VramUsedBytes is { } used && used >= 0)
+                            tracked = Math.Max(tracked, used / (1024d * 1024 * 1024));
+                    }
                     return new LocalModelResourceSnapshot(
                         total,
                         budget?.Gpu.SafetyMarginGb ?? 1.5,
-                        budget?.Gpu.EstimatedTrackedGb ?? 0,
+                        tracked,
                         resident,
-                        budget?.ActiveByClass.Values.Sum() ?? 0);
+                        budget?.ActiveByClass.Values.Sum() ?? 0)
+                    { ResidentContextTokens = strataResident ? checked((int)(host!.CurrentOptions?.ContextSize ?? 0)) : 0,
+                      ResidentManagesMemory = strataResident };
                 },
                 governor.LocalPolicySnapshot);
             governor.Changed += scheduler.NotifyResourcePolicyChanged;

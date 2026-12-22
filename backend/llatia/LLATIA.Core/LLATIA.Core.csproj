@@ -9,6 +9,8 @@
 
 
   <ItemGroup>
+    <Content Include="..\..\..\scripts\llatia\strata\shared.py" Link="strata-shared.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\..\scripts\llatia\strata\strata_structured.py" Link="strata_structured.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <ProjectReference Include="..\LLATIA.PluginSdk\LLATIA.PluginSdk.csproj" />
     <ProjectReference Include="..\LLATIA.Trust\LLATIA.Trust.csproj" />
     
